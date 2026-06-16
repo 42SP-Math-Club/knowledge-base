@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Clube de Matem��tica ��� cm42_03_01</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <link rel="stylesheet" href="../../style.css" />
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Clube de Matem��tica ��� cm42_03_01</h1>
+</header>
+<div class="center">
+<div class="center">
+
+</div>
+<p><span><strong>Reunião #003</strong></span><br />
+<span>Clube de Matemática @ 42 São Paulo</span><br />
+</p>
+<hr />
+<p><br />
+<span>Maio de 2026</span></p>
+</div>
+<div class="infobox">
+<p><strong>Tema:</strong> Funções — o fio condutor das reuniões
+anteriores<br />
+<strong>Conexão:</strong> Bit masking (Reunião #000) e NAND (Reuniões
+#001 e #002)<br />
+<strong>Referência:</strong> Barak, B. <em>Introduction to Theoretical
+Computer Science</em>, Seções 1.4.3 e 2.6<br />
+<strong>Autora:</strong> Talen Lavareda<br />
+<strong>Revisão conceitual:</strong> Herom Silva</p>
+</div>
+<h1 id="o-que-é-uma-função">O que é uma Função?</h1>
+<p>Na reunião anterior, trabalhamos com operadores lógicos como AND, OR
+e NOT. Usamos tabelas-verdade para descrever o que cada um faz:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span
+class="math inline">\(p\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(p \land
+q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Cada linha da tabela associa um par de entradas <span
+class="math inline">\((p, q)\)</span> a exatamente uma saída. Podemos
+escrever isso como: <span class="math display">\[f(p, q) = p \land
+q\]</span> Essa notação diz: “dado o par <span class="math inline">\((p,
+q)\)</span>, <span class="math inline">\(f\)</span> devolve <span
+class="math inline">\(p \land q\)</span>”. E para descrever de onde vêm
+as entradas e para onde vai a saída: <span class="math display">\[f : S
+\rightarrow T\]</span></p>
+<p>onde <span class="math inline">\(S\)</span> são as entradas da tabela
+e <span class="math inline">\(T = \{V, F\}\)</span> é o conjunto dos
+resultados possíveis.</p>
+<p>Nunca dois resultados para a mesma entrada, nunca nenhum. Esse padrão
+— uma regra que leva cada entrada a exatamente uma saída — é o que
+chamamos de <strong>função</strong>.</p>
+<h2 id="a-seta">A seta</h2>
+<p>Na lógica proposicional, já usamos a seta para escrever “se <span
+class="math inline">\(p\)</span>, então <span
+class="math inline">\(q\)</span>”: <span class="math display">\[p
+\rightarrow q\]</span> Ela indica uma direção: de <span
+class="math inline">\(p\)</span> para <span
+class="math inline">\(q\)</span>. A mesma seta aparece quando
+descrevemos uma função: <span class="math display">\[f : S \rightarrow
+T\]</span> A leitura é a mesma: <span class="math inline">\(f\)</span>
+vai <em>de</em> <span class="math inline">\(S\)</span> <em>para</em>
+<span class="math inline">\(T\)</span> — cada elemento de <span
+class="math inline">\(S\)</span> leva a exatamente um elemento de <span
+class="math inline">\(T\)</span>.</p>
+<h2 id="a-notação-de-conjunto-com-expoente">A notação de conjunto com
+expoente</h2>
+<p>Na tabela do AND, as entradas são pares <span
+class="math inline">\((p, q)\)</span> onde cada valor é <span
+class="math inline">\(V\)</span> ou <span
+class="math inline">\(F\)</span>. O conjunto de todos esses pares
+possíveis — as quatro linhas da tabela — é escrito como <span
+class="math inline">\(\{V, F\}^2\)</span>. O expoente indica quantos
+valores formam cada entrada:</p>
+<ul>
+<li><p><span class="math inline">\(\{V, F\}^1 = \{V, F\}\)</span> —
+entradas simples, como no NOT</p></li>
+<li><p><span class="math inline">\(\{V, F\}^2 =
+\{(V,V),\,(V,F),\,(F,V),\,(F,F)\}\)</span> — pares, como no AND, OR e
+NAND</p></li>
+</ul>
+<h2 id="tabela-verdade-e-função-são-a-mesma-coisa">Tabela-verdade e
+função são a mesma coisa</h2>
+<p>Uma tabela-verdade <em>é</em> uma função escrita de forma tabular. A
+correspondência é direta:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Tabela-verdade</strong></th>
+<th style="text-align: left;"><strong>Função</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Colunas de entrada</td>
+<td style="text-align: left;">Domínio <span
+class="math inline">\(S\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Coluna de saída</td>
+<td style="text-align: left;">Codomínio <span
+class="math inline">\(T\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Uma linha</td>
+<td style="text-align: left;">Um par <span
+class="math inline">\(\bigl(x,\, f(x)\bigr)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Todas as linhas</td>
+<td style="text-align: left;">A função completa</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A condição de que cada combinação de entradas aparece exatamente uma
+vez na tabela é exatamente a condição de que é uma função.</p>
+<div class="infobox">
+<p>Uma <strong>função</strong> <span class="math inline">\(f\)</span> de
+um conjunto <span class="math inline">\(S\)</span> para um conjunto
+<span class="math inline">\(T\)</span>, escrita <span
+class="math inline">\(f : S \rightarrow T\)</span>, é uma regra que
+associa a cada elemento de <span class="math inline">\(S\)</span>
+exatamente um elemento de <span class="math inline">\(T\)</span>.</p>
+<p>O conjunto <span class="math inline">\(S\)</span> é chamado de
+<strong>domínio</strong> — as entradas possíveis. O conjunto <span
+class="math inline">\(T\)</span> é chamado de <strong>codomínio</strong>
+— onde as saídas vivem. A <strong>imagem</strong> de <span
+class="math inline">\(f\)</span> é o conjunto dos valores que <span
+class="math inline">\(f\)</span> de fato assume — nem sempre igual ao
+codomínio.</p>
+</div>
+<p>Todos os operadores que vimos até agora são funções booleanas:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Operador</strong></th>
+<th style="text-align: left;"><strong>Tipo</strong></th>
+<th style="text-align: left;"><strong>Descrição</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\text{NOT}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{V,F\}
+\rightarrow \{V,F\}\)</span></td>
+<td style="text-align: left;">Negação</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(\text{AND}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{V,F\}^2
+\rightarrow \{V,F\}\)</span></td>
+<td style="text-align: left;">Conjunção</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\text{OR}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{V,F\}^2
+\rightarrow \{V,F\}\)</span></td>
+<td style="text-align: left;">Disjunção</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(\text{NAND}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{V,F\}^2
+\rightarrow \{V,F\}\)</span></td>
+<td style="text-align: left;">Negação da conjunção</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Imagem vs. codomínio.</strong> O NAND tem codomínio <span
+class="math inline">\(\{V,F\}\)</span> e imagem <span
+class="math inline">\(\{V,F\}\)</span> — ambos os valores aparecem como
+saída (verifique na tabela-verdade). Já um operador que sempre retorna
+<span class="math inline">\(V\)</span>, independente das entradas, teria
+codomínio <span class="math inline">\(\{V,F\}\)</span> mas imagem <span
+class="math inline">\(\{V\}\)</span> — o valor <span
+class="math inline">\(F\)</span> nunca apareceria.</p>
+<h2 id="propriedades-de-funções">Propriedades de Funções</h2>
+<p>Três propriedades descrevem como uma função se comporta em relação ao
+domínio e ao codomínio.</p>
+<p><strong>Injetora</strong><br />
+<span><span class="math inline">\(f : \{0,1\} \rightarrow
+\{0,1,2\}\)</span></span><br />
+<span><span class="math inline">\(f(0)=0,\quad
+f(1)=1\)</span></span></p>
+<p><span>entradas diferentes<br />
+<span class="math inline">\(\to\)</span> saídas diferentes </span></p>
+<p><strong>Sobrejetora</strong><br />
+<span><span class="math inline">\(f : \{0,1,2\} \rightarrow
+\{0,1\}\)</span></span><br />
+<span><span class="math inline">\(f(0)=0,\ f(1)=1,\
+f(2)=1\)</span></span></p>
+<p><span>todo codomínio<br />
+é atingido </span></p>
+<p><strong>Bijetora</strong><br />
+<span><span class="math inline">\(f : \{0,1\} \rightarrow
+\{0,1\}\)</span></span><br />
+<span><span class="math inline">\(f(0)=1,\quad
+f(1)=0\)</span></span></p>
+<p><span>injetora<br />
+e sobrejetora </span></p>
+<h2 id="sumário-de-notações">Sumário de Notações</h2>
+<p>Cada vez mais vamos usar notação. Pois conforme seguimos, será
+difícil usar a linguagem natural para descrever alguns dispositivos
+matemáticos. (É possível, mas provavelmente vai ficar maior do que
+descrever em algumas linhas de notação)</p>
+<p>Mas não se prende a notação: <strong>procure entender a
+lógica</strong>.</p>
+<p>Então aqui está um sumário para consulta para este material:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Notação</strong></th>
+<th style="text-align: left;"><strong>Leitura</strong></th>
+<th style="text-align: left;"><strong>Significado</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(f : S
+\rightarrow T\)</span></td>
+<td style="text-align: left;">“<span class="math inline">\(f\)</span> de
+<span class="math inline">\(S\)</span> para <span
+class="math inline">\(T\)</span>”</td>
+<td style="text-align: left;">função com domínio <span
+class="math inline">\(S\)</span> e codomínio <span
+class="math inline">\(T\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(f(x)\)</span></td>
+<td style="text-align: left;">“<span class="math inline">\(f\)</span> de
+<span class="math inline">\(x\)</span>”</td>
+<td style="text-align: left;">valor de <span
+class="math inline">\(f\)</span> na entrada <span
+class="math inline">\(x\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\text{Im}(f)\)</span></td>
+<td style="text-align: left;">“imagem de <span
+class="math inline">\(f\)</span>”</td>
+<td style="text-align: left;">conjunto dos valores que <span
+class="math inline">\(f\)</span> assume</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(A^n\)</span></td>
+<td style="text-align: left;">“<span class="math inline">\(A\)</span> à
+potência <span class="math inline">\(n\)</span>”</td>
+<td style="text-align: left;">sequências de <span
+class="math inline">\(n\)</span> elementos de <span
+class="math inline">\(A\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(|S|\)</span></td>
+<td style="text-align: left;">“cardinalidade de <span
+class="math inline">\(S\)</span>”</td>
+<td style="text-align: left;">número de elementos de <span
+class="math inline">\(S\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\([n]\)</span></td>
+<td style="text-align: left;">“intervalo <span
+class="math inline">\(n\)</span>”</td>
+<td style="text-align: left;">conjunto <span class="math inline">\(\{0,
+1, \dots, n-1\}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\Sigma\)</span></td>
+<td style="text-align: left;">“sigma”</td>
+<td style="text-align: left;">alfabeto — conjunto de símbolos
+possíveis</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(2^U\)</span></td>
+<td style="text-align: left;">“partes de <span
+class="math inline">\(U\)</span>”</td>
+<td style="text-align: left;">conjunto de todos os subconjuntos de <span
+class="math inline">\(U\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span class="math inline">\(A \subseteq
+B\)</span></td>
+<td style="text-align: left;">“<span class="math inline">\(A\)</span>
+contido em <span class="math inline">\(B\)</span>”</td>
+<td style="text-align: left;">todo elemento de <span
+class="math inline">\(A\)</span> também está em <span
+class="math inline">\(B\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(\mathbb{Z}\)</span></td>
+<td style="text-align: left;">“inteiros”</td>
+<td style="text-align: left;">conjunto dos números inteiros</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h1 id="strings-e-tuplas-são-funções">Strings e Tuplas são Funções</h1>
+<p>Considere o array em C:</p>
+<pre style="cstyle"><code>char s[] = &quot;42Sp&quot;;</code></pre>
+<p>O que faz <code>s[i]</code>? Recebe um índice e devolve exatamente um
+caractere. Isso é uma função. Para formalizar, usamos a abreviação <span
+class="math inline">\([n] = \{0, 1, \dots, n{-}1\}\)</span> para o
+conjunto dos índices de tamanho <span class="math inline">\(n\)</span> —
+as mesmas posições que <code>s[0]</code>, <code>s[1]</code>, … usam em
+C. A string acima é a função: <span class="math display">\[s : [4]
+\rightarrow \Sigma\]</span> onde <span
+class="math inline">\(\Sigma\)</span> é o alfabeto (ASCII, por exemplo).
+Os valores são: <span class="math display">\[s(0) =
+\texttt{&#39;4&#39;},\quad s(1) = \texttt{&#39;2&#39;},\quad
+  s(2) = \texttt{&#39;S&#39;},\quad s(3) =
+\texttt{&#39;p&#39;}\]</span></p>
+<p>O mesmo vale para qualquer sequência ordenada. Uma
+<strong>tupla</strong> é exatamente isso: uma sequência de valores em
+ordem, onde cada posição tem exatamente um elemento. Por exemplo, a
+tupla <span class="math inline">\((3,\, 5,\, {-2})\)</span> tem três
+posições: <span class="math display">\[v(0)=3,\quad v(1)=5,\quad
+v(2)=-2\]</span> Formalmente, uma tupla de tamanho <span
+class="math inline">\(n\)</span> com elementos de um conjunto <span
+class="math inline">\(A\)</span> é uma função <span
+class="math inline">\(v : [n] \rightarrow A\)</span>. Para o exemplo
+acima, <span class="math inline">\(v : [3] \rightarrow
+\mathbb{Z}\)</span>.</p>
+<p>A notação de colchetes <code>v[i]</code> que vocês já usam em C é,
+literalmente, a avaliação dessa função no índice <span
+class="math inline">\(i\)</span>.</p>
+<h2 id="strings-binárias">Strings binárias</h2>
+<p>Um caso especial importante: quando o codomínio é <span
+class="math inline">\(\{0,1\}\)</span>, a função <span
+class="math inline">\(x : [n] \rightarrow \{0,1\}\)</span> representa
+uma string binária de <span class="math inline">\(n\)</span> bits. A
+string <span class="math inline">\(1011\)</span> corresponde a: <span
+class="math display">\[x(0)=1,\quad x(1)=0,\quad x(2)=1,\quad
+x(3)=1\]</span></p>
+<p>Isso conecta com o bit masking da Reunião #000: a função
+característica que construímos lá devolvia exatamente uma string assim —
+uma tupla de 5 bits representando quais elementos estavam no subconjunto
+<span class="math inline">\(S\)</span>: <span class="math display">\[f :
+2^U \rightarrow \{0,1\}^5\]</span></p>
+<h1 id="função-matemática-não-é-função-em-c">Função Matemática não é
+Função em C</h1>
+<div class="alertbox">
+<p><strong>Cuidado.</strong> A palavra “função” em C ou Python se refere
+a um pedaço de código. Na matemática, função é apenas o mapeamento
+abstrato de entradas para saídas — sem código, sem execução.</p>
+</div>
+<p>A função matemática de multiplicação <span
+class="math inline">\(\text{MULT}(x, y) = x \cdot y\)</span> pode ser
+implementada em C de formas completamente diferentes:</p>
+<pre style="cstyle" data-numbers="none"><code>int mult1(int x, int y)
+{
+    int res = 0;
+    while (y &gt; 0)
+    {
+        res += x;
+        y--;
+    }
+    return (res);
+}</code></pre>
+<pre style="cstyle" data-numbers="none"><code>int mult2(int x, int y)
+{
+    return (x * y);
+}</code></pre>
+<p>Dois códigos diferentes, duas strings diferentes no disco, dois
+comportamentos diferentes no processador. Mas ambos <strong>computam a
+mesma função matemática</strong>: para qualquer par <span
+class="math inline">\((x, y)\)</span>, os dois devolvem <span
+class="math inline">\(x \cdot y\)</span>.</p>
+<p>Um programa <em>computa</em> uma função. Ele nunca <em>é</em> a
+função.</p>
+<h1 id="problemas">Problemas</h1>
+<h2 id="notação-dos-operadores">Notação dos operadores</h2>
+<p>Nas reuniões anteriores usamos AND, OR, NOT e NAND sem nomeá-los
+formalmente. Agora que temos o vocabulário:</p>
+<div class="infobox">
+<p><strong>Questão 0.</strong> Para cada operador abaixo, escreva sua
+notação completa <span class="math inline">\(f : S \rightarrow
+T\)</span> e identifique o domínio, o codomínio e a imagem. Use a
+tabela-verdade de cada um para justificar.</p>
+<ul>
+<li><p><span class="math inline">\(\text{OR}  : \mathord{?} \rightarrow
+\mathord{?}\)</span></p></li>
+<li><p><span class="math inline">\(\text{NAND}: \mathord{?} \rightarrow
+\mathord{?}\)</span></p></li>
+<li><p><span class="math inline">\(\text{NOT} : \mathord{?} \rightarrow
+\mathord{?}\)</span></p></li>
+</ul>
+<p>Para cada um: a imagem é igual ao codomínio? Por quê?</p>
+</div>
+<h2 id="propriedades-e-strings">Propriedades e strings</h2>
+<div class="infobox">
+<p><strong>Questão 1.</strong> Considere as strings binárias abaixo como
+funções <span class="math inline">\(s : [n] \rightarrow
+\{0,1\}\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(s_1 = 1010\)</span></p></li>
+<li><p><span class="math inline">\(s_2 = 1011\)</span></p></li>
+<li><p><span class="math inline">\(s_3 = 0000\)</span></p></li>
+</ul>
+<p>Para cada uma: é injetora? É sobrejetora? Justifique olhando para a
+coluna de saída.</p>
+</div>
+<h2 id="a-função-característica-revisitada">A função característica
+revisitada</h2>
+<p>Na Reunião #000 vocês construíram uma função que recebia um
+subconjunto <span class="math inline">\(S \subseteq U\)</span> (leia-se:
+<span class="math inline">\(S\)</span> contido em <span
+class="math inline">\(U\)</span>, onde <span class="math inline">\(U =
+\{a, b, c, d, e\}\)</span>) e devolvia uma string binária de 5 bits:
+<span class="math display">\[f : 2^U \longrightarrow
+\{0,1\}^5\]</span></p>
+<div class="infobox">
+<p><strong>Questão 2.</strong> É possível “desfazer” <span
+class="math inline">\(f\)</span>? Ou seja: dado qualquer string de 5
+bits, você consegue sempre reconstruir exatamente um subconjunto que o
+teria gerado?</p>
+</div>
+<p>Pense antes de ler a próxima questão.</p>
+<div class="infobox">
+<p><strong>Questão 3.</strong> Usando o vocabulário desta reunião: que
+propriedades <span class="math inline">\(f\)</span> precisaria ter para
+que a resposta à Questão 1 fosse “sim”? Por que cada uma delas é
+necessária?</p>
+</div>
+<div class="infobox">
+<p><strong>Questão 4.</strong> Prove formalmente que <span
+class="math inline">\(f\)</span> tem essas propriedades. Lembre que
+<span class="math inline">\(|2^U| = 2^5 = 32\)</span> e <span
+class="math inline">\(|\{0,1\}^5| = 2^5 = 32\)</span> — isso ajuda, mas
+não é suficiente por si só.</p>
+</div>
+<h2 id="desafio">Desafio</h2>
+<div class="infobox">
+<p><strong>Desafio.</strong> Na Reunião #002, listamos todas as funções
+booleanas com 2 entradas — eram 16. Por quê exatamente 16?</p>
+<p>Mais geralmente: quantas funções booleanas distintas <span
+class="math inline">\(f : \{0,1\}^n \rightarrow \{0,1\}\)</span> existem
+para um <span class="math inline">\(n\)</span> qualquer? Tente chegar a
+uma fórmula em termos de <span class="math inline">\(n\)</span> e
+verifique que ela bate com o caso <span class="math inline">\(n =
+2\)</span>.</p>
+</div>
+<h1 id="recursos-e-códigos-de-suporte">Recursos e Códigos de
+Suporte</h1>
+<h2 id="implementações-de-referência-em-c">Implementações de Referência
+em C</h2>
+<pre style="cstyle"
+data-caption="Completude Funcional com Portas NAND"><code>#include &lt;stdio.h&gt;
+#include &lt;stdbool.h&gt;
+
+bool    nand(bool p, bool q) { return !(p &amp;&amp; q); }
+
+/* Fazendo AND, OR e NOT exclusivamente com NAND */
+bool    and_nand(bool p, bool q)
+{
+    return nand(nand(p, q), nand(p, q));
+}
+
+bool    or_nand(bool p, bool q)
+{
+    return nand(nand(p, p), nand(q, q));
+}
+
+bool    not_nand(bool p)
+{
+    return nand(p, p);
+}</code></pre>
+<pre style="cstyle"
+data-caption="Mapeamento e Enumerabilidade de Strings Finitas"><code>#include &lt;stdio.h&gt;
+#include &quot;libft/libft.h&quot;
+
+// Mapeamento: Natural -&gt; String Binaria (N to S)
+char    *NtS(int n)
+{
+        char    *ptr;
+        char    s_tmp[2];
+        char    *result;
+
+        if (n &gt; 1)
+        {
+                ptr = NtS(n / 2);
+                s_tmp[0] = &#39;0&#39; + (n % 2);
+                s_tmp[1] = &#39;\0&#39;;
+                result = ft_strjoin(ptr, s_tmp);
+                free(ptr);
+                return (result);
+        }
+        else
+        {
+                s_tmp[0] = &#39;0&#39; + (n % 2);
+                s_tmp[1] = &#39;\0&#39;;
+                return (ft_strdup(s_tmp));
+        }
+}
+
+// Mapeamento Reverso: String Binaria -&gt; Natural (S to N)
+int     StN(const char  *s)
+{
+        int     result;
+        int     i;
+
+        result = 0;
+        i = 0;
+        while (s[i] != &#39;\0&#39;)
+        {
+                result = (result * 2) + (s[i] - &#39;0&#39;);
+                i++;
+        }
+        return (result);
+}</code></pre>
+<div class="infobox">
+<p><strong>Conexão Teórica:</strong> Perceba que as funções
+<code>NtS</code> e <code>StN</code> acima agem essencialmente como
+candidatas a bijeções matemáticas entre <span
+class="math inline">\(\mathbb{N}\)</span> e <span
+class="math inline">\(\{0,1\}^*\)</span>, fornecendo o alicerce prático
+para dizer que strings finitas são perfeitamente contáveis.</p>
+</div>
+<h2 id="referências-bibliográficas">Referências Bibliográficas</h2>
+<ul>
+<li><p>Barak, B. <em>Introduction to Theoretical Computer Science</em>.
+Seção 1.4.3 (Funções) e Seção 2.6 (Tarefas computacionais como funções
+matemáticas). Disponível em: <a href="https://introtcs.org/public/"
+class="uri">https://introtcs.org/public/</a></p></li>
+<li><p>Lehman, E.; Leighton, F. T.; Meyer, A. R. <em>Mathematics for
+Computer Science</em>. Capítulo 4 (Funções). Disponível gratuitamente
+online.</p></li>
+<li><p><a
+href="https://www.maths.tcd.ie/pub/Maths/Courseware/AlgorithmicEntropy/EntropyChapters/PrefixFreeCodes.pdf"
+class="uri">https://www.maths.tcd.ie/pub/Maths/Courseware/AlgorithmicEntropy/EntropyChapters/PrefixFreeCodes.pdf</a></p></li>
+<li><p><a
+href="https://www.inf.ufsc.br/~roberto.willrich/Ensino/INE5602/restrito/ii-cap2.PDF"
+class="uri">https://www.inf.ufsc.br/~roberto.willrich/Ensino/INE5602/restrito/ii-cap2.PDF</a></p></li>
+<li><p><a
+href="https://home.ipipan.waw.pl/l.debowski/docs/wyklady/IT_and_statistics_IPI_PAN/IT8_02_Source_Coding.pdf"
+class="uri">https://home.ipipan.waw.pl/l.debowski/docs/wyklady/IT_and_statistics_IPI_PAN/IT8_02_Source_Coding.pdf</a></p></li>
+</ul>
+</body>
+</html>

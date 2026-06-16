@@ -1,0 +1,16 @@
+:root { --bg: #0f1117; --surface: #1a1d27; --text: #e2e8f0; --muted: #94a3b8; --accent: #1F3A8A; --accent-light: #3b82f6; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); max-width: 900px; margin: 0 auto; padding: 2rem; line-height: 1.5; }
+h1, h2, h3 { color: #ffffff; font-weight: 700; margin-top: 2rem; }
+a { color: var(--accent-light); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.hero { background: var(--surface); padding: 3rem 2rem; border-radius: 8px; border-left: 4px solid var(--accent-light); margin-bottom: 2rem; }
+.hero h1 { margin: 0 0 0.5rem 0; font-size: 2.5rem; }
+.hero p { margin: 0; color: var(--muted); font-size: 1.1rem; }
+.grid { display: block; margin-top: 1.5rem; }
+.card { background: var(--surface); border: 1px solid #2d3142; padding: 1.5rem; border-radius: 6px; margin-bottom: 1rem; }
+.card-t { font-size: 1.3rem; font-weight: bold; margin: 0 0 0.5rem 0; color: #ffffff; text-transform: capitalize; }
+.card ul { margin: 0; padding-left: 1.2rem; }
+.card li { margin: 0.4rem 0; }
+.infobox { background: var(--surface); border-left: 4px solid var(--accent); padding: 1rem; margin: 1.5rem 0; border-radius: 4px; }
+.alertbox { background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-left: 5px solid #ef4444; padding: 1rem; margin: 1.5rem 0; border-radius: 4px; }
+.citacao { background: rgba(255,255,255,0.02); border-left: 3px solid var(--muted); padding: 0.5rem 1rem; font-style: italic; margin: 1rem 0; }

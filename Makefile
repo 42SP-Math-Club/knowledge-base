@@ -132,3 +132,17 @@ clean:
 		$(MAKE) clean -C $(SUBJECTS); \
 	fi
 	@echo "  ✓ Limpeza concluída."
+
+DOCKER_IMAGE := cm42-knowledge-base-builder
+
+docker-build:
+	@echo "[Docker] Construindo a imagem com Pandoc, TeXLive e Inkscape..."
+	docker build -t $(DOCKER_IMAGE) .
+
+docker-make:
+	@echo "[Docker] Executando a compilação completa dentro do container..."
+	docker run --rm -v "$(CURDIR)":/data $(DOCKER_IMAGE) make
+
+docker-clean:
+	@echo "[Docker] Executando o clean dentro do container..."
+	docker run --rm -v "$(CURDIR)":/data $(DOCKER_IMAGE) make clean

@@ -28,6 +28,7 @@ pdf: main.tex includes.tex
 	$(LATEX_CMD) main.tex #> /dev/null
 	# Clean subproducts of Latex
 	rm -f $(OUTPUT_DIR)/*.aux $(OUTPUT_DIR)/*.log $(OUTPUT_DIR)/*.toc $(OUTPUT_DIR)/*.out $(OUTPUT_DIR)/*.nav $(OUTPUT_DIR)/*.snm
+	rm -rf svg-inkscape
 
 # ─── Convert to Web on Pandoc ────────────────────────────────────────────
 html: main.tex includes.tex
@@ -47,5 +48,4 @@ html: main.tex includes.tex
 
 clean:
 	echo "  [Clean] Removendo saídas de $(SUBJECT)"
-	rm -rf svg-inkscape/
 	rm -rf $(OUTPUT_DIR)
