@@ -1,0 +1,73 @@
+\section{Problemas}
+
+\subsection{Notação dos operadores}
+
+Nas reuniões anteriores usamos AND, OR, NOT e NAND sem nomeá-los
+formalmente. Agora que temos o vocabulário:
+
+\begin{infobox}
+  \textbf{Questão 0.} Para cada operador abaixo, escreva sua notação
+  completa $f : S \rightarrow T$ e identifique o domínio, o codomínio
+  e a imagem. Use a tabela-verdade de cada um para justificar.
+  \begin{itemize}
+    \item $\text{OR}  : \mathord{?} \rightarrow \mathord{?}$
+    \item $\text{NAND}: \mathord{?} \rightarrow \mathord{?}$
+    \item $\text{NOT} : \mathord{?} \rightarrow \mathord{?}$
+  \end{itemize}
+  Para cada um: a imagem é igual ao codomínio? Por quê?
+\end{infobox}
+
+\subsection{Propriedades e strings}
+
+\begin{infobox}
+  \textbf{Questão 1.} Considere as strings binárias abaixo como
+  funções $s : [n] \rightarrow \{0,1\}$:
+  \begin{itemize}
+    \item $s_1 = 1010$
+    \item $s_2 = 1011$
+    \item $s_3 = 0000$
+  \end{itemize}
+  Para cada uma: é injetora? É sobrejetora? Justifique olhando
+  para a coluna de saída.
+\end{infobox}
+
+\subsection{A função característica revisitada}
+
+Na Reunião~\#000 vocês construíram uma função que recebia um
+subconjunto $S \subseteq U$ (leia-se: $S$ contido em $U$, 
+onde $U = \{a, b, c, d, e\}$) e
+devolvia uma string binária de 5 bits:
+$$f : 2^U \longrightarrow \{0,1\}^5$$
+
+\begin{infobox}
+  \textbf{Questão 2.} É possível ``desfazer'' $f$? Ou seja: dado
+  qualquer string de 5 bits, você consegue sempre reconstruir
+  exatamente um subconjunto que o teria gerado?
+\end{infobox}
+
+Pense antes de ler a próxima questão.
+
+\begin{infobox}
+  \textbf{Questão 3.} Usando o vocabulário desta reunião: que
+  propriedades $f$ precisaria ter para que a resposta à Questão~1
+  fosse ``sim''? Por que cada uma delas é necessária?
+\end{infobox}
+
+\begin{infobox}
+  \textbf{Questão 4.} Prove formalmente que $f$ tem essas
+  propriedades. Lembre que $|2^U| = 2^5 = 32$ e
+  $|\{0,1\}^5| = 2^5 = 32$ --- isso ajuda, mas não é suficiente por
+  si só.
+\end{infobox}
+
+\subsection{Desafio}
+
+\begin{infobox}
+  \textbf{Desafio.} Na Reunião~\#002, listamos todas as funções
+  booleanas com 2 entradas --- eram 16. Por quê exatamente 16?
+
+  Mais geralmente: quantas funções booleanas distintas
+  $f : \{0,1\}^n \rightarrow \{0,1\}$ existem para um $n$ qualquer?
+  Tente chegar a uma fórmula em termos de $n$ e verifique que ela
+  bate com o caso $n = 2$.
+\end{infobox}

@@ -1,0 +1,43 @@
+\section{Função Matemática não é Função em C}
+
+\begin{alertbox}
+  \textbf{Cuidado.} A palavra ``função'' em C ou Python se refere a
+  um pedaço de código. Na matemática, função é apenas o mapeamento
+  abstrato de entradas para saídas --- sem código, sem execução.
+\end{alertbox}
+
+A função matemática de multiplicação $\text{MULT}(x, y) = x \cdot y$
+pode ser implementada em C de formas completamente diferentes:
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{lstlisting}[style=cstyle,numbers=none]
+int mult1(int x, int y)
+{
+    int res = 0;
+    while (y > 0)
+    {
+        res += x;
+        y--;
+    }
+    return (res);
+}
+\end{lstlisting}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{lstlisting}[style=cstyle,numbers=none]
+int mult2(int x, int y)
+{
+    return (x * y);
+}
+\end{lstlisting}
+\end{minipage}
+
+\vspace{0.5cm}
+
+Dois códigos diferentes, duas strings diferentes no disco, dois
+comportamentos diferentes no processador. Mas ambos \textbf{computam
+a mesma função matemática}: para qualquer par $(x, y)$, os dois
+devolvem $x \cdot y$.
+
+Um programa \emph{computa} uma função. Ele nunca \emph{é} a função.

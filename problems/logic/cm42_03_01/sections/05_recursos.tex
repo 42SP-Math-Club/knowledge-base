@@ -1,0 +1,88 @@
+\section{Recursos e Códigos de Suporte}
+
+\subsection{Implementações de Referência em C}
+
+\begin{lstlisting}[style=cstyle, caption=Completude Funcional com Portas NAND]
+#include <stdio.h>
+#include <stdbool.h>
+
+bool    nand(bool p, bool q) { return !(p && q); }
+
+/* Fazendo AND, OR e NOT exclusivamente com NAND */
+bool    and_nand(bool p, bool q)
+{
+    return nand(nand(p, q), nand(p, q));
+}
+
+bool    or_nand(bool p, bool q)
+{
+    return nand(nand(p, p), nand(q, q));
+}
+
+bool    not_nand(bool p)
+{
+    return nand(p, p);
+}
+\end{lstlisting}
+
+\vspace{0.4cm}
+
+\begin{lstlisting}[style=cstyle, caption=Mapeamento e Enumerabilidade de Strings Finitas]
+#include <stdio.h>
+#include "libft/libft.h"
+
+// Mapeamento: Natural -> String Binaria (N to S)
+char    *NtS(int n)
+{
+        char    *ptr;
+        char    s_tmp[2];
+        char    *result;
+
+        if (n > 1)
+        {
+                ptr = NtS(n / 2);
+                s_tmp[0] = '0' + (n % 2);
+                s_tmp[1] = '\0';
+                result = ft_strjoin(ptr, s_tmp);
+                free(ptr);
+                return (result);
+        }
+        else
+        {
+                s_tmp[0] = '0' + (n % 2);
+                s_tmp[1] = '\0';
+                return (ft_strdup(s_tmp));
+        }
+}
+
+// Mapeamento Reverso: String Binaria -> Natural (S to N)
+int     StN(const char  *s)
+{
+        int     result;
+        int     i;
+
+        result = 0;
+        i = 0;
+        while (s[i] != '\0')
+        {
+                result = (result * 2) + (s[i] - '0');
+                i++;
+        }
+        return (result);
+}
+\end{lstlisting}
+
+\begin{infobox}
+    \textbf{Conexão Teórica:} Perceba que as funções \texttt{NtS} e \texttt{StN} acima agem essencialmente como candidatas a bijeções matemáticas entre $\mathbb{N}$ e $\{0,1\}^*$, fornecendo o alicerce prático para dizer que strings finitas são perfeitamente contáveis.
+\end{infobox}
+
+\newpage
+
+\subsection{Referências Bibliográficas}
+\begin{itemize}
+  \item Barak, B. \textit{Introduction to Theoretical Computer Science}. Seção 1.4.3 (Funções) e Seção 2.6 (Tarefas computacionais como funções matemáticas). Disponível em: \url{https://introtcs.org/public/}
+  \item Lehman, E.; Leighton, F. T.; Meyer, A. R. \textit{Mathematics for Computer Science}. Capítulo 4 (Funções). Disponível gratuitamente online.
+  \item \url{https://www.maths.tcd.ie/pub/Maths/Courseware/AlgorithmicEntropy/EntropyChapters/PrefixFreeCodes.pdf}
+  \item \url{https://www.inf.ufsc.br/~roberto.willrich/Ensino/INE5602/restrito/ii-cap2.PDF}
+  \item  \url{https://home.ipipan.waw.pl/l.debowski/docs/wyklady/IT_and_statistics_IPI_PAN/IT8_02_Source_Coding.pdf}
+\end{itemize}

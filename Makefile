@@ -1,22 +1,12 @@
-.PHONY: all html index clean distclean help check-deps install-deps
-
 # ═══════════════════════════════════════════════════════════════════════════════
-#   Clube de Matemática — Knowledge Base
-#
-#   .md  (guidelines/, techniques/, explanations/, core-knowledge/,
-#          resources/, README.md)  →  pandoc  → HTML
-#   .tex (solutions/, problems/)   →  pandoc  → HTML  (--mathjax para fórmulas)
-#
-#   Dependência única para HTML: pandoc.
-#   make4ht/htlatex não são utilizados neste Makefile.
+#   Clube de Matemática — Master Makefile (Orchestrator)
 # ═══════════════════════════════════════════════════════════════════════════════
 
 DOCS_DIR   := docs
 CSS_FILE   := $(DOCS_DIR)/style.css
 INDEX_HTML := $(DOCS_DIR)/index.html
 
-
-# ─── Detecção de OS (mesmo padrão do Estatuto) ────────────────────────────────
+# ─── Detection of OS ----------------──────────────────────────────────────────
 ifeq ($(OS),Windows_NT)
     RM_DIR_CMD := rm -rf
     OS_NAME    := Windows
@@ -34,222 +24,111 @@ else
     endif
 endif
 
-# ─── Fontes ───────────────────────────────────────────────────────────────────
-# .md: todo o repositório, exceto solutions/, problems/ e docs/
-MD_SOURCES  := $(shell find . -name "*.md"    \
-                  ! -path "*/solutions/*"      \
-                  ! -path "*/problems/*"       \
-                  ! -path "*/$(DOCS_DIR)/*"    \
-                  | sed 's|^\./||' | sort)
+# Map dynamic all subdir os subjetcs
+SUBJECTS_DIR := subjects
+SUBJECTS := $(patsubst %/Makefile,%,$(wildcard problems/*/Makefile problems/*/*/Makefile))
 
-# .tex: apenas dentro de solutions/ e problems/
-TEX_SOURCES := $(shell find solutions problems \
-                  -name "*.tex" 2>/dev/null    \
-                  | sed 's|^\./||' | sort)
+.PHONY: all clean html index style $(SUBJECTS) check-deps install-deps
 
-MD_TARGETS  := $(addprefix $(DOCS_DIR)/,$(MD_SOURCES:.md=.html))
-TEX_TARGETS := $(addprefix $(DOCS_DIR)/,$(TEX_SOURCES:.tex=.html))
+all: style html index
+	@echo "  ✓ Base de conhecimento e site centralizados atualizados com sucesso!"
 
-# ═══════════════════════════════════════════════════════════════════════════════
+# ─── Verify and Install dependencies ---------------- ─────────────────────────
 
-all: html
-
-html: check-deps $(CSS_FILE) $(MD_TARGETS) $(TEX_TARGETS) $(INDEX_HTML)
-	@echo "  ✓ Knowledge base gerado em $(DOCS_DIR)/"
-	@echo "    .md  : $(words $(MD_TARGETS)) arquivo(s)"
-	@echo "    .tex : $(words $(TEX_TARGETS)) arquivo(s)"
-
-index: $(INDEX_HTML)
-
-# ─── Verificação de dependências ──────────────────────────────────────────────
 check-deps:
-	@echo "Verificando dependências..."
-	@command -v pandoc >/dev/null 2>&1 \
-	    || { echo "ERRO: pandoc não encontrado. Execute 'make install-deps'."; exit 1; }
-	@echo "  ✓ Todas as dependências OK!"
+	@echo "Verificando ferramentas do sistema..."
+	@command -v pandoc >/dev/null 2>&1 && echo "  [✓] Pandoc instalado" || echo "  [✗] Pandoc NÃO ENCONTRADO"
+	@command -v pdflatex >/dev/null 2>&1 && echo "  [✓] LaTeX (pdflatex) instalado" || echo "  [✗] LaTeX NÃO ENCONTRADO"
+	@command -v inkscape >/dev/null 2>&1 && echo "  [✓] Inkscape instalado (necessário para SVGs)" || echo "  [✗] Inkscape NÃO ENCONTRADO"
 
 install-deps:
-	@echo "=== Clube de Matemática — Instalação de dependências ($(OS_NAME)) ==="
-	@echo ""
-	@echo "  pandoc (única dependência para geração de HTML):"
-	@echo "    Linux   : sudo apt install pandoc"
-	@echo "    macOS   : brew install pandoc"
-	@echo "    Windows : https://pandoc.org/installing.html"
-	@echo ""
-	@echo "  Nota: make4ht/htlatex não são utilizados neste Makefile."
-	@echo "        O TeX Live continua necessário apenas se quiser gerar PDF."
+	@echo "Iniciando instalação de dependências para: $(OS_NAME)..."
+ifeq ($(OS_NAME),Linux)
+	sudo apt-get update
+	sudo apt-get install -y --no-install-recommends \
+		pandoc \
+		texlive-latex-base \
+		texlive-latex-recommended \
+		texlive-latex-extra \
+		texlive-science \
+		texlive-fonts-recommended \
+		inkscape
+	@echo "  ✓ Todas as dependências foram instaladas via apt-get."
+else ifeq ($(OS_NAME),macOS)
+	@command -v brew >/dev/null 2>&1 || (echo "Erro: Homebrew não encontrado. Instale o Homebrew primeiro." && exit 1)
+	brew install pandoc inkscape
+	@echo "Instalando ecossistema LaTeX (pode demorar)..."
+	brew install --cask mactex-no-gui
+	@echo "  ✓ Dependências do Mac instaladas via Homebrew."
+else ifeq ($(OS_NAME),Windows)
+	@echo "Executando instalador via winget (certifique-se de estar no terminal como Admin)..."
+	winget install JohnMacFarlane.Pandoc
+	winget install Inkscape.Inkscape
+	@echo "Aviso: Para o LaTeX no Windows, baixe e instale o MiKTeX manualmente em: https://miktex.org/"
+else
+	@echo "Sistema operacional não suportado automaticamente. Instale o Pandoc, TexLive (completo) e Inkscape manualmente."
+endif
 
-# ─── CSS compartilhado (aplicado a todos os arquivos via pandoc) ──────────────
-$(CSS_FILE):
+# ─── Geneartion of style (Style Dark Mode 42) ---──────────────────────────────
+style:
 	@mkdir -p $(DOCS_DIR)
-	@echo "Gerando stylesheet..."
-	@printf '%s\n'                                                               \
-	    ':root {'                                                                \
-	    '    --bg:      #0f1117;'                                                \
-	    '    --surface: #1a1d27;'                                                \
-	    '    --border:  #2a2d3a;'                                                \
-	    '    --text:    #e2e4ed;'                                                \
-	    '    --muted:   #7a7d8a;'                                                \
-	    '    --accent:  #7c9cff;'                                                \
-	    '    --math:    #c3a6ff;'                                                \
-	    '    --code-bg: #1e2130;'                                                \
-	    '}'                                                                      \
-	    '* { box-sizing: border-box; margin: 0; padding: 0; }'                  \
-	    'body { font-family: Georgia, "Times New Roman", serif;'                 \
-	    '       background: var(--bg); color: var(--text);'                     \
-	    '       line-height: 1.75; max-width: 860px;'                           \
-	    '       margin: 0 auto; padding: 2.5rem 2rem; }'                        \
-	    'h1,h2,h3,h4 { font-family: "Palatino Linotype", Palatino, serif;'     \
-	    '               color: var(--accent); margin: 2rem 0 .75rem; }'         \
-	    'h1 { font-size: 2rem; border-bottom: 1px solid var(--border);'         \
-	    '     padding-bottom: .5rem; }'                                          \
-	    'h2 { font-size: 1.4rem; }'                                              \
-	    'h3 { font-size: 1.15rem; color: var(--math); }'                        \
-	    'a  { color: var(--accent); text-decoration: none; }'                   \
-	    'a:hover { text-decoration: underline; }'                                \
-	    'p  { margin: .75rem 0; }'                                               \
-	    'code { font-family: "Fira Code", Consolas, monospace;'                 \
-	    '       background: var(--code-bg); border: 1px solid var(--border);'   \
-	    '       border-radius: 4px; padding: .1em .4em; font-size: .9em; }'     \
-	    'pre  { background: var(--code-bg); border: 1px solid var(--border);'   \
-	    '       border-radius: 6px; padding: 1rem;'                             \
-	    '       overflow-x: auto; margin: 1rem 0; }'                            \
-	    'pre code { border: none; background: none; padding: 0; }'              \
-	    'blockquote { border-left: 3px solid var(--math);'                      \
-	    '             padding-left: 1rem; color: var(--muted); margin: 1rem 0; }'\
-	    'table { border-collapse: collapse; width: 100%; margin: 1rem 0; }'     \
-	    'th    { background: var(--surface); color: var(--accent); }'           \
-	    'th,td { border: 1px solid var(--border); padding: .5rem .75rem; }'     \
-	    'hr    { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }'\
-	    > $@
+	@echo "[Master] Atualizando CSS Global..."
+	@printf '%s\n' \
+	    ':root { --bg: #0f1117; --surface: #1a1d27; --text: #e2e8f0; --muted: #94a3b8; --accent: #1F3A8A; --accent-light: #3b82f6; }' \
+	    'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); max-width: 900px; margin: 0 auto; padding: 2rem; line-height: 1.5; }' \
+	    'h1, h2, h3 { color: #ffffff; font-weight: 700; margin-top: 2rem; }' \
+	    'a { color: var(--accent-light); text-decoration: none; }' \
+	    'a:hover { text-decoration: underline; }' \
+	    '.hero { background: var(--surface); padding: 3rem 2rem; border-radius: 8px; border-left: 4px solid var(--accent-light); margin-bottom: 2rem; }' \
+	    '.hero h1 { margin: 0 0 0.5rem 0; font-size: 2.5rem; }' \
+	    '.hero p { margin: 0; color: var(--muted); font-size: 1.1rem; }' \
+	    '.grid { display: block; margin-top: 1.5rem; }' \
+	    '.card { background: var(--surface); border: 1px solid #2d3142; padding: 1.5rem; border-radius: 6px; margin-bottom: 1rem; }' \
+	    '.card-t { font-size: 1.3rem; font-weight: bold; margin: 0 0 0.5rem 0; color: #ffffff; text-transform: capitalize; }' \
+	    '.card ul { margin: 0; padding-left: 1.2rem; }' \
+	    '.card li { margin: 0.4rem 0; }' \
+	    '.infobox { background: var(--surface); border-left: 4px solid var(--accent); padding: 1rem; margin: 1.5rem 0; border-radius: 4px; }' \
+	    '.alertbox { background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-left: 5px solid #ef4444; padding: 1rem; margin: 1.5rem 0; border-radius: 4px; }' \
+	    '.citacao { background: rgba(255,255,255,0.02); border-left: 3px solid var(--muted); padding: 0.5rem 1rem; font-style: italic; margin: 1rem 0; }' \
+	    > $(CSS_FILE)
 
-# ─── MD → HTML (pandoc) ───────────────────────────────────────────────────────
-$(DOCS_DIR)/%.html: %.md $(CSS_FILE)
-	@mkdir -p $(dir $@)
-	@echo "  [md]  $<"
-	@REL_CSS=$$(python3 -c \
-	    "import os; print(os.path.relpath('$(CSS_FILE)', '$(dir $@)'))"); \
-	pandoc "$<" -o "$@"                             \
-	    --standalone                                 \
-	    --metadata title="$(basename $(notdir $<))" \
-	    --metadata lang=pt-BR                       \
-	    --css="$$REL_CSS"
+# ─── Recursive call of all subjects ---- ──────────────────────────────────────
+html: $(SUBJECTS)
 
-# ─── TEX → HTML (pandoc + mathjax — tolerante a LaTeX não-estrito) ───────────
-$(DOCS_DIR)/%.html: %.tex $(CSS_FILE)
-	@mkdir -p $(dir $@)
-	@echo "  [tex] $<"
-	@REL_CSS=$$(python3 -c \
-	    "import os; print(os.path.relpath('$(CSS_FILE)', '$(dir $@)'))"); \
-	pandoc "$<" -o "$@"                             \
-	    --from latex                                 \
-	    --standalone                                 \
-	    --metadata title="$(basename $(notdir $<))" \
-	    --metadata lang=pt-BR                       \
-	    --mathjax=https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js \
-	    --css="$$REL_CSS"
+$(SUBJECTS):
+	@if [ -f $@/Makefile ]; then \
+		$(MAKE) -C $@; \
+	fi
 
-# ─── index.html navegável (shell puro — sem python3) ─────────────────────────
-$(INDEX_HTML): $(MD_TARGETS) $(TEX_TARGETS) $(CSS_FILE)
-	@echo "Gerando índice de navegação..."
+# ─── Mout of Index / Dashboard of site ----────────────────────────────────────
+index:
+	@echo "[Master] Construindo página de índice principal..."
 	@{ \
 	printf '<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n'; \
-	printf '<meta charset="utf-8">\n'; \
-	printf '<title>Knowledge Base — Clube de Matemática</title>\n'; \
-	printf '<link rel="stylesheet" href="style.css">\n'; \
-	printf '<style>\n'; \
-	printf 'body{max-width:980px}\n'; \
-	printf '.hero h1{font-size:2.4rem;border:none;padding:0}\n'; \
-	printf '.hero p{color:var(--muted);margin:.25rem 0 0}\n'; \
-	printf '.sec{margin-top:2.5rem;font-size:.75rem;font-family:monospace;\n'; \
-	printf '     text-transform:uppercase;letter-spacing:.12em;\n'; \
-	printf '     color:var(--muted);border-bottom:1px solid var(--border);\n'; \
-	printf '     padding-bottom:.35rem}\n'; \
-	printf '.grid{display:grid;\n'; \
-	printf '      grid-template-columns:repeat(auto-fill,minmax(240px,1fr));\n'; \
-	printf '      gap:1rem;margin:1rem 0 0}\n'; \
-	printf '.card{background:var(--surface);border:1px solid var(--border);\n'; \
-	printf '      border-radius:8px;padding:1.1rem 1.25rem}\n'; \
-	printf '.card-t{font-size:.72rem;font-family:monospace;\n'; \
-	printf '        text-transform:uppercase;letter-spacing:.1em;\n'; \
-	printf '        color:var(--muted);margin-bottom:.6rem}\n'; \
-	printf '.card ul{list-style:none}\n'; \
-	printf '.card li{padding:.18rem 0;font-size:.88rem}\n'; \
-	printf '.card a::before{content:"-> ";color:var(--border)}\n'; \
-	printf '</style>\n</head>\n<body>\n'; \
-	printf '<div class="hero"><h1>Knowledge Base</h1>'; \
-	printf '<p>Clube de Matemática</p></div>\n'; \
-	} > $@
-	@# ── Seções simples (.md) ─────────────────────────────────────────────────
-	@for section in guidelines techniques explanations core-knowledge resources; do \
-	    dir="$(DOCS_DIR)/$$section"; \
-	    [ -d "$$dir" ] || continue; \
-	    files=$$(find "$$dir" -name "*.html" ! -name "index.html" 2>/dev/null | sort); \
-	    [ -n "$$files" ] || continue; \
-	    printf '<p class="sec">%s</p><div class="grid"><div class="card">\n' \
-	        "$$section" >> $@; \
-	    printf '<p class="card-t">%s</p><ul>\n' "$$section" >> $@; \
-	    echo "$$files" | while IFS= read -r f; do \
-	        rel="$${f#$(DOCS_DIR)/}"; \
-	        label="$$(basename "$$f" .html)"; \
-	        printf '  <li><a href="%s">%s</a></li>\n' "$$rel" "$$label" >> $@; \
-	    done; \
-	    printf '</ul></div></div>\n' >> $@; \
+	printf '  <meta charset="utf-8">\n  <title>Knowledge Base — Clube de Matemática</title>\n'; \
+	printf '  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n'; \
+	printf '  <div class="hero"><h1>Clube de Matemática</h1><p>42 São Paulo — Base de Conhecimento</p></div>\n'; \
+	printf '  <h2>Sessões Disponíveis</h2>\n  <div class="grid">\n'; \
+	} > $(INDEX_HTML)
+	@for dir in $(wildcard $(DOCS_DIR)/subjects/*); do \
+		sub=$$(basename $$dir); \
+		printf '    <div class="card">\n' >> $(INDEX_HTML); \
+		printf '      <div class="card-t">%s</div>\n' "$$sub" >> $(INDEX_HTML); \
+		printf '      <ul>\n' >> $(INDEX_HTML); \
+		if [ -f $$dir/index.html ]; then printf '        <li><a href="subjects/%s/index.html">Versão Web (HTML)</a></li>\n' "$$sub" >> $(INDEX_HTML); fi; \
+		if [ -f $$dir/$$sub.pdf ]; then printf '        <li><a href="subjects/%s/%s.pdf" target="_blank">Versão Caderno (PDF)</a></li>\n' "$$sub" "$$sub" >> $(INDEX_HTML); fi; \
+		printf '      </ul>\n    </div>\n' >> $(INDEX_HTML); \
 	done
-	@# ── Seções com subpastas (.tex) ──────────────────────────────────────────
-	@for section in solutions problems; do \
-	    dir="$(DOCS_DIR)/$$section"; \
-	    [ -d "$$dir" ] || continue; \
-	    printf '<p class="sec">%s</p><div class="grid">\n' "$$section" >> $@; \
-	    for sub in logic discrete-math algebra probability algorithm; do \
-	        subdir="$$dir/$$sub"; \
-	        [ -d "$$subdir" ] || continue; \
-	        files=$$(find "$$subdir" -name "*.html" ! -name "index.html" 2>/dev/null | sort); \
-	        [ -n "$$files" ] || continue; \
-	        printf '<div class="card"><p class="card-t">%s</p><ul>\n' "$$sub" >> $@; \
-	        echo "$$files" | while IFS= read -r f; do \
-	            rel="$${f#$(DOCS_DIR)/}"; \
-	            label="$$(basename "$$f" .html)"; \
-	            printf '  <li><a href="%s">%s</a></li>\n' "$$rel" "$$label" >> $@; \
-	        done; \
-	        printf '</ul></div>\n' >> $@; \
-	    done; \
-	    printf '</div>\n' >> $@; \
-	done
-	@# ── README ───────────────────────────────────────────────────────────────
-	@[ -f "$(DOCS_DIR)/README.html" ] && \
-	    printf '<p class="sec">readme</p><p><a href="README.html">README</a></p>\n' \
-	    >> $@ || true
-	@printf '</body></html>\n' >> $@
-	@echo "  ✓ $(INDEX_HTML)"
+	@{ \
+	printf '  </div>\n</body>\n</html>\n'; \
+	} >> $(INDEX_HTML)
+	@echo "  ✓ $(INDEX_HTML) atualizado."
 
-# ─── Limpeza ──────────────────────────────────────────────────────────────────
+# ─── General clean ────────────────────────────────────────────────────────────
 clean:
-	@echo "Removendo $(DOCS_DIR)/..."
-	@$(RM_DIR_CMD) $(DOCS_DIR)
-	@echo "  ✓ Tudo limpo."
-
-distclean: clean
-
-# ─── Ajuda ────────────────────────────────────────────────────────────────────
-help:
-	@echo "=== Clube de Matemática — Knowledge Base ==="
-	@echo ""
-	@echo "  Sistema operacional : $(OS_NAME)"
-	@echo "  Saída               : $(DOCS_DIR)/"
-	@echo "  Fontes .md          : $(words $(MD_SOURCES)) arquivo(s)"
-	@echo "  Fontes .tex         : $(words $(TEX_SOURCES)) arquivo(s)"
-	@echo ""
-	@echo "Targets:"
-	@echo "  make              Converte tudo e gera o índice"
-	@echo "  make index        Regenera apenas o índice"
-	@echo "  make check-deps   Verifica dependências"
-	@echo "  make install-deps Instala dependências"
-	@echo "  make clean        Remove $(DOCS_DIR)/"
-	@echo "  make help         Exibe esta mensagem"
-	@echo ""
-	@echo "Uso típico (primeira vez):"
-	@echo "  make install-deps && make"
-	@echo ""
-	@echo "Dependência única para HTML:"
-	@echo "  pandoc  — converte tanto .md quanto .tex → HTML"
+	@echo "[Master] Limpando arquivos distribuídos em $(DOCS_DIR)/..."
+	$(RM_DIR_CMD) $(DOCS_DIR)
+	if [ -f $(SUBJECTS)/Makefile ]; then \
+		$(MAKE) clean -C $(SUBJECTS); \
+	fi
+	@echo "  ✓ Limpeza concluída."

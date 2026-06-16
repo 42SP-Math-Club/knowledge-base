@@ -1,0 +1,42 @@
+\section{Strings e Tuplas são Funções}
+
+Considere o array em C:
+
+\begin{lstlisting}[style=cstyle]
+char s[] = "42Sp";
+\end{lstlisting}
+
+O que faz \texttt{s[i]}? Recebe um índice e devolve exatamente um
+caractere. Isso é uma função. Para formalizar, usamos a abreviação
+$[n] = \{0, 1, \dots, n{-}1\}$ para o conjunto dos índices de tamanho
+$n$ --- as mesmas posições que \texttt{s[0]}, \texttt{s[1]}, \dots
+usam em C. A string acima é a função:
+$$s : [4] \rightarrow \Sigma$$
+onde $\Sigma$ é o alfabeto (ASCII, por exemplo). Os valores são:
+$$s(0) = \texttt{'4'},\quad s(1) = \texttt{'2'},\quad
+  s(2) = \texttt{'S'},\quad s(3) = \texttt{'p'}$$
+
+O mesmo vale para qualquer sequência ordenada. Uma \textbf{tupla} é
+exatamente isso: uma sequência de valores em ordem, onde cada posição
+tem exatamente um elemento. Por exemplo, a tupla $(3,\, 5,\, {-2})$
+tem três posições:
+$$v(0)=3,\quad v(1)=5,\quad v(2)=-2$$
+Formalmente, uma tupla de tamanho $n$ com elementos de um conjunto $A$
+é uma função $v : [n] \rightarrow A$. Para o exemplo acima,
+$v : [3] \rightarrow \mathbb{Z}$.
+
+A notação de colchetes \texttt{v[i]} que vocês já usam em C é,
+literalmente, a avaliação dessa função no índice $i$.
+
+\subsection{Strings binárias}
+
+Um caso especial importante: quando o codomínio é $\{0,1\}$, a função
+$x : [n] \rightarrow \{0,1\}$ representa uma string binária de $n$
+bits. A string $1011$ corresponde a:
+$$x(0)=1,\quad x(1)=0,\quad x(2)=1,\quad x(3)=1$$
+
+Isso conecta com o bit masking da Reunião~\#000: a função
+característica que construímos lá devolvia exatamente uma string
+assim --- uma tupla de 5 bits representando quais elementos estavam
+no subconjunto $S$:
+$$f : 2^U \rightarrow \{0,1\}^5$$

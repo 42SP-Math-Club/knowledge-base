@@ -1,0 +1,239 @@
+\section{O que é uma Função?}
+
+Na reunião anterior, trabalhamos com operadores lógicos como AND, OR e
+NOT. Usamos tabelas-verdade para descrever o que cada um faz:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}ccc@{}}
+  \toprule
+  $p$ & $q$ & $p \land q$ \\
+  \midrule
+  V & V & V \\
+  V & F & F \\
+  F & V & F \\
+  F & F & F \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Cada linha da tabela associa um par de entradas $(p, q)$ a exatamente
+uma saída. Podemos escrever isso como:
+$$f(p, q) = p \land q$$
+Essa notação diz: ``dado o par $(p, q)$, $f$ devolve $p \land q$''.
+E para descrever de onde vêm as entradas e para onde vai a saída:
+$$f : S \rightarrow T$$
+
+onde $S$ são as entradas da tabela e $T = \{V, F\}$ é o conjunto
+dos resultados possíveis.
+
+Nunca dois resultados para a mesma entrada, nunca nenhum.
+Esse padrão --- uma regra que leva cada entrada a exatamente uma saída
+--- é o que chamamos de \textbf{função}.
+
+\subsection{A seta}
+
+Na lógica proposicional, já usamos a seta para escrever ``se $p$,
+então $q$'':
+$$p \rightarrow q$$
+Ela indica uma direção: de $p$ para $q$. A mesma seta aparece quando
+descrevemos uma função:
+$$f : S \rightarrow T$$
+A leitura é a mesma: $f$ vai \emph{de} $S$ \emph{para} $T$ --- cada
+elemento de $S$ leva a exatamente um elemento de $T$.
+
+\subsection{A notação de conjunto com expoente}
+
+Na tabela do AND, as entradas são pares $(p, q)$ onde cada valor
+é $V$ ou $F$. O conjunto de todos esses pares possíveis --- as quatro
+linhas da tabela --- é escrito como $\{V, F\}^2$. O expoente indica
+quantos valores formam cada entrada:
+\begin{itemize}
+  \item $\{V, F\}^1 = \{V, F\}$ --- entradas simples, como no NOT
+  \item $\{V, F\}^2 = \{(V,V),\,(V,F),\,(F,V),\,(F,F)\}$ --- pares,
+        como no AND, OR e NAND
+\end{itemize}
+
+\newpage
+\subsection{Tabela-verdade e função são a mesma coisa}
+
+Uma tabela-verdade \emph{é} uma função escrita de forma tabular.
+A correspondência é direta:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  \textbf{Tabela-verdade} & \textbf{Função} \\
+  \midrule
+  Colunas de entrada      & Domínio $S$ \\
+  Coluna de saída         & Codomínio $T$ \\
+  Uma linha               & Um par $\bigl(x,\, f(x)\bigr)$ \\
+  Todas as linhas         & A função completa \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+A condição de que cada combinação de entradas aparece exatamente uma
+vez na tabela é exatamente a condição de que é uma função.
+
+\begin{infobox}
+  Uma \textbf{função} $f$ de um conjunto $S$ para um conjunto $T$,
+  escrita $f : S \rightarrow T$, é uma regra que associa a cada
+  elemento de $S$ exatamente um elemento de $T$.
+
+  O conjunto $S$ é chamado de \textbf{domínio} --- as entradas
+  possíveis. O conjunto $T$ é chamado de \textbf{codomínio} --- onde
+  as saídas vivem. A \textbf{imagem} de $f$ é o conjunto dos valores
+  que $f$ de fato assume --- nem sempre igual ao codomínio.
+\end{infobox}
+
+Todos os operadores que vimos até agora são funções booleanas:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  \textbf{Operador} & \textbf{Tipo} & \textbf{Descrição} \\
+  \midrule
+    $\text{NOT}$  & $\{V,F\} \rightarrow \{V,F\}$ & Negação \\
+    $\text{AND}$  & $\{V,F\}^2 \rightarrow \{V,F\}$ & Conjunção \\
+    $\text{OR}$   & $\{V,F\}^2 \rightarrow \{V,F\}$ & Disjunção \\
+    $\text{NAND}$ & $\{V,F\}^2 \rightarrow \{V,F\}$ & Negação da conjunção \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Imagem vs.\ codomínio.} O NAND tem codomínio $\{V,F\}$ e
+imagem $\{V,F\}$ --- ambos os valores aparecem como saída (verifique
+na tabela-verdade). Já um operador que sempre retorna $V$,
+independente das entradas, teria codomínio $\{V,F\}$ mas imagem
+$\{V\}$ --- o valor $F$ nunca apareceria.
+
+\newpage
+\subsection{Propriedades de Funções}
+
+Três propriedades descrevem como uma função se comporta em relação ao
+domínio e ao codomínio.
+
+\vspace{0.5cm}
+\noindent
+\begin{minipage}[t]{0.30\textwidth}
+  \centering
+  \textbf{Injetora}\\[4pt]
+  {\small $f : \{0,1\} \rightarrow \{0,1,2\}$}\\[2pt]
+  {\small $f(0)=0,\quad f(1)=1$}
+
+  \vspace{0.4cm}
+  \begin{tikzpicture}
+    % domínio
+    \draw[thick] (0,1) ellipse (0.6cm and 1.2cm);
+    \node[font=\small] at (0, 2.5) {domínio};
+    \filldraw (0, 1.6) circle (2pt) node[left, font=\small] {0};
+    \filldraw (0, 0.4) circle (2pt) node[left, font=\small] {1};
+
+    % codomínio
+    \draw[thick] (2.8,1) ellipse (0.6cm and 1.6cm);
+    \node[font=\small] at (2.8, 2.9) {codomínio};
+    \filldraw (2.8, 1.9) circle (2pt) node[right, font=\small] {0};
+    \filldraw (2.8, 1.0) circle (2pt) node[right, font=\small] {1};
+    \filldraw (2.8, 0.1) circle (2pt) node[right, font=\small] {2};
+
+    % Setas
+    \draw[-stealth, thick] (0.1, 1.6) -- (2.65, 1.9);
+    \draw[-stealth, thick] (0.1, 0.4) -- (2.65, 1.0);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  {\small entradas diferentes\\$\to$ saídas diferentes \checkmark}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.30\textwidth}
+  \centering
+  \textbf{Sobrejetora}\\[4pt]
+  {\small $f : \{0,1,2\} \rightarrow \{0,1\}$}\\[2pt]
+  {\small $f(0)=0,\ f(1)=1,\ f(2)=1$}
+
+  \vspace{0.4cm}
+  \begin{tikzpicture}
+    % domínio
+    \draw[thick] (0,1) ellipse (0.6cm and 1.6cm);
+    \node[font=\small] at (0, 2.9) {domínio};
+    \filldraw (0, 1.9) circle (2pt) node[left, font=\small] {0};
+    \filldraw (0, 1.0) circle (2pt) node[left, font=\small] {1};
+    \filldraw (0, 0.1) circle (2pt) node[left, font=\small] {2};
+
+    % codomínio
+    \draw[thick] (2.8,1) ellipse (0.6cm and 1.2cm);
+    \node[font=\small] at (2.8, 2.5) {codomínio};
+    \filldraw (2.8, 1.6) circle (2pt) node[right, font=\small] {0};
+    \filldraw (2.8, 0.4) circle (2pt) node[right, font=\small] {1};
+
+    % Setas
+    \draw[-stealth, thick] (0.1, 1.9) -- (2.65, 1.6);
+    \draw[-stealth, thick] (0.1, 1.0) -- (2.65, 0.4);
+    \draw[-stealth, thick] (0.1, 0.1) -- (2.65, 0.4);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  {\small todo codomínio\\é atingido \checkmark}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.30\textwidth}
+  \centering
+  \textbf{Bijetora}\\[4pt]
+  {\small $f : \{0,1\} \rightarrow \{0,1\}$}\\[2pt]
+  {\small $f(0)=1,\quad f(1)=0$}
+
+  \vspace{0.4cm}
+  \begin{tikzpicture}
+    % domínio
+    \draw[thick] (0,1) ellipse (0.6cm and 1.2cm);
+    \node[font=\small] at (0, 2.5) {domínio};
+    \filldraw (0, 1.6) circle (2pt) node[left, font=\small] {0};
+    \filldraw (0, 0.4) circle (2pt) node[left, font=\small] {1};
+
+    %  codomínio
+    \draw[thick] (2.8,1) ellipse (0.6cm and 1.2cm);
+    \node[font=\small] at (2.8, 2.5) {codomínio};
+    \filldraw (2.8, 1.6) circle (2pt) node[right, font=\small] {0};
+    \filldraw (2.8, 0.4) circle (2pt) node[right, font=\small] {1};
+
+    % Setas cruzadas
+    \draw[-stealth, thick] (0.1, 1.6) -- (2.65, 0.4);
+    \draw[-stealth, thick] (0.1, 0.4) -- (2.65, 1.6);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  {\small injetora \checkmark\\e sobrejetora \checkmark}
+\end{minipage}
+
+\vspace{0.6cm}
+
+\subsection{Sumário de Notações}
+
+Cada vez mais vamos usar notação. Pois conforme seguimos, será difícil usar a linguagem natural para descrever alguns dispositivos matemáticos. (É possível, mas provavelmente vai ficar maior do que descrever em algumas linhas de notação)
+
+Mas não se prende a notação: \textbf{procure entender a lógica}.
+
+Então aqui está um sumário para consulta para este material:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  \textbf{Notação} & \textbf{Leitura} & \textbf{Significado} \\
+  \midrule
+  $f : S \rightarrow T$   & ``$f$ de $S$ para $T$''       & função com domínio $S$ e codomínio $T$ \\
+  $f(x)$                  & ``$f$ de $x$''                & valor de $f$ na entrada $x$ \\
+  $\text{Im}(f)$          & ``imagem de $f$''             & conjunto dos valores que $f$ assume \\
+  $A^n$                   & ``$A$ à potência $n$''        & sequências de $n$ elementos de $A$ \\
+  $|S|$                   & ``cardinalidade de $S$''      & número de elementos de $S$ \\
+  $[n]$                   & ``intervalo $n$''             & conjunto $\{0, 1, \dots, n-1\}$ \\
+  $\Sigma$                & ``sigma''                     & alfabeto — conjunto de símbolos possíveis \\
+  $2^U$                   & ``partes de $U$''             & conjunto de todos os subconjuntos de $U$ \\
+  $A \subseteq B$         & ``$A$ contido em $B$''        & todo elemento de $A$ também está em $B$ \\
+  $\mathbb{Z}$            & ``inteiros''                  & conjunto dos números inteiros \\
+  \bottomrule
+\end{tabular}
+\end{center}
