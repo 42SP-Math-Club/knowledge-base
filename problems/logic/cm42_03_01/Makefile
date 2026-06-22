@@ -21,23 +21,18 @@ all: pdf html
 pdf: main.tex includes.tex
 	echo "  [TeX -> PDF] Compilando sessão: $(SUBJECT)"
 	mkdir -p $(OUTPUT_DIR)
-	# Copy temporary resources to build/ to Latex
 	cp -r resources/* $(OUTPUT_DIR)/ #2>/dev/null || true
-	# Run pdfLatex twice to garantee the pages, summary and references
 	$(LATEX_CMD) main.tex #> /dev/null
 	$(LATEX_CMD) main.tex #> /dev/null
-	# Clean subproducts of Latex
 	rm -f $(OUTPUT_DIR)/*.aux $(OUTPUT_DIR)/*.log $(OUTPUT_DIR)/*.toc $(OUTPUT_DIR)/*.out $(OUTPUT_DIR)/*.nav $(OUTPUT_DIR)/*.snm
 	rm -rf svg-inkscape
 
-# ─── Convert to Web on Pandoc ────────────────────────────────────────────
+# ─── Convert to Web using Pandoc ────────────────────────────────────────────
 html: main.tex includes.tex
 	echo "  [TeX -> HTML] Convertendo sessão: $(SUBJECT)"
 	mkdir -p $(OUTPUT_DIR)
-	# Copy the recources of image to site render in web
 	mkdir -p $(OUTPUT_DIR)/resources
 	cp -r resources/* $(OUTPUT_DIR)/resources/ #2>/dev/null || true
-	# Render on Pandoc to MathJax to perfect equations
 	pandoc main.tex -o $(TARGET_HTML) \
 		--from latex \
 		--standalone \
@@ -45,6 +40,36 @@ html: main.tex includes.tex
 		--css="../../style.css" \
 		--metadata title="Clube de Matemática — $(SUBJECT)" \
 		--metadata lang=pt-BR
+
+# ─── Convert to Web using latexml ────────────────────────────────────────────
+html-latexml: main.tex includes.tex
+	@echo "  [TeX -> HTML via LaTeXML] Convertendo sessão: $(SUBJECT)"
+	mkdir -p $(OUTPUT_DIR)
+	mkdir -p $(OUTPUT_DIR)/resources
+	cp -r resources/* $(OUTPUT_DIR)/resources/ 2>/dev/null || true
+	latexml --dest=$(OUTPUT_DIR)/$(SUBJECT).xml main.tex
+	latexmlpost --dest=$(OUTPUT_DIR)/index.html \
+		--format=html5 \
+		--mathml \
+		--css=../../style.css \
+		--navigationtoc=context \
+		$(OUTPUT_DIR)/$(SUBJECT).xml
+	rm -f $(OUTPUT_DIR)/$(SUBJECT).xml
+
+# ─── Convert to Web using make4ht ───────────────────────────────────────
+html-tex4ht: main.tex includes.tex
+	@echo "  [TeX -> HTML via tex4ht] Convertendo: $(SUBJECT)"
+	mkdir -p $(OUTPUT_DIR)
+	mkdir -p $(OUTPUT_DIR)/resources
+	cp -r resources/* $(OUTPUT_DIR)/resources/ 2>/dev/null || true
+	make4ht -ulm draft -s -f html5 \
+		-c ../../../config.cfg \
+		-d $(OUTPUT_DIR) \
+		main.tex \
+		"mathml,mathjax,charset=utf-8"
+	mv $(OUTPUT_DIR)/main.html $(OUTPUT_DIR)/index.html
+	rm -f $(OUTPUT_DIR)/*.aux $(OUTPUT_DIR)/*.log $(OUTPUT_DIR)/*.out $(OUTPUT_DIR)/*.tmp
+
 
 clean:
 	echo "  [Clean] Removendo saídas de $(SUBJECT)"
