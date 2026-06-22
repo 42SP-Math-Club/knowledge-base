@@ -28,7 +28,7 @@ endif
 SUBJECTS_DIR := subjects
 SUBJECTS := $(patsubst %/Makefile,%,$(wildcard problems/*/Makefile problems/*/*/Makefile))
 
-.PHONY: all clean html index style $(SUBJECTS) check-deps install-deps
+.PHONY: all clean distclean html pdf index style $(SUBJECTS) check-deps install-deps
 
 all: style html index
 	@echo "  ✓ Base de conhecimento e site centralizados atualizados com sucesso!"
@@ -39,7 +39,8 @@ check-deps:
 	@echo "Verificando ferramentas do sistema..."
 	@command -v pandoc >/dev/null 2>&1 && echo "  [✓] Pandoc instalado" || echo "  [✗] Pandoc NÃO ENCONTRADO"
 	@command -v pdflatex >/dev/null 2>&1 && echo "  [✓] LaTeX (pdflatex) instalado" || echo "  [✗] LaTeX NÃO ENCONTRADO"
-	@command -v inkscape >/dev/null 2>&1 && echo "  [✓] Inkscape instalado (necessário para SVGs)" || echo "  [✗] Inkscape NÃO ENCONTRADO"
+	@command -v python3 >/dev/null 2>&1 && echo "  [✓] Python 3 instalado" || echo "  [✗] Python 3 NÃO ENCONTRADO"
+	@command -v dvisvgm >/dev/null 2>&1 && echo "  [✓] dvisvgm instalado (necessário para SVGs)" || echo "  [✗] dvisvgm NÃO ENCONTRADO"
 
 install-deps:
 	@echo "Iniciando instalação de dependências para: $(OS_NAME)..."
@@ -52,21 +53,22 @@ ifeq ($(OS_NAME),Linux)
 		texlive-latex-extra \
 		texlive-science \
 		texlive-fonts-recommended \
-		inkscape
+		python3 \
+		dvisvgm
 	@echo "  ✓ Todas as dependências foram instaladas via apt-get."
 else ifeq ($(OS_NAME),macOS)
 	@command -v brew >/dev/null 2>&1 || (echo "Erro: Homebrew não encontrado. Instale o Homebrew primeiro." && exit 1)
-	brew install pandoc inkscape
+	brew install pandoc python dvisvgm
 	@echo "Instalando ecossistema LaTeX (pode demorar)..."
 	brew install --cask mactex-no-gui
 	@echo "  ✓ Dependências do Mac instaladas via Homebrew."
 else ifeq ($(OS_NAME),Windows)
 	@echo "Executando instalador via winget (certifique-se de estar no terminal como Admin)..."
 	winget install JohnMacFarlane.Pandoc
-	winget install Inkscape.Inkscape
 	@echo "Aviso: Para o LaTeX no Windows, baixe e instale o MiKTeX manualmente em: https://miktex.org/"
+	@echo "Aviso: Instale também Python 3 e dvisvgm manualmente."
 else
-	@echo "Sistema operacional não suportado automaticamente. Instale o Pandoc, TexLive (completo) e Inkscape manualmente."
+	@echo "Sistema operacional não suportado automaticamente. Instale o Pandoc, TexLive (completo), Python 3 e dvisvgm manualmente."
 endif
 
 # ─── Geneartion of style (Style Dark Mode 42) ---──────────────────────────────
@@ -74,22 +76,55 @@ style:
 	@mkdir -p $(DOCS_DIR)
 	@echo "[Master] Atualizando CSS Global..."
 	@printf '%s\n' \
-	    ':root { --bg: #0f1117; --surface: #1a1d27; --text: #e2e8f0; --muted: #94a3b8; --accent: #1F3A8A; --accent-light: #3b82f6; }' \
+	    ':root { --bg: #ffffff; --surface: #f1f5f9; --text: #1e293b; --muted: #64748b; --accent: #1F3A8A; --accent-light: #2563eb; --code-bg: #f8fafc; --code-border: #e2e8f0; --code-text: #1e293b; }' \
+	    ':root.dark-mode { --bg: #0f1117; --surface: #1a1d27; --text: #e2e8f0; --muted: #94a3b8; --accent: #1F3A8A; --accent-light: #3b82f6; --code-bg: #13161f; --code-border: #2d3142; --code-text: #e2e8f0; }' \
 	    'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); max-width: 900px; margin: 0 auto; padding: 2rem; line-height: 1.5; }' \
-	    'h1, h2, h3 { color: #ffffff; font-weight: 700; margin-top: 2rem; }' \
+	    'h1, h2, h3 { color: var(--text); font-weight: 700; margin-top: 2rem; }' \
 	    'a { color: var(--accent-light); text-decoration: none; }' \
 	    'a:hover { text-decoration: underline; }' \
 	    '.hero { background: var(--surface); padding: 3rem 2rem; border-radius: 8px; border-left: 4px solid var(--accent-light); margin-bottom: 2rem; }' \
 	    '.hero h1 { margin: 0 0 0.5rem 0; font-size: 2.5rem; }' \
 	    '.hero p { margin: 0; color: var(--muted); font-size: 1.1rem; }' \
 	    '.grid { display: block; margin-top: 1.5rem; }' \
-	    '.card { background: var(--surface); border: 1px solid #2d3142; padding: 1.5rem; border-radius: 6px; margin-bottom: 1rem; }' \
-	    '.card-t { font-size: 1.3rem; font-weight: bold; margin: 0 0 0.5rem 0; color: #ffffff; text-transform: capitalize; }' \
+	    '.card { background: var(--surface); border: 1px solid var(--code-border); padding: 1.5rem; border-radius: 6px; margin-bottom: 1rem; }' \
+	    '.card-t { font-size: 1.3rem; font-weight: bold; margin: 0 0 0.5rem 0; color: var(--text); text-transform: capitalize; }' \
 	    '.card ul { margin: 0; padding-left: 1.2rem; }' \
 	    '.card li { margin: 0.4rem 0; }' \
 	    '.infobox { background: var(--surface); border-left: 4px solid var(--accent); padding: 1rem; margin: 1.5rem 0; border-radius: 4px; }' \
 	    '.alertbox { background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; border-left: 5px solid #ef4444; padding: 1rem; margin: 1.5rem 0; border-radius: 4px; }' \
 	    '.citacao { background: rgba(255,255,255,0.02); border-left: 3px solid var(--muted); padding: 0.5rem 1rem; font-style: italic; margin: 1rem 0; }' \
+	    '' \
+	    '/* --- Tables --- */' \
+	    'table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; }' \
+	    'th, td { padding: 0.5rem 1rem; border: 1px solid var(--code-border); }' \
+	    'th { background: var(--surface); color: var(--text); font-weight: 700; }' \
+	    'td { background: var(--bg); }' \
+	    'tr:nth-child(even) td { background: rgba(255,255,255,0.02); }' \
+	    '' \
+	    '/* --- Code blocks --- */' \
+	    'pre { background: var(--code-bg); border: 1px solid var(--code-border); border-radius: 4px; padding: 1rem; overflow-x: auto; font-size: 0.85rem; color: var(--code-text); }' \
+	    'code { font-family: "Fira Code", "Cascadia Code", "JetBrains Mono", "Consolas", monospace; font-size: 0.9em; }' \
+	    'pre code { background: none; padding: 0; border: none; }' \
+	    '.code-caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; text-align: center; }' \
+	    '.code-block-wrapper { margin: 1.5rem 0; }' \
+	    '' \
+	    '/* --- Images --- */' \
+	    'img { max-width: 100%; height: auto; }' \
+	    '' \
+	    '/* --- Header / theme toggle --- */' \
+	    '.site-header { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--code-border); }' \
+	    '.theme-toggle { background: var(--surface); color: var(--text); border: 1px solid var(--code-border); border-radius: 4px; cursor: pointer; font-size: 1.1rem; padding: 4px 8px; line-height: 1; }' \
+	    '.theme-toggle:hover { border-color: var(--accent-light); }' \
+	    '' \
+	    '/* --- Center --- */' \
+	    '.center { text-align: center; }' \
+	    '' \
+	    '/* --- Title block header --- */' \
+	    'header#title-block-header { border-bottom: 2px solid var(--accent); margin-bottom: 2rem; padding-bottom: 1rem; }' \
+	    '.title { font-size: 2rem; color: var(--text); }' \
+	    '' \
+	    '/* --- Minipage side-by-side --- */' \
+	    '.minipage-wrapper { display: inline-block; vertical-align: top; width: 45%; margin: 0.5rem 2%; }' \
 	    > $(CSS_FILE)
 
 # ─── Recursive call of all subjects ---- ──────────────────────────────────────
@@ -97,10 +132,11 @@ html: $(SUBJECTS)
 
 $(SUBJECTS):
 	@if [ -f $@/Makefile ]; then \
-		$(MAKE) -C $@; \
+		$(MAKE) -C $@ all; \
 	fi
 
-# ─── Mout of Index / Dashboard of site ----────────────────────────────────────
+# ─── PDF only ---- ────────────────────────────────────────────────────────────
+pdf: $(SUBJECTS)
 index:
 	@echo "[Master] Construindo página de índice principal..."
 	@{ \
@@ -124,25 +160,24 @@ index:
 	} >> $(INDEX_HTML)
 	@echo "  ✓ $(INDEX_HTML) atualizado."
 
-# ─── General clean ────────────────────────────────────────────────────────────
+# ─── Clean (keeps output in docs/ — only removes intermediates) ──────────────
 clean:
-	@echo "[Master] Limpando arquivos distribuídos em $(DOCS_DIR)/..."
+	@for dir in $(SUBJECTS); do $(MAKE) -C $$dir clean; done
+	rm -rf tools/__pycache__/ problems/*/*/__pycache__/
+# ─── Distclean (removes all generated output) ─────────────────────────────────
+distclean: clean
 	$(RM_DIR_CMD) $(DOCS_DIR)
-	if [ -f $(SUBJECTS)/Makefile ]; then \
-		$(MAKE) clean -C $(SUBJECTS); \
-	fi
-	@echo "  ✓ Limpeza concluída."
 
 DOCKER_IMAGE := cm42-knowledge-base-builder
 
 docker-build:
-	@echo "[Docker] Construindo a imagem com Pandoc, TeXLive e Inkscape..."
+	@echo "[Docker] Construindo a imagem com Pandoc, TeXLive e dvisvgm..."
 	docker build -t $(DOCKER_IMAGE) .
 
 docker-make:
 	@echo "[Docker] Executando a compilação completa dentro do container..."
-	docker run --rm -v "$(CURDIR)":/data $(DOCKER_IMAGE) make
+	docker run --rm -v "$(CURDIR)":/data $(DOCKER_IMAGE) sh -c "make distclean && make"
 
 docker-clean:
-	@echo "[Docker] Executando o clean dentro do container..."
-	docker run --rm -v "$(CURDIR)":/data $(DOCKER_IMAGE) make clean
+	@echo "[Docker] Executando o distclean dentro do container..."
+	docker run --rm -v "$(CURDIR)":/data $(DOCKER_IMAGE) make distclean

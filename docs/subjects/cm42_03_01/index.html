@@ -4,27 +4,177 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Clube de Matem��tica ��� cm42_03_01</title>
+  <title>Clube de Matemática — cm42_03_01</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    span.underline{text-decoration: underline;}
-    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    ul.task-list{list-style: none;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="../../style.css" />
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
   <script
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
   type="text/javascript"></script>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Clube de Matem��tica ��� cm42_03_01</h1>
+<h1 class="title">Clube de Matemática — cm42_03_01</h1>
 </header>
-<div class="center">
-<div class="center">
+<div class="site-header">
+  <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema claro/escuro">&#9790;</button>
+  <span>Clube de Matem&aacute;tica @ 42 S&atilde;o Paulo</span>
+</div>
+<style>
+:root.dark-mode .sourceCode span.kw { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.dt { color: #f92672; }
+:root.dark-mode .sourceCode span.st { color: #e6db74; }
+:root.dark-mode .sourceCode span.cf { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.op { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.dv { color: #ae81ff; }
+:root.dark-mode .sourceCode span.co { color: #75715e; font-style: italic; }
+:root.dark-mode .sourceCode span.pp { color: #f92672; font-weight: bold; }
+:root.dark-mode .sourceCode span.im { color: #a6e22e; font-weight: bold; }
+:root.dark-mode .sourceCode span.ch { color: #e6db74; }
+:root.dark-mode .sourceCode span.sc { color: #ae81ff; }
+:root.dark-mode .sourceCode span.fu { color: #a6e22e; }
+:root.dark-mode .sourceCode span.ot { color: #a6e22e; }
+:root.dark-mode .sourceCode span.al { color: #f92672; font-weight: bold; }
+:root.dark-mode .sourceCode span.bn { color: #ae81ff; }
+:root.dark-mode .sourceCode span.cn { color: #f92672; }
+:root.dark-mode .sourceCode span.do { color: #75715e; font-style: italic; }
+:root.dark-mode .sourceCode span.er { color: #f92672; font-weight: bold; }
+:root.dark-mode .sourceCode span.fl { color: #ae81ff; }
+:root.dark-mode .sourceCode span.in { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.ss { color: #e6db74; }
+:root.dark-mode .sourceCode span.va { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.vs { color: #e6db74; }
+:root.dark-mode .sourceCode span.wa { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.at { color: #a6e22e; }
+:root.dark-mode .sourceCode span.an { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.cv { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.ex { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.kc { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.kp { color: #66d9ef; }
+:root.dark-mode .sourceCode span.kr { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.kt { color: #66d9ef; }
+:root.dark-mode .sourceCode span.mi { color: #ae81ff; }
+:root.dark-mode .sourceCode span.mf { color: #ae81ff; }
+:root.dark-mode .sourceCode span.mh { color: #ae81ff; }
+:root.dark-mode .sourceCode span.mo { color: #ae81ff; }
+:root.dark-mode .sourceCode span.na { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nb { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.nc { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nd { color: #a6e22e; }
+:root.dark-mode .sourceCode span.ne { color: #f92672; }
+:root.dark-mode .sourceCode span.nf { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nl { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.nn { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.no { color: #66d9ef; }
+:root.dark-mode .sourceCode span.nt { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nv { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.nx { color: #a6e22e; }
+:root.dark-mode .sourceCode span.py { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.sa { color: #e6db74; }
+:root.dark-mode .sourceCode span.si { color: #e6db74; }
+:root.dark-mode .sourceCode span.sx { color: #e6db74; }
+:root.dark-mode .sourceCode span.vc { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.vl { color: #f8f8f2; }
+</style>
+<script>
+(function() {
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.classList.add('dark-mode');
+  }
+})();
+function toggleTheme() {
+  var html = document.documentElement;
+  var isDark = html.classList.toggle('dark-mode');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+</script>
 
+<div class="center">
+<div class="center">
+<p><img src="resources/42SPcm_back.svg" style="width:45.0%"
+alt="image" /></p>
 </div>
 <p><span><strong>Reunião #003</strong></span><br />
 <span>Clube de Matemática @ 42 São Paulo</span><br />
@@ -235,6 +385,7 @@ domínio e ao codomínio.</p>
 \{0,1,2\}\)</span></span><br />
 <span><span class="math inline">\(f(0)=0,\quad
 f(1)=1\)</span></span></p>
+<p><img src="resources/diagram_11ea9192af8f90a5.svg" alt="image" /></p>
 <p><span>entradas diferentes<br />
 <span class="math inline">\(\to\)</span> saídas diferentes </span></p>
 <p><strong>Sobrejetora</strong><br />
@@ -242,6 +393,7 @@ f(1)=1\)</span></span></p>
 \{0,1\}\)</span></span><br />
 <span><span class="math inline">\(f(0)=0,\ f(1)=1,\
 f(2)=1\)</span></span></p>
+<p><img src="resources/diagram_30e07beae01d5c25.svg" alt="image" /></p>
 <p><span>todo codomínio<br />
 é atingido </span></p>
 <p><strong>Bijetora</strong><br />
@@ -249,6 +401,7 @@ f(2)=1\)</span></span></p>
 \{0,1\}\)</span></span><br />
 <span><span class="math inline">\(f(0)=1,\quad
 f(1)=0\)</span></span></p>
+<p><img src="resources/diagram_94d48376b54d831f.svg" alt="image" /></p>
 <p><span>injetora<br />
 e sobrejetora </span></p>
 <h2 id="sumário-de-notações">Sumário de Notações</h2>
@@ -356,7 +509,7 @@ class="math inline">\(\mathbb{Z}\)</span></td>
 </div>
 <h1 id="strings-e-tuplas-são-funções">Strings e Tuplas são Funções</h1>
 <p>Considere o array em C:</p>
-<pre style="cstyle"><code>char s[] = &quot;42Sp&quot;;</code></pre>
+<div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> s<span class="op">[]</span> <span class="op">=</span> <span class="st">&quot;42Sp&quot;</span><span class="op">;</span></span></code></pre></div>
 <p>O que faz <code>s[i]</code>? Recebe um índice e devolve exatamente um
 caractere. Isso é uma função. Para formalizar, usamos a abreviação <span
 class="math inline">\([n] = \{0, 1, \dots, n{-}1\}\)</span> para o
@@ -406,20 +559,22 @@ abstrato de entradas para saídas — sem código, sem execução.</p>
 <p>A função matemática de multiplicação <span
 class="math inline">\(\text{MULT}(x, y) = x \cdot y\)</span> pode ser
 implementada em C de formas completamente diferentes:</p>
-<pre style="cstyle" data-numbers="none"><code>int mult1(int x, int y)
-{
-    int res = 0;
-    while (y &gt; 0)
-    {
-        res += x;
-        y--;
-    }
-    return (res);
-}</code></pre>
-<pre style="cstyle" data-numbers="none"><code>int mult2(int x, int y)
-{
-    return (x * y);
-}</code></pre>
+<div class="sourceCode" id="cb2" data-numbers="none"><pre
+class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> mult1<span class="op">(</span><span class="dt">int</span> x<span class="op">,</span> <span class="dt">int</span> y<span class="op">)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> res <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>y <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        res <span class="op">+=</span> x<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        y<span class="op">--;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">(</span>res<span class="op">);</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb3" data-numbers="none"><pre
+class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> mult2<span class="op">(</span><span class="dt">int</span> x<span class="op">,</span> <span class="dt">int</span> y<span class="op">)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">(</span>x <span class="op">*</span> y<span class="op">);</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Dois códigos diferentes, duas strings diferentes no disco, dois
 comportamentos diferentes no processador. Mas ambos <strong>computam a
 mesma função matemática</strong>: para qualquer par <span
@@ -503,70 +658,72 @@ verifique que ela bate com o caso <span class="math inline">\(n =
 Suporte</h1>
 <h2 id="implementações-de-referência-em-c">Implementações de Referência
 em C</h2>
-<pre style="cstyle"
-data-caption="Completude Funcional com Portas NAND"><code>#include &lt;stdio.h&gt;
-#include &lt;stdbool.h&gt;
-
-bool    nand(bool p, bool q) { return !(p &amp;&amp; q); }
-
-/* Fazendo AND, OR e NOT exclusivamente com NAND */
-bool    and_nand(bool p, bool q)
-{
-    return nand(nand(p, q), nand(p, q));
-}
-
-bool    or_nand(bool p, bool q)
-{
-    return nand(nand(p, p), nand(q, q));
-}
-
-bool    not_nand(bool p)
-{
-    return nand(p, p);
-}</code></pre>
-<pre style="cstyle"
-data-caption="Mapeamento e Enumerabilidade de Strings Finitas"><code>#include &lt;stdio.h&gt;
-#include &quot;libft/libft.h&quot;
-
-// Mapeamento: Natural -&gt; String Binaria (N to S)
-char    *NtS(int n)
-{
-        char    *ptr;
-        char    s_tmp[2];
-        char    *result;
-
-        if (n &gt; 1)
-        {
-                ptr = NtS(n / 2);
-                s_tmp[0] = &#39;0&#39; + (n % 2);
-                s_tmp[1] = &#39;\0&#39;;
-                result = ft_strjoin(ptr, s_tmp);
-                free(ptr);
-                return (result);
-        }
-        else
-        {
-                s_tmp[0] = &#39;0&#39; + (n % 2);
-                s_tmp[1] = &#39;\0&#39;;
-                return (ft_strdup(s_tmp));
-        }
-}
-
-// Mapeamento Reverso: String Binaria -&gt; Natural (S to N)
-int     StN(const char  *s)
-{
-        int     result;
-        int     i;
-
-        result = 0;
-        i = 0;
-        while (s[i] != &#39;\0&#39;)
-        {
-                result = (result * 2) + (s[i] - &#39;0&#39;);
-                i++;
-        }
-        return (result);
-}</code></pre>
+<div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdbool.h&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span>    nand<span class="op">(</span><span class="dt">bool</span> p<span class="op">,</span> <span class="dt">bool</span> q<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="op">!(</span>p <span class="op">&amp;&amp;</span> q<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">/* Fazendo AND, OR e NOT exclusivamente com NAND */</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span>    and_nand<span class="op">(</span><span class="dt">bool</span> p<span class="op">,</span> <span class="dt">bool</span> q<span class="op">)</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nand<span class="op">(</span>nand<span class="op">(</span>p<span class="op">,</span> q<span class="op">),</span> nand<span class="op">(</span>p<span class="op">,</span> q<span class="op">));</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span>    or_nand<span class="op">(</span><span class="dt">bool</span> p<span class="op">,</span> <span class="dt">bool</span> q<span class="op">)</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nand<span class="op">(</span>nand<span class="op">(</span>p<span class="op">,</span> p<span class="op">),</span> nand<span class="op">(</span>q<span class="op">,</span> q<span class="op">));</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span>    not_nand<span class="op">(</span><span class="dt">bool</span> p<span class="op">)</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nand<span class="op">(</span>p<span class="op">,</span> p<span class="op">);</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><span class="code-caption"><strong>Completude Funcional com Portas
+NAND</strong></span></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&quot;libft/libft.h&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Mapeamento: Natural -&gt; String Binaria (N to S)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span>    <span class="op">*</span>NtS<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span>    <span class="op">*</span>ptr<span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span>    s_tmp<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span>    <span class="op">*</span>result<span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>n <span class="op">&gt;</span> <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                ptr <span class="op">=</span> NtS<span class="op">(</span>n <span class="op">/</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                s_tmp<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="ch">&#39;0&#39;</span> <span class="op">+</span> <span class="op">(</span>n <span class="op">%</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>                s_tmp<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="ch">&#39;</span><span class="sc">\0</span><span class="ch">&#39;</span><span class="op">;</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>                result <span class="op">=</span> ft_strjoin<span class="op">(</span>ptr<span class="op">,</span> s_tmp<span class="op">);</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>                free<span class="op">(</span>ptr<span class="op">);</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> <span class="op">(</span>result<span class="op">);</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>                s_tmp<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="ch">&#39;0&#39;</span> <span class="op">+</span> <span class="op">(</span>n <span class="op">%</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>                s_tmp<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="ch">&#39;</span><span class="sc">\0</span><span class="ch">&#39;</span><span class="op">;</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> <span class="op">(</span>ft_strdup<span class="op">(</span>s_tmp<span class="op">));</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="co">// Mapeamento Reverso: String Binaria -&gt; Natural (S to N)</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span>     StN<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span>  <span class="op">*</span>s<span class="op">)</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span>     result<span class="op">;</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span>     i<span class="op">;</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>        result <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>        i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(</span>s<span class="op">[</span>i<span class="op">]</span> <span class="op">!=</span> <span class="ch">&#39;</span><span class="sc">\0</span><span class="ch">&#39;</span><span class="op">)</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>                result <span class="op">=</span> <span class="op">(</span>result <span class="op">*</span> <span class="dv">2</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>s<span class="op">[</span>i<span class="op">]</span> <span class="op">-</span> <span class="ch">&#39;0&#39;</span><span class="op">);</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>                i<span class="op">++;</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">(</span>result<span class="op">);</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><span class="code-caption"><strong>Mapeamento e Enumerabilidade de
+Strings Finitas</strong></span></p>
 <div class="infobox">
 <p><strong>Conexão Teórica:</strong> Perceba que as funções
 <code>NtS</code> e <code>StN</code> acima agem essencialmente como
