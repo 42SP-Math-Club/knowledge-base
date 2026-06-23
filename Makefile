@@ -77,6 +77,16 @@ style:
 	    '.topic-cards { display: block; }' \
 	    '.topic.collapsed .topic-cards { display: none; }' \
 	    '.topic-title .arrow { margin-left: 0.5rem; font-size: 0.9rem; }' \
+	    '' \
+	    '/* --- Mobile responsive --- */' \
+	    '@media (max-width: 640px) {' \
+	    'body { padding: 1rem; }' \
+	    '.hero { padding: 1.5rem 1rem; }' \
+	    '.hero h1 { font-size: 1.8rem; }' \
+	    '.topic-title { font-size: 1rem; padding: 0.2rem 0.5rem; }' \
+	    '.card { padding: 1rem; }' \
+	    '.card-t { font-size: 1.1rem; }' \
+	    '}' \
 	    > $(CSS_FILE)
 
 # ─── Recursive call of all subjects ---- ──────────────────────────────────────
@@ -107,7 +117,9 @@ index: guidelines-html
 	@echo "[Master] Construindo página de índice principal..."
 	@{ \
 	printf '<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n'; \
-	printf '  <meta charset="utf-8">\n  <title>Knowledge Base — Clube de Matemática</title>\n'; \
+	printf '  <meta charset="utf-8">\n'; \
+	printf '  <meta name="viewport" content="width=device-width, initial-scale=1">\n'; \
+	printf '  <title>Knowledge Base — Clube de Matemática</title>\n'; \
 	printf '  <link rel="stylesheet" href="style.css">\n'; \
 	printf '<script>function toggleTopic(e){var t=e.closest(".topic");t.classList.toggle("collapsed");e.querySelector(".arrow").textContent=t.classList.contains("collapsed")?"▸":"▾"}</script>\n</head>\n<body>\n'; \
 	printf '  <div class="hero"><h1>Clube de Matemática</h1><p>42 São Paulo — Base de Conhecimento</p></div>\n'; \

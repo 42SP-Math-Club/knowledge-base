@@ -55,3 +55,13 @@ header#title-block-header { border-bottom: 2px solid var(--accent); margin-botto
 .topic-cards { display: block; }
 .topic.collapsed .topic-cards { display: none; }
 .topic-title .arrow { margin-left: 0.5rem; font-size: 0.9rem; }
+
+/* --- Mobile responsive --- */
+@media (max-width: 640px) {
+body { padding: 1rem; }
+.hero { padding: 1.5rem 1rem; }
+.hero h1 { font-size: 1.8rem; }
+.topic-title { font-size: 1rem; padding: 0.2rem 0.5rem; }
+.card { padding: 1rem; }
+.card-t { font-size: 1.1rem; }
+}
