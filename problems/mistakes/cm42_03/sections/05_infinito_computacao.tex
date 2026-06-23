@@ -1,0 +1,28 @@
+\section{Indo Além: O Infinito na Computação}
+
+Até agora, analisamos strings de tamanho fixo $n$. Mas o que acontece se considerarmos o conjunto de \textbf{todas} as strings possíveis de tamanho finito sobre um alfabeto $\Sigma$? Esse conjunto é denotado por $\Sigma^*$.
+
+\subsection{Conjuntos Enumeráveis}
+
+Um conjunto infinito $A$ é chamado de \textbf{enumerável} se existe uma bijeção entre ele e o conjunto dos números naturais $\mathbb{N}$. Intuitivamente, isso significa que podemos "listar" ou colocar os elementos de $A$ em uma fila ordenada ($a_0, a_1, a_2, \dots$) sem deixar ninguém de fora.
+
+O conjunto $\Sigma^*$ de todas as strings de tamanho finito é enumerável. Por exemplo, se $\Sigma = \{0, 1\}$, podemos listar $\Sigma^*$ por ordem de tamanho e depois por ordem lexicográfica:
+$$\Sigma^* = \{\varepsilon, 0, 1, 00, 01, 10, 11, 000, \dots\}$$
+(onde $\varepsilon$ representa a string vazia de comprimento 0).
+
+Como qualquer código de programação (\texttt{.c}, \texttt{.py}, ou binários compilados) é apenas uma string finita em um arquivo, concluímos que \textbf{o conjunto de todos os programas de computador possíveis é enumerável}.
+
+\subsection{O Teorema de Cantor e Limites da Computação}
+
+Considere agora o conjunto de todas as funções possíveis que recebem uma string e devolvem um único bit: $f : \Sigma^* \rightarrow \{0,1\}$. Esse conjunto mapeia todos os problemas de decisão imagináveis (funções que respondem "sim" ou "não" para uma entrada).
+
+O \textbf{Teorema de Cantor} afirma que, para qualquer conjunto $S$, o conjunto de funções de $S \rightarrow \{0,1\}$ (que possui a mesma cardinalidade do conjunto das partes $2^S$) tem uma cardinalidade estritamente maior que $S$.
+
+\begin{citacao}
+    Se $S$ é enumerável, então o conjunto de funções $f : S \rightarrow \{0,1\}$ é \textbf{não-enumerável} (sua cardinalidade é maior que a de $\mathbb{N}$).
+\end{citacao}
+
+\begin{infobox}
+    \textbf{A Consequência Fundamental:} 
+    Como o conjunto de problemas ($f : \Sigma^* \rightarrow \{0,1\}$) é não-enumerável e o conjunto de programas computáveis ($\Sigma^*$) é enumerável, existem muito mais funções do que programas. Portanto, \textbf{existem funções que nenhum computador, por mais potente que seja, jamais conseguirá computar}.
+\end{infobox}

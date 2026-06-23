@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>how-to-add-styles</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">how-to-add-styles</h1>
+</header>
+<h1 id="como-adicionar-estilos">Como Adicionar Estilos</h1>
+<p>Guia para entender e modificar a estilização dos subjects (PDF e
+HTML).</p>
+<hr />
+<h2 id="onde-o-css-é-definido">Onde o CSS é Definido</h2>
+<p>O CSS tem <strong>duas origens</strong>:</p>
+<h3 id="makefile-target-style-css-base">1. <code>Makefile</code> (target
+<code>style</code>) — CSS base</h3>
+<p>O target <code>style</code> no Makefile raiz gera
+<code>docs/style.css</code>. Contém variáveis CSS e regras para:</p>
+<ul>
+<li>Tema claro/escuro (<code>:root</code> /
+<code>:root.dark-mode</code>)</li>
+<li>Layout (<code>body</code>, <code>.hero</code>, <code>.grid</code>,
+<code>.card</code>)</li>
+<li>Tabelas (<code>table</code>, <code>th</code>, <code>td</code>)</li>
+<li>Código (<code>pre</code>, <code>code</code>)</li>
+<li>Blocos customizados (<code>.infobox</code>, <code>.alertbox</code>,
+<code>.citacao</code>)</li>
+<li>Tópicos recolhíveis (<code>.topic</code>, <code>.topic-title</code>,
+<code>.topic-cards</code>)</li>
+</ul>
+<p>Para adicionar uma regra CSS global:</p>
+<ol type="1">
+<li><p>Edite o target <code>style</code> no
+<code>Makefile</code></p></li>
+<li><p>Adicione uma linha no formato:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">&#39;    .minha-classe { propriedade:</span><span class="dt"> valor</span><span class="ch">;</span> }<span class="st">&#39; \</span></span></code></pre></div></li>
+<li><p>Rode <code>make style</code> para regenerar
+<code>docs/style.css</code></p></li>
+</ol>
+<h3 id="toolshtml-extra.lua-css-injetado-no-html-de-cada-subject">2.
+<code>tools/html-extra.lua</code> — CSS injetado no HTML de cada
+subject</h3>
+<p>O filtro Lua do Pandoc injeta um bloco <code>&lt;style&gt;</code> no
+<code>&lt;head&gt;</code> de cada página HTML de subject. Contém as
+cores Monokai para syntax highlighting no modo escuro.</p>
+<p>Para adicionar estilos específicos de subject:</p>
+<ol type="1">
+<li>Edite <code>tools/html-extra.lua</code></li>
+<li>Adicione regras dentro do bloco <code>&lt;style&gt;</code> na função
+<code>Pandoc()</code></li>
+<li>Rode <code>make html</code> para recompilar todos os subjects</li>
+</ol>
+<hr />
+<h2 id="como-funciona-o-tema-claroescuro">Como Funciona o Tema
+Claro/Escuro</h2>
+<p>O tema é controlado por:</p>
+<ul>
+<li><strong>Variáveis CSS</strong> (<code>--bg</code>,
+<code>--text</code>, <code>--surface</code>) definidas em
+<code>:root</code></li>
+<li><strong>Classe <code>.dark-mode</code></strong> no
+<code>&lt;html&gt;</code> que sobrescreve as variáveis</li>
+<li><strong><code>localStorage</code></strong> para persistir a
+preferência</li>
+<li><strong>Botão de toggle</strong> inserido pelo
+<code>html-extra.lua</code></li>
+</ul>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode css"><code class="sourceCode css"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span> {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bg</span><span class="ch">:</span> <span class="cn">#ffffff</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="va">--text</span><span class="ch">:</span> <span class="cn">#1e293b</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="in">:root</span><span class="fu">.dark-mode</span> {</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="va">--bg</span><span class="ch">:</span> <span class="cn">#0f1117</span><span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="va">--text</span><span class="ch">:</span> <span class="cn">#e2e8f0</span><span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Para adicionar uma nova cor ao tema, adicione a variável em ambos os
+blocos e use <code>var(--minha-cor)</code> nas regras.</p>
+<hr />
+<h2 id="mapeamento-latex-html">Mapeamento LaTeX → HTML</h2>
+<table>
+<thead>
+<tr class="header">
+<th>LaTeX</th>
+<th>HTML (classe)</th>
+<th>CSS</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>\begin{infobox}</code></td>
+<td><code>&lt;div class="infobox"&gt;</code></td>
+<td><code>.infobox</code></td>
+</tr>
+<tr class="even">
+<td><code>\begin{alertbox}</code></td>
+<td><code>&lt;div class="alertbox"&gt;</code></td>
+<td><code>.alertbox</code></td>
+</tr>
+<tr class="odd">
+<td><code>\begin{citacao}</code></td>
+<td><code>&lt;div class="citacao"&gt;</code></td>
+<td><code>.citacao</code></td>
+</tr>
+<tr class="even">
+<td><code>minipage</code></td>
+<td><code>&lt;div class="minipage-wrapper"&gt;</code></td>
+<td><code>.minipage-wrapper</code></td>
+</tr>
+<tr class="odd">
+<td><code>lstlisting</code></td>
+<td><code>&lt;pre&gt;&lt;code&gt;</code></td>
+<td><code>pre</code>, <code>code</code></td>
+</tr>
+<tr class="even">
+<td><code>tabular</code></td>
+<td><code>&lt;table&gt;</code></td>
+<td><code>table</code>, <code>th</code>, <code>td</code></td>
+</tr>
+<tr class="odd">
+<td><code>\includegraphics</code></td>
+<td><code>&lt;img&gt;</code></td>
+<td><code>img</code></td>
+</tr>
+</tbody>
+</table>
+<p>O filtro <code>html-extra.lua</code> também adiciona a classe
+<code>minipage-wrapper</code> a qualquer
+<code>&lt;div class="minipage"&gt;</code>.</p>
+<hr />
+<h2 id="como-adicionar-um-novo-ambiente-customizado">Como Adicionar um
+Novo Ambiente Customizado</h2>
+<p>Exemplo: adicionar um bloco <code>defbox</code> (caixa verde para
+definições).</p>
+<h3 id="em-includes.tex-todos-os-subjects">1. Em
+<code>includes.tex</code> (todos os subjects)</h3>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\newtcolorbox</span>{defbox}[1][]{enhanced,breakable,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  colback=green!5,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  colframe=green!50!black,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  boxrule=1pt,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  arc=4pt,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  left=10pt,right=10pt,top=6pt,bottom=6pt,#1}</span></code></pre></div>
+<h3 id="em-docsstyle.css-via-makefile">2. Em <code>docs/style.css</code>
+(via Makefile)</h3>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dv">&#39;.defbox { background:</span><span class="dt"> rgba(16, 185, 129, 0.1)</span><span class="ch">;</span> border: 1px solid <span class="co">#10B981; border-left: 5px solid #10B981; padding: 1rem; margin: 1.5rem 0; border-radius: 4px; }&#39; \</span></span></code></pre></div>
+<h3 id="rode-make-style-make-html">3. Rode
+<code>make style &amp;&amp; make html</code></h3>
+<hr />
+<h2 id="paleta-de-cores">Paleta de Cores</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Variável CSS</th>
+<th>Claro (padrão)</th>
+<th>Escuro</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--bg</code></td>
+<td><code>#ffffff</code></td>
+<td><code>#0f1117</code></td>
+</tr>
+<tr class="even">
+<td><code>--surface</code></td>
+<td><code>#f1f5f9</code></td>
+<td><code>#1a1d27</code></td>
+</tr>
+<tr class="odd">
+<td><code>--text</code></td>
+<td><code>#1e293b</code></td>
+<td><code>#e2e8f0</code></td>
+</tr>
+<tr class="even">
+<td><code>--muted</code></td>
+<td><code>#64748b</code></td>
+<td><code>#94a3b8</code></td>
+</tr>
+<tr class="odd">
+<td><code>--accent</code></td>
+<td><code>#1F3A8A</code></td>
+<td><code>#1F3A8A</code></td>
+</tr>
+<tr class="even">
+<td><code>--accent-light</code></td>
+<td><code>#2563eb</code></td>
+<td><code>#3b82f6</code></td>
+</tr>
+<tr class="odd">
+<td><code>--code-bg</code></td>
+<td><code>#f8fafc</code></td>
+<td><code>#13161f</code></td>
+</tr>
+<tr class="even">
+<td><code>--code-border</code></td>
+<td><code>#e2e8f0</code></td>
+<td><code>#2d3142</code></td>
+</tr>
+<tr class="odd">
+<td><code>--code-text</code></td>
+<td><code>#1e293b</code></td>
+<td><code>#e2e8f0</code></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

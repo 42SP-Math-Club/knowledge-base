@@ -1,0 +1,16 @@
+\section{O Caso Finito (Contagem de Funções)}
+
+\begin{infobox}
+  \textbf{Problema:} Quantas funções booleanas distintas $f : \{0,1\}^n \rightarrow \{0,1\}$ existem?
+\end{infobox}
+
+Uma função $f : \{0,1\}^n \rightarrow \{0,1\}$ é totalmente determinada pelos seus valores em cada uma das entradas possíveis. O domínio $\{0,1\}^n$ tem $2^n$ elementos, e para cada um deles a função pode assumir o valor $0$ ou $1$.
+
+Portanto, o número de funções booleanas distintas com $n$ entradas é:
+$$\left|\{ f : \{0,1\}^n \rightarrow \{0,1\} \}\right| = 2^{2^n}$$
+
+Para $n = 2$, isso dá $2^4 = 16$ funções --- exatamente as que enumeramos na Reunião \#002 ao listar todos os operadores lógicos possíveis sobre dois bits.
+
+\begin{infobox}
+  \textbf{Questão aberta:} O operador NAND consegue expressar todas as $2^{2^n}$ funções booleanas de $n$ entradas? Como poderíamos provar isso para qualquer $n$?
+\end{infobox}

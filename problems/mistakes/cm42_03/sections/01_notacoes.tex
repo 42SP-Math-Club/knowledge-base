@@ -1,0 +1,22 @@
+\section{Notação}
+
+Uma \textbf{função} $f$ de um conjunto $S$ para um conjunto $T$, denotada $f : S \rightarrow T$, associa a cada elemento $x \in S$ exatamente um elemento $f(x) \in T$.
+
+O conjunto $S$ é chamado de \textbf{domínio} de $f$. O conjunto $T$ é chamado de \textbf{codomínio}. A \textbf{imagem} de $f$ é o conjunto de todos os valores que $f$ de fato assume:
+$$\text{Im}(f) = \{ f(x) \mid x \in S \} \subseteq T$$
+
+Note que a imagem é sempre um subconjunto do codomínio, mas não necessariamente igual a ele.
+
+\subsection{Propriedades de funções}
+
+Dizemos que $f : S \rightarrow T$ é \textbf{injetiva} (ou \textit{one-to-one}) se elementos distintos do domínio sempre produzem imagens distintas:
+$$\forall\, x, x' \in S,\quad x \neq x' \implies f(x) \neq f(x')$$
+
+Dizemos que $f$ é \textbf{sobrejetiva} (ou \textit{onto}) se todo elemento do codomínio é imagem de algum elemento do domínio:
+$$\forall\, y \in T,\quad \exists\, x \in S \text{ tal que } f(x) = y$$
+
+Uma função que é ao mesmo tempo injetiva e sobrejetiva é chamada de \textbf{bijetiva}. Uma bijeção entre $S$ e $T$ é a forma padrão de dizer que os dois conjuntos têm o mesmo tamanho.
+
+\subsection{Funções parciais}
+
+Uma \textbf{função parcial} $f : S \rightarrow_p T$ pode ser indefinida em alguns elements do domínio. Toda função (total) é uma função parcial, mas não o contrário. Em computação, funções parciais aparecem naturalmente: um programa pode não terminar para certa entrada.

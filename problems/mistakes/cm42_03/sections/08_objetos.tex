@@ -1,0 +1,65 @@
+\section{Representação de Objetos Além dos Números}
+
+Números não são os únicos objetos matemáticos que podemos modelar como cadeias de caracteres binários (\textit{strings}). Um esquema de representação para um conjunto de objetos $\mathcal{O}$ estabelece uma ponte formal entre um domínio abstrato e o espaço computacional $\{0,1\}^*$, dividindo-se em uma função de \textbf{codificação} (mapeamento do objeto para uma \textit{string}) e uma de \textbf{decodificação} (mapeamento inverso).
+
+Formalmente, adotamos a seguinte definição abstrata:
+
+\begin{infobox}
+  \textbf{Definição (Esquema de Representação):} Seja $\mathcal{O}$ um conjunto qualquer. Um esquema de representação para $\mathcal{O}$ é um par de funções $(E, D)$ tal que:
+  \begin{itemize}
+    \item $E: \mathcal{O} \to \{0,1\}^*$ é uma função total e injetora (\textit{one-to-one}).
+    \item $D: \{0,1\}^* \to \mathcal{O}$ é uma função (possivelmente parcial ou total).
+    \item Para todo $o \in \mathcal{O}$, a relação de consistência $D(E(o)) = o$ é satisfeita.
+  \end{itemize}
+  Aqui, $E$ é conhecida como a função de \textbf{codificação} (\textit{encoding}) e $D$ como a função de \textbf{decodificação} (\textit{decoding}).
+\end{infobox}
+
+A equação de consistência $D(E(o)) = o$ garante que, quando restrita à imagem de $E$, a função $D$ recupera perfeitamente o objeto original a partir do seu código válido. Fora da imagem de $E$ (ou seja, para cadeias binárias que não correspondem a nenhuma codificação legítima), o comportamento de $D$ é matematicamente irrelevante para a validade do esquema, podendo ser parcial ou preenchido com um elemento arbitrário. Sob a ótica teórica, basta demonstrar a existência de uma codificação injetora para deduzir uma decodificação compatível:
+
+\begin{citacao}
+  \textbf{Lema:} Suponha que $E: \mathcal{O} \to \{0,1\}^*$ seja uma função injetora. Então existe uma função de decodificação $D: \{0,1\}^* \to \mathcal{O}$ tal que $D(E(o)) = o$ para todo $o \in \mathcal{O}$.
+\end{citacao}
+
+Para demonstrar este lema, fixamos um elemento arbitrário $o_0 \in \mathcal{O}$. Para cada cadeia binária $x \in \{0,1\}^*$, existe ou nenhuma ou exatamente uma única pré-imagem $o \in \mathcal{O}$ tal que $E(o) = x$, dada a injetividade de $E$. Definimos a função $D(x)$ por casos: ela retorna este único objeto $o$ caso $x$ pertença à imagem de $E$, e retorna o elemento padrão $o_0$ caso contrário. Por construção, $D(E(o)) = o$ para todo $o \in \mathcal{O}$.
+
+% ---------------------------------------------------------
+\subsection{Limitações de Espaço e Finitude}
+
+Se o conjunto de objetos $\mathcal{O}$ é finito, podemos analisar o comprimento máximo $n$ das cadeias binárias necessárias para representá-lo. Denotando por $\{0,1\}^{\le n}$ o conjunto de todas as \textit{strings} de comprimento menor ou igual a $n$, o tamanho máximo desse espaço codificado é determinado pela soma de uma progressão geométrica:
+\[ |\{0,1\}^{\le n}| = \sum_{i=0}^{n} 2^i = 2^{n+1} - 1 \]
+
+Consequentemente, a existência de uma codificação injetora $E: \mathcal{O} \to \{0,1\}^{\le n}$ exige estritamente que $|\mathcal{O}| \le 2^{n+1} - 1$. Caso tentemos mapear um conjunto de objetos cuja cardinalidade supere esse limite, não haverá espaço codificado suficiente para acomodar objetos distintos sem colisão, um colapso de injetividade ditado pelo \textbf{Princípio da Casa dos Pombos} (\textit{Pigeonhole Principle}).
+
+% ---------------------------------------------------------
+\subsection{Codificação Livre de Prefixo (\textit{Prefix-Free Encoding})}
+
+Muitas vezes desejamos codificar sequências ou tuplas de múltiplos objetos (elementos do conjunto $\mathcal{O}^*$) concatenando suas representações diretamente em uma única cadeia binária. Para que essa concatenação possa ser segmentada e decodificada de forma unívoca, impomos uma restrição sobre as palavras-código geradas na imagem da função.
+
+\begin{infobox}
+  \textbf{Definição (Prefix-Freeness):} Uma função de codificação $E: \mathcal{O} \to \{0,1\}^*$ é dita \textit{livre de prefixo} se, para qualquer par de objetos distintos $o, o' \in \mathcal{O}$, a palavra-código $E(o)$ não é um prefixo inicial da palavra-código $E(o')$. 
+\end{infobox}
+
+Quando a codificação base atende a esse critério, a função estendida para tuplas $\bar{E}: \mathcal{O}^* \to \{0,1\}^*$, definida por:
+\[ \bar{E}(o_0, o_1, \dots, o_{k-1}) = E(o_0)E(o_1)\dots E(o_{k-1}) \]
+permanece injetora, permitindo uma decodificação instantânea da esquerda para a direita.
+
+Uma construção padrão e elegante na literatura para transformar qualquer representação de \textit{strings} em um formato livre de prefixo consiste em intercalar bits de controle. Dada uma cadeia original $x = b_1b_2\dots b_n$, prefixamos cada um de seus bits com o caractere \texttt{1} e encerramos a sequência com o caractere \texttt{0}. A nova palavra-código assume o formato:
+\[ PF(x) = 1b_11b_2\dots1b_n0 \]
+
+Como o bit \texttt{0} aparece unicamente nos índices pares e atua de forma exclusiva como um delimitador final, nenhuma cadeia resultante dessa transformação pode ser prefixo de outra. Isso estabelece um esquema decodificável sem ambiguidades com uma sobrecarga linear limitada por $|PF(x)| = 2|x| + 1$.
+
+% ---------------------------------------------------------
+\subsection{Níveis de Abstração: Modelagem Matemática vs. Implementação}
+
+É crucial distinguir as propriedades matemáticas dos esquemas de codificação das restrições e convenções físicas encontradas na arquitetura real de computadores.
+
+A nível estritamente matemático, estruturas complexas como matrizes de índices, imagens (compostas por tuplas de intensidades de cor) e grafos direcionados de $n$ vértices são modelados abstratamente por funções e representados por \textit{strings} estáticas de tamanho fixo, como a cadeia $A \in \{0,1\}^{n^2}$ para uma matriz de adjacência.
+
+A nível de implementação física de hardware e software, linguagens de programação de sistemas como o C adotam \textbf{convenções de sentinela} para contornar limitações de leitura. O caractere nulo (\texttt{\char`\\0}) posicionado ao final de \textit{strings} na memória funciona como um marcador de término prático, permitindo que o sistema identifique o fim do dado. Embora essa mecânica impeça ambiguidades de leitura em tempo de execução, ela constitui uma solução pragmática de engenharia (um sentinela físico) e não deve ser confundida com a propriedade matemática de um código livre de prefixo abstrato. Ademais, layouts reais de memória para inteiros ou caracteres dependem criticamente de fatores físicos de máquina, tais como ordenação de bytes (\textit{endianness}) e codificações do sistema operacional.
+
+\begin{lstlisting}[style=cstyle, caption={Ilustracao conceitual de layouts de bytes em memoria de maquina}]
+// Layouts dependentes de arquitetura e hardware (Sem caracteres especiais aqui)
+int      value   = 2;       // 00000010 00000000 00000000 00000000 (Little Endian)
+int      neg     = -1;      // 11111111 11111111 11111111 11111111 (Complemento de 2)
+char     str[]   = "Hello"; // String terminada por byte nulo (sentinela fisico)
+\end{lstlisting}

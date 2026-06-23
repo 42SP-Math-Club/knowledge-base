@@ -1,0 +1,26 @@
+\section{Generalização}
+
+O operador \textbf{NOR} --- denotado $P \downarrow Q$ --- é definido como $\neg(P \lor Q)$. Sua tabela-verdade é:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{cc|c}
+  \toprule
+  $P$ & $Q$ & $P \downarrow Q$ \\
+  \midrule
+  V & V & F \\
+  V & F & F \\
+  F & V & F \\
+  F & F & V \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+Um conjunto de operadores é dito \textbf{funcionalmente completo} se toda proposição pode ser expressa usando apenas operadores desse conjunto. Por exemplo, $\{\neg, \land\}$ é funcionalmente completo, pois podemos expressar $\lor$ via De Morgan:
+$$P \lor Q \equiv \neg(\neg P \land \neg Q)$$
+
+Um resultado surpreendente é que um único operador pode ser suficiente para expressar toda a lógica proposicional. Tal operador é chamado de \textbf{operador funcionalmente completo}.
+
+\begin{infobox}
+  \textbf{Dever de casa:} O NOR compartilha essa propriedade com o NAND? É possível expressar $\neg$, $\land$ e $\lor$ usando apenas $\downarrow$?
+\end{infobox}

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Clube de Matemática — cm42_03</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../../style.css" />
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Clube de Matemática — cm42_03</h1>
+</header>
+<div class="site-header">
+  <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema claro/escuro">&#9790;</button>
+  <span>Clube de Matem&aacute;tica @ 42 S&atilde;o Paulo</span>
+</div>
+<style>
+:root.dark-mode .sourceCode span.kw { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.dt { color: #f92672; }
+:root.dark-mode .sourceCode span.st { color: #e6db74; }
+:root.dark-mode .sourceCode span.cf { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.op { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.dv { color: #ae81ff; }
+:root.dark-mode .sourceCode span.co { color: #75715e; font-style: italic; }
+:root.dark-mode .sourceCode span.pp { color: #f92672; font-weight: bold; }
+:root.dark-mode .sourceCode span.im { color: #a6e22e; font-weight: bold; }
+:root.dark-mode .sourceCode span.ch { color: #e6db74; }
+:root.dark-mode .sourceCode span.sc { color: #ae81ff; }
+:root.dark-mode .sourceCode span.fu { color: #a6e22e; }
+:root.dark-mode .sourceCode span.ot { color: #a6e22e; }
+:root.dark-mode .sourceCode span.al { color: #f92672; font-weight: bold; }
+:root.dark-mode .sourceCode span.bn { color: #ae81ff; }
+:root.dark-mode .sourceCode span.cn { color: #f92672; }
+:root.dark-mode .sourceCode span.do { color: #75715e; font-style: italic; }
+:root.dark-mode .sourceCode span.er { color: #f92672; font-weight: bold; }
+:root.dark-mode .sourceCode span.fl { color: #ae81ff; }
+:root.dark-mode .sourceCode span.in { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.ss { color: #e6db74; }
+:root.dark-mode .sourceCode span.va { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.vs { color: #e6db74; }
+:root.dark-mode .sourceCode span.wa { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.at { color: #a6e22e; }
+:root.dark-mode .sourceCode span.an { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.cv { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.ex { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.kc { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.kp { color: #66d9ef; }
+:root.dark-mode .sourceCode span.kr { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.kt { color: #66d9ef; }
+:root.dark-mode .sourceCode span.mi { color: #ae81ff; }
+:root.dark-mode .sourceCode span.mf { color: #ae81ff; }
+:root.dark-mode .sourceCode span.mh { color: #ae81ff; }
+:root.dark-mode .sourceCode span.mo { color: #ae81ff; }
+:root.dark-mode .sourceCode span.na { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nb { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.nc { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nd { color: #a6e22e; }
+:root.dark-mode .sourceCode span.ne { color: #f92672; }
+:root.dark-mode .sourceCode span.nf { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nl { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.nn { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.no { color: #66d9ef; }
+:root.dark-mode .sourceCode span.nt { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nv { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.nx { color: #a6e22e; }
+:root.dark-mode .sourceCode span.py { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.sa { color: #e6db74; }
+:root.dark-mode .sourceCode span.si { color: #e6db74; }
+:root.dark-mode .sourceCode span.sx { color: #e6db74; }
+:root.dark-mode .sourceCode span.vc { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.vl { color: #f8f8f2; }
+</style>
+<script>
+(function() {
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.classList.add('dark-mode');
+  }
+})();
+function toggleTheme() {
+  var html = document.documentElement;
+  var isDark = html.classList.toggle('dark-mode');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+</script>
+
+<div class="center">
+<div class="center">
+<p><img src="resources/42SPcm_back.svg" style="width:45.0%"
+alt="image" /></p>
+</div>
+<p><span><strong>Reunião #003</strong></span><br />
+<span>Clube de Matemática @ 42 São Paulo</span><br />
+</p>
+<hr />
+<p><br />
+<span>Maio de 2026</span></p>
+</div>
+<div class="infobox">
+<p><strong>Tema:</strong> Funções — o fio condutor das reuniões
+anteriores<br />
+<strong>Conexão:</strong> Bit masking (Reunião #000) e NAND (Reuniões
+#001 e #002)<br />
+<strong>Referência:</strong> Barak, B. <em>Introduction to Theoretical
+Computer Science</em>, Seções 1.4.3 e 2.6</p>
+</div>
+<h1 id="notação">Notação</h1>
+<p>Uma <strong>função</strong> <span class="math inline">\(f\)</span> de
+um conjunto <span class="math inline">\(S\)</span> para um conjunto
+<span class="math inline">\(T\)</span>, denotada <span
+class="math inline">\(f : S \rightarrow T\)</span>, associa a cada
+elemento <span class="math inline">\(x \in S\)</span> exatamente um
+elemento <span class="math inline">\(f(x) \in T\)</span>.</p>
+<p>O conjunto <span class="math inline">\(S\)</span> é chamado de
+<strong>domínio</strong> de <span class="math inline">\(f\)</span>. O
+conjunto <span class="math inline">\(T\)</span> é chamado de
+<strong>codomínio</strong>. A <strong>imagem</strong> de <span
+class="math inline">\(f\)</span> é o conjunto de todos os valores que
+<span class="math inline">\(f\)</span> de fato assume: <span
+class="math display">\[\text{Im}(f) = \{ f(x) \mid x \in S \} \subseteq
+T\]</span></p>
+<p>Note que a imagem é sempre um subconjunto do codomínio, mas não
+necessariamente igual a ele.</p>
+<h2 id="propriedades-de-funções">Propriedades de funções</h2>
+<p>Dizemos que <span class="math inline">\(f : S \rightarrow T\)</span>
+é <strong>injetiva</strong> (ou <em>one-to-one</em>) se elementos
+distintos do domínio sempre produzem imagens distintas: <span
+class="math display">\[\forall\, x, x&#39; \in S,\quad x \neq x&#39;
+\implies f(x) \neq f(x&#39;)\]</span></p>
+<p>Dizemos que <span class="math inline">\(f\)</span> é
+<strong>sobrejetiva</strong> (ou <em>onto</em>) se todo elemento do
+codomínio é imagem de algum elemento do domínio: <span
+class="math display">\[\forall\, y \in T,\quad \exists\, x \in S \text{
+tal que } f(x) = y\]</span></p>
+<p>Uma função que é ao mesmo tempo injetiva e sobrejetiva é chamada de
+<strong>bijetiva</strong>. Uma bijeção entre <span
+class="math inline">\(S\)</span> e <span
+class="math inline">\(T\)</span> é a forma padrão de dizer que os dois
+conjuntos têm o mesmo tamanho.</p>
+<h2 id="funções-parciais">Funções parciais</h2>
+<p>Uma <strong>função parcial</strong> <span class="math inline">\(f : S
+\rightarrow_p T\)</span> pode ser indefinida em alguns elements do
+domínio. Toda função (total) é uma função parcial, mas não o contrário.
+Em computação, funções parciais aparecem naturalmente: um programa pode
+não terminar para certa entrada.</p>
+<h1 id="estruturas-de-dados-como-funções">Estruturas de Dados como
+Funções</h1>
+<p>Além de mapear tarefas computacionais, funções matemáticas servem
+como a fundação conceitual para as estruturas de dados fundamentais que
+usamos na programação (como strings, tuplas, listas e vetores).</p>
+<p>Para unificar essa visão, definimos o conjunto de índices <span
+class="math inline">\([n] = \{0, 1, 2, \dots, n-1\}\)</span> para
+qualquer número inteiro <span class="math inline">\(n \ge
+1\)</span>.</p>
+<h2 id="tuplas-e-vetores">Tuplas e Vetores</h2>
+<p>Uma <strong>tupla</strong> ou um <strong>vetor</strong> de tamanho
+<span class="math inline">\(n\)</span> contendo elementos de um conjunto
+<span class="math inline">\(A\)</span> nada mais é do que uma função
+total cujo domínio são os índices <span
+class="math inline">\([n]\)</span> e o codomínio é o conjunto de
+elementos <span class="math inline">\(A\)</span>: <span
+class="math display">\[v : [n] \rightarrow A\]</span> Por exemplo, o
+vetor tridimensional em física ou álgebra linear <span
+class="math inline">\(v = (3, 5, -2)\)</span> onde <span
+class="math inline">\(A = \mathbb{Z}\)</span> pode ser modelado
+formalmente pela função <span class="math inline">\(v: \{0,1,2\}
+\rightarrow \mathbb{Z}\)</span> definida por: <span
+class="math display">\[v(0) = 3, \quad v(1) = 5, \quad v(2) =
+-2\]</span></p>
+<p>Se o codomínio for o conjunto de bits <span
+class="math inline">\(\{0,1\}\)</span>, uma tupla <span
+class="math inline">\(x \in \{0,1\}^n\)</span> pode ser vista como a
+função <span class="math inline">\(x : [n] \rightarrow \{0,1\}\)</span>.
+Assim, a string binária <span class="math inline">\(1011\)</span> é a
+função onde <span class="math inline">\(x(0)=1, x(1)=0, x(2)=1,
+x(3)=1\)</span>.</p>
+<h2 id="strings-cadeias-de-caracteres">Strings / Cadeias de
+Caracteres</h2>
+<p>Uma <strong>string</strong> de comprimento <span
+class="math inline">\(n\)</span> sobre um alfabeto <span
+class="math inline">\(\Sigma\)</span> é formalmente mapeada como uma
+função: <span class="math display">\[s : [n] \rightarrow \Sigma\]</span>
+Onde para cada posição <span class="math inline">\(i\)</span>, o valor
+<span class="math inline">\(s(i)\)</span> é o caractere correspondente.
+A string <code>"42Sp"</code> sobre o alfabeto <span
+class="math inline">\(\Sigma = \{\text{&#39;0&#39;}, \dots,
+\text{&#39;z&#39;}\}\)</span> é a função de tamanho <span
+class="math inline">\(4\)</span> mapeada por: <span
+class="math display">\[s(0) = \text{&#39;4&#39;}, \quad s(1) =
+\text{&#39;2&#39;}, \quad s(2) = \text{&#39;S&#39;}, \quad s(3) =
+\text{&#39;p&#39;}\]</span></p>
+<h2 id="listas-dinâmicas-e-matrizes">Listas Dinâmicas e Matrizes</h2>
+<ul>
+<li><p><strong>Listas:</strong> Uma lista cujo tamanho varia pode ser
+vista como uma família de funções com domínios <span
+class="math inline">\([n]\)</span> variáveis, ou como uma função com
+domínio nos números naturais <span
+class="math inline">\(\mathbb{N}\)</span> mapeado para <span
+class="math inline">\(A \cup \{\bot\}\)</span>, onde <span
+class="math inline">\(\bot\)</span> representa um valor nulo
+(<em>Null</em>) indicando o fim da estrutura ou posições não
+inicializadas.</p></li>
+<li><p><strong>Matrizes:</strong> Uma matriz de ordem <span
+class="math inline">\(m \times n\)</span> (<span
+class="math inline">\(m\)</span> linhas e <span
+class="math inline">\(n\)</span> colunas) contendo elementos em <span
+class="math inline">\(A\)</span> é uma função cujo domínio é o produto
+cartesiano dos conjuntos de índices: <span class="math display">\[M :
+[m] \times [n] \rightarrow A\]</span> Onde cada entrada <span
+class="math inline">\(M(i, j)\)</span> extrai o elemento localizado na
+linha <span class="math inline">\(i\)</span> e coluna <span
+class="math inline">\(j\)</span>.</p></li>
+</ul>
+<h1 id="conexão-com-as-reuniões-anteriores">Conexão com as reuniões
+anteriores</h1>
+<p>Nas reuniões anteriores, trabalhamos com funções o tempo todo —
+apenas sem nomeá-las assim.</p>
+<h2 id="reunião-000-bit-masking">Reunião #000 — Bit masking</h2>
+<p>A função característica <span class="math inline">\(f(S)\)</span>
+definida na primeira reunião mapeia um subconjunto <span
+class="math inline">\(S \subseteq U\)</span> para uma string binária de
+<span class="math inline">\(5\)</span> bits: <span
+class="math display">\[f : 2^U \rightarrow \{0,1\}^5\]</span> onde <span
+class="math inline">\(2^U\)</span> denota o conjunto de todos os
+subconjuntos de <span class="math inline">\(U\)</span> (o <em>conjunto
+das partes</em> de <span class="math inline">\(U\)</span>).</p>
+<h2 id="reuniões-001-e-002-operadores-lógicos">Reuniões #001 e #002 —
+Operadores lógicos</h2>
+<p>Os operadores NAND, AND, OR e NOT são funções booleanas:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Operador</strong></th>
+<th style="text-align: left;"><strong>Tipo</strong></th>
+<th style="text-align: left;"><strong>Descrição</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\text{NOT}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0,1\}
+\rightarrow \{0,1\}\)</span></td>
+<td style="text-align: left;">Negação</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(\text{AND}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0,1\}^2
+\rightarrow \{0,1\}\)</span></td>
+<td style="text-align: left;">Conjunção</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\text{OR}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0,1\}^2
+\rightarrow \{0,1\}\)</span></td>
+<td style="text-align: left;">Disjunção</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(\text{NAND}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{0,1\}^2
+\rightarrow \{0,1\}\)</span></td>
+<td style="text-align: left;">Negação da conjunção</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A completude funcional do NAND afirma que qualquer função booleana
+<span class="math inline">\(f : \{0,1\}^n \rightarrow \{0,1\}\)</span>
+pode ser expressa usando apenas o operador NAND.</p>
+<h1 id="definindo-tarefas-computacionais-como-funções">Definindo Tarefas
+Computacionais como Funções</h1>
+<p>Abstratamente, qualquer processo computacional é algo que recebe uma
+string de bits como entrada e produz outra string de bits como saída.
+Neste momento, nosso foco está na <strong>especificação</strong> (o
+problema) e não na <strong>implementação</strong> (o algoritmo).</p>
+<p>Mapeamos tarefas computacionais como funções de strings para strings,
+ou seja, <span class="math inline">\(F : \{0,1\}^* \rightarrow
+\{0,1\}^*\)</span>. Veja alguns exemplos clássicos de problemas
+modelados como funções:</p>
+<ul>
+<li><p><strong>Multiplicação:</strong> Dado o par de inteiros <span
+class="math inline">\((x, y)\)</span>, computar <span
+class="math inline">\(x \times y\)</span>. É uma função de <span
+class="math inline">\(\{0,1\}^* \rightarrow \{0,1\}^*\)</span>.</p></li>
+<li><p><strong>Fatoração Prima:</strong> Dado um inteiro <span
+class="math inline">\(z &gt; 1\)</span>, computar sua lista de fatores
+primos.</p></li>
+<li><p><strong>Caminho Mais Curto vs. Mais Longo:</strong> Dados um
+grafo <span class="math inline">\(G\)</span> e dois vértices <span
+class="math inline">\((s, t)\)</span>, computar a distância entre eles.
+Embora ambos sejam funções de <span class="math inline">\(\{0,1\}^*
+\rightarrow \{0,1\}^*\)</span>, a dificuldade computacional de encontrar
+o caminho mais longo é drasticamente maior.</p></li>
+<li><p><strong>Loop Infinito (Problema da Parada):</strong> Dado o
+código de um programa em C, determinar se ele entra em loop infinito
+para uma entrada. Como nem toda string de texto é um código em C
+sintaticamente válido, isso é uma <strong>função parcial</strong> de
+<span class="math inline">\(\{0,1\}^* \rightarrow_p
+\{0,1\}\)</span>.</p></li>
+</ul>
+<h2 id="problemas-de-decisão-e-linguagens">Problemas de Decisão e
+Linguagens</h2>
+<p>Um caso especial crucial são as funções cujo codomínio é um único
+bit: <span class="math inline">\(F : \{0,1\}^* \rightarrow
+\{0,1\}\)</span>. Elas respondem a perguntas do tipo
+<strong>SIM/NÃO</strong> e são chamadas de <strong>Funções
+Booleanas</strong> ou <strong>Problemas de Decisão</strong>.</p>
+<p>Na literatura de computação teórica, existe uma equivalência exata
+entre uma função booleana <span class="math inline">\(F\)</span> e um
+conjunto de strings chamado de <strong>Linguagem</strong> (<span
+class="math inline">\(L\)</span>): <span class="math display">\[L = \{ x
+\in \{0,1\}^* \mid F(x) = 1 \}\]</span></p>
+<p>Decidir se uma string pertence à linguagem <span
+class="math inline">\(L\)</span> é exatamente a mesma tarefa matemática
+que computar a função booleana <span
+class="math inline">\(F(x)\)</span>.</p>
+<div class="alertbox">
+<p><strong>Cuidado Extremo (Alerta de Prova):</strong> Não confunda
+Funções com Programas! A palavra "função" em linguagens como C ou Python
+refere-se a um pedaço de código (uma implementação). Na matemática, a
+função é apenas o mapeamento abstrato, estático e invariável de entradas
+para saídas.</p>
+</div>
+<p>Para ilustrar isso, considere a função matemática de multiplicação
+<span class="math inline">\(\text{MULT}(x, y) = x \cdot y\)</span>.
+Podemos implementá-la em C de formas completamente diferentes:</p>
+<div class="sourceCode" id="cb1" data-numbers="none"><pre
+class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Impl 1: Loops iterativos</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> mult1<span class="op">(</span><span class="dt">int</span> x<span class="op">,</span> <span class="dt">int</span> y<span class="op">)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> res <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>y <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        res <span class="op">+=</span> x<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>        y<span class="op">--;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">(</span>res<span class="op">);</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb2" data-numbers="none"><pre
+class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Impl 2: Operador nativo</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> mult2<span class="op">(</span><span class="dt">int</span> x<span class="op">,</span> <span class="dt">int</span> y<span class="op">)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">(</span>x <span class="op">*</span> y<span class="op">);</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Ambos os programas acima possuem estruturas de código diferentes
+(representam strings de texto diferentes no disco) e operam de maneiras
+distintas no processador. No entanto, eles <strong>computam a exata
+mesma função matemática</strong>.</p>
+<p>Um programa computa uma função; ele nunca será a função em si.</p>
+<h1 id="indo-além-o-infinito-na-computação">Indo Além: O Infinito na
+Computação</h1>
+<p>Até agora, analisamos strings de tamanho fixo <span
+class="math inline">\(n\)</span>. Mas o que acontece se considerarmos o
+conjunto de <strong>todas</strong> as strings possíveis de tamanho
+finito sobre um alfabeto <span class="math inline">\(\Sigma\)</span>?
+Esse conjunto é denotado por <span
+class="math inline">\(\Sigma^*\)</span>.</p>
+<h2 id="conjuntos-enumeráveis">Conjuntos Enumeráveis</h2>
+<p>Um conjunto infinito <span class="math inline">\(A\)</span> é chamado
+de <strong>enumerável</strong> se existe uma bijeção entre ele e o
+conjunto dos números naturais <span
+class="math inline">\(\mathbb{N}\)</span>. Intuitivamente, isso
+significa que podemos "listar" ou colocar os elementos de <span
+class="math inline">\(A\)</span> em uma fila ordenada (<span
+class="math inline">\(a_0, a_1, a_2, \dots\)</span>) sem deixar ninguém
+de fora.</p>
+<p>O conjunto <span class="math inline">\(\Sigma^*\)</span> de todas as
+strings de tamanho finito é enumerável. Por exemplo, se <span
+class="math inline">\(\Sigma = \{0, 1\}\)</span>, podemos listar <span
+class="math inline">\(\Sigma^*\)</span> por ordem de tamanho e depois
+por ordem lexicográfica: <span class="math display">\[\Sigma^* =
+\{\varepsilon, 0, 1, 00, 01, 10, 11, 000, \dots\}\]</span> (onde <span
+class="math inline">\(\varepsilon\)</span> representa a string vazia de
+comprimento 0).</p>
+<p>Como qualquer código de programação (<code>.c</code>,
+<code>.py</code>, ou binários compilados) é apenas uma string finita em
+um arquivo, concluímos que <strong>o conjunto de todos os programas de
+computador possíveis é enumerável</strong>.</p>
+<h2 id="o-teorema-de-cantor-e-limites-da-computação">O Teorema de Cantor
+e Limites da Computação</h2>
+<p>Considere agora o conjunto de todas as funções possíveis que recebem
+uma string e devolvem um único bit: <span class="math inline">\(f :
+\Sigma^* \rightarrow \{0,1\}\)</span>. Esse conjunto mapeia todos os
+problemas de decisão imagináveis (funções que respondem "sim" ou "não"
+para uma entrada).</p>
+<p>O <strong>Teorema de Cantor</strong> afirma que, para qualquer
+conjunto <span class="math inline">\(S\)</span>, o conjunto de funções
+de <span class="math inline">\(S \rightarrow \{0,1\}\)</span> (que
+possui a mesma cardinalidade do conjunto das partes <span
+class="math inline">\(2^S\)</span>) tem uma cardinalidade estritamente
+maior que <span class="math inline">\(S\)</span>.</p>
+<div class="citacao">
+<p>Se <span class="math inline">\(S\)</span> é enumerável, então o
+conjunto de funções <span class="math inline">\(f : S \rightarrow
+\{0,1\}\)</span> é <strong>não-enumerável</strong> (sua cardinalidade é
+maior que a de <span class="math inline">\(\mathbb{N}\)</span>).</p>
+</div>
+<div class="infobox">
+<p><strong>A Consequência Fundamental:</strong> Como o conjunto de
+problemas (<span class="math inline">\(f : \Sigma^* \rightarrow
+\{0,1\}\)</span>) é não-enumerável e o conjunto de programas computáveis
+(<span class="math inline">\(\Sigma^*\)</span>) é enumerável, existem
+muito mais funções do que programas. Portanto, <strong>existem funções
+que nenhum computador, por mais potente que seja, jamais conseguirá
+computar</strong>.</p>
+</div>
+<h1 id="o-corolário-de-cantor-funções-booleanas-são-não-enumeráveis">O
+Corolário de Cantor: Funções Booleanas são Não-Enumeráveis</h1>
+<p>Até agora, vimos que o número de funções booleanas com entrada de
+tamanho fixo <span class="math inline">\(n\)</span> é <span
+class="math inline">\(2^{2^n}\)</span>. Mas o que acontece se
+permitirmos que a função receba uma string de <strong>qualquer</strong>
+tamanho finito?</p>
+<p>Definimos <span class="math inline">\(ALL\)</span> como o conjunto de
+todas as funções que mapeiam uma string binária de qualquer comprimento
+para um único bit: <span class="math display">\[ALL = \{ F : \{0,1\}^*
+\rightarrow \{0,1\} \}\]</span></p>
+<p>Em computação, o conjunto <span class="math inline">\(ALL\)</span>
+representa o universo de <strong>todos os problemas de decisão
+possíveis</strong> (onde a resposta é apenas "sim" [<span
+class="math inline">\(1\)</span>] ou "não" [<span
+class="math inline">\(0\)</span>]).</p>
+<h2 id="a-prova-por-redução-barak-lemma-2.9">A Prova por Redução (Barak,
+Lemma 2.9)</h2>
+<p>Para provar que <span class="math inline">\(ALL\)</span> é
+não-enumerável, o teorema de Barak estabelece uma função injetiva
+(one-to-one) a partir do conjunto das sequências infinitas de bits,
+denotado por <span class="math inline">\(\{0,1\}^\infty\)</span>.</p>
+<p>Sabemos que <span class="math inline">\(\{0,1\}^\infty\)</span> é
+não-enumerável (pelo argumento de diagonalização de Cantor). Se
+conseguirmos mapear cada sequência infinita para uma função única em
+<span class="math inline">\(ALL\)</span>, provamos que <span
+class="math inline">\(ALL\)</span> é pelo menos tão grande quanto <span
+class="math inline">\(\{0,1\}^\infty\)</span>, logo, também deve ser
+não-enumerável.</p>
+<p><strong>O Mapeamento:</strong> Seja <span class="math inline">\(f \in
+\{0,1\}^\infty\)</span> uma sequência infinita de bits, indexada por
+números naturais: <span class="math inline">\(f = (f(0), f(1), f(2),
+\dots)\)</span>. Construímos uma função correspondente <span
+class="math inline">\(F \in ALL\)</span> que opera sobre strings <span
+class="math inline">\(x \in \{0,1\}^*\)</span> seguindo a regra:</p>
+<ul>
+<li><p>Se a string <span class="math inline">\(x\)</span> representa um
+número natural <span class="math inline">\(n\)</span> na base binária
+(sem zeros à esquerda), então definimos: <span
+class="math display">\[F(x) = f(n)\]</span></p></li>
+<li><p>Se a string <span class="math inline">\(x\)</span> for inválida
+(ex: possuir zeros à esquerda como <code>"01"</code>), definimos um
+valor padrão: <span class="math display">\[F(x) = 0\]</span></p></li>
+</ul>
+<p>Como cada sequência infinita <span class="math inline">\(f\)</span>
+gerará uma função <span class="math inline">\(F\)</span> perfeitamente
+única (se duas sequências diferem no <span
+class="math inline">\(n\)</span>-ésimo bit, suas funções diferem na
+string correspondente a <span class="math inline">\(n\)</span>), o
+mapeamento é **injetivo**.</p>
+<div class="infobox">
+<p><strong>Teorema:</strong> O conjunto de todos os problemas de decisão
+(<span class="math inline">\(ALL\)</span>) é
+<strong>não-enumerável</strong>.</p>
+<p>Como o conjunto de todos os programas de computador possíveis é
+<strong>enumerável</strong> (visto que cada programa é apenas uma string
+finita em <span class="math inline">\(\{0,1\}^*\)</span>), concluímos
+que a matemática possui mais problemas do que a computação possui
+soluções.</p>
+</div>
+<h2 id="condições-equivalentes-de-enumerabilidade">Condições
+Equivalentes de Enumerabilidade</h2>
+<p>As seguintes afirmações sobre um conjunto <span
+class="math inline">\(S\)</span> são matematicamente
+<strong>equivalentes</strong>:</p>
+<ol>
+<li><p>O conjunto <span class="math inline">\(S\)</span> é
+enumerável.</p></li>
+<li><p>Existe uma função <strong>sobrejetiva</strong> (onto) de <span
+class="math inline">\(\mathbb{N} \rightarrow S\)</span>.</p></li>
+<li><p>Existe uma função <strong>sobrejetiva</strong> (onto) de <span
+class="math inline">\(\{0,1\}^* \rightarrow S\)</span>.</p></li>
+<li><p>Existe uma função <strong>injetiva</strong> (one-to-one) de <span
+class="math inline">\(S \rightarrow \mathbb{N}\)</span>.</p></li>
+<li><p>Existe uma função <strong>injetiva</strong> (one-to-one) de <span
+class="math inline">\(S \rightarrow \{0,1\}^*\)</span>.</p></li>
+</ol>
+<div class="infobox">
+<p><strong>Desafio para a Reunião:</strong> Escolha duas dessas
+condições (por exemplo, a equivalência entre usar <span
+class="math inline">\(\mathbb{N}\)</span> ou usar strings <span
+class="math inline">\(\{0,1\}^*\)</span>) e esboce como você provaria
+que uma implica a outra.</p>
+</div>
+<h1 id="o-caso-finito-contagem-de-funções">O Caso Finito (Contagem de
+Funções)</h1>
+<div class="infobox">
+<p><strong>Problema:</strong> Quantas funções booleanas distintas <span
+class="math inline">\(f : \{0,1\}^n \rightarrow \{0,1\}\)</span>
+existem?</p>
+</div>
+<p>Uma função <span class="math inline">\(f : \{0,1\}^n \rightarrow
+\{0,1\}\)</span> é totalmente determinada pelos seus valores em cada uma
+das entradas possíveis. O domínio <span
+class="math inline">\(\{0,1\}^n\)</span> tem <span
+class="math inline">\(2^n\)</span> elementos, e para cada um deles a
+função pode assumir o valor <span class="math inline">\(0\)</span> ou
+<span class="math inline">\(1\)</span>.</p>
+<p>Portanto, o número de funções booleanas distintas com <span
+class="math inline">\(n\)</span> entradas é: <span
+class="math display">\[\left|\{ f : \{0,1\}^n \rightarrow \{0,1\}
+\}\right| = 2^{2^n}\]</span></p>
+<p>Para <span class="math inline">\(n = 2\)</span>, isso dá <span
+class="math inline">\(2^4 = 16\)</span> funções — exatamente as que
+enumeramos na Reunião #002 ao listar todos os operadores lógicos
+possíveis sobre dois bits.</p>
+<div class="infobox">
+<p><strong>Questão aberta:</strong> O operador NAND consegue expressar
+todas as <span class="math inline">\(2^{2^n}\)</span> funções booleanas
+de <span class="math inline">\(n\)</span> entradas? Como poderíamos
+provar isso para qualquer <span class="math inline">\(n\)</span>?</p>
+</div>
+<h1 id="representação-de-objetos-além-dos-números">Representação de
+Objetos Além dos Números</h1>
+<p>Números não são os únicos objetos matemáticos que podemos modelar
+como cadeias de caracteres binários (<em>strings</em>). Um esquema de
+representação para um conjunto de objetos <span
+class="math inline">\(\mathcal{O}\)</span> estabelece uma ponte formal
+entre um domínio abstrato e o espaço computacional <span
+class="math inline">\(\{0,1\}^*\)</span>, dividindo-se em uma função de
+<strong>codificação</strong> (mapeamento do objeto para uma
+<em>string</em>) e uma de <strong>decodificação</strong> (mapeamento
+inverso).</p>
+<p>Formalmente, adotamos a seguinte definição abstrata:</p>
+<div class="infobox">
+<p><strong>Definição (Esquema de Representação):</strong> Seja <span
+class="math inline">\(\mathcal{O}\)</span> um conjunto qualquer. Um
+esquema de representação para <span
+class="math inline">\(\mathcal{O}\)</span> é um par de funções <span
+class="math inline">\((E, D)\)</span> tal que:</p>
+<ul>
+<li><p><span class="math inline">\(E: \mathcal{O} \to \{0,1\}^*\)</span>
+é uma função total e injetora (<em>one-to-one</em>).</p></li>
+<li><p><span class="math inline">\(D: \{0,1\}^* \to \mathcal{O}\)</span>
+é uma função (possivelmente parcial ou total).</p></li>
+<li><p>Para todo <span class="math inline">\(o \in \mathcal{O}\)</span>,
+a relação de consistência <span class="math inline">\(D(E(o)) =
+o\)</span> é satisfeita.</p></li>
+</ul>
+<p>Aqui, <span class="math inline">\(E\)</span> é conhecida como a
+função de <strong>codificação</strong> (<em>encoding</em>) e <span
+class="math inline">\(D\)</span> como a função de
+<strong>decodificação</strong> (<em>decoding</em>).</p>
+</div>
+<p>A equação de consistência <span class="math inline">\(D(E(o)) =
+o\)</span> garante que, quando restrita à imagem de <span
+class="math inline">\(E\)</span>, a função <span
+class="math inline">\(D\)</span> recupera perfeitamente o objeto
+original a partir do seu código válido. Fora da imagem de <span
+class="math inline">\(E\)</span> (ou seja, para cadeias binárias que não
+correspondem a nenhuma codificação legítima), o comportamento de <span
+class="math inline">\(D\)</span> é matematicamente irrelevante para a
+validade do esquema, podendo ser parcial ou preenchido com um elemento
+arbitrário. Sob a ótica teórica, basta demonstrar a existência de uma
+codificação injetora para deduzir uma decodificação compatível:</p>
+<div class="citacao">
+<p><strong>Lema:</strong> Suponha que <span class="math inline">\(E:
+\mathcal{O} \to \{0,1\}^*\)</span> seja uma função injetora. Então
+existe uma função de decodificação <span class="math inline">\(D:
+\{0,1\}^* \to \mathcal{O}\)</span> tal que <span
+class="math inline">\(D(E(o)) = o\)</span> para todo <span
+class="math inline">\(o \in \mathcal{O}\)</span>.</p>
+</div>
+<p>Para demonstrar este lema, fixamos um elemento arbitrário <span
+class="math inline">\(o_0 \in \mathcal{O}\)</span>. Para cada cadeia
+binária <span class="math inline">\(x \in \{0,1\}^*\)</span>, existe ou
+nenhuma ou exatamente uma única pré-imagem <span class="math inline">\(o
+\in \mathcal{O}\)</span> tal que <span class="math inline">\(E(o) =
+x\)</span>, dada a injetividade de <span
+class="math inline">\(E\)</span>. Definimos a função <span
+class="math inline">\(D(x)\)</span> por casos: ela retorna este único
+objeto <span class="math inline">\(o\)</span> caso <span
+class="math inline">\(x\)</span> pertença à imagem de <span
+class="math inline">\(E\)</span>, e retorna o elemento padrão <span
+class="math inline">\(o_0\)</span> caso contrário. Por construção, <span
+class="math inline">\(D(E(o)) = o\)</span> para todo <span
+class="math inline">\(o \in \mathcal{O}\)</span>.</p>
+<h2 id="limitações-de-espaço-e-finitude">Limitações de Espaço e
+Finitude</h2>
+<p>Se o conjunto de objetos <span
+class="math inline">\(\mathcal{O}\)</span> é finito, podemos analisar o
+comprimento máximo <span class="math inline">\(n\)</span> das cadeias
+binárias necessárias para representá-lo. Denotando por <span
+class="math inline">\(\{0,1\}^{\le n}\)</span> o conjunto de todas as
+<em>strings</em> de comprimento menor ou igual a <span
+class="math inline">\(n\)</span>, o tamanho máximo desse espaço
+codificado é determinado pela soma de uma progressão geométrica: <span
+class="math display">\[|\{0,1\}^{\le n}| = \sum_{i=0}^{n} 2^i = 2^{n+1}
+- 1\]</span></p>
+<p>Consequentemente, a existência de uma codificação injetora <span
+class="math inline">\(E: \mathcal{O} \to \{0,1\}^{\le n}\)</span> exige
+estritamente que <span class="math inline">\(|\mathcal{O}| \le 2^{n+1} -
+1\)</span>. Caso tentemos mapear um conjunto de objetos cuja
+cardinalidade supere esse limite, não haverá espaço codificado
+suficiente para acomodar objetos distintos sem colisão, um colapso de
+injetividade ditado pelo <strong>Princípio da Casa dos Pombos</strong>
+(<em>Pigeonhole Principle</em>).</p>
+<h2 id="codificação-livre-de-prefixo-prefix-free-encoding">Codificação
+Livre de Prefixo (<em>Prefix-Free Encoding</em>)</h2>
+<p>Muitas vezes desejamos codificar sequências ou tuplas de múltiplos
+objetos (elementos do conjunto <span
+class="math inline">\(\mathcal{O}^*\)</span>) concatenando suas
+representações diretamente em uma única cadeia binária. Para que essa
+concatenação possa ser segmentada e decodificada de forma unívoca,
+impomos uma restrição sobre as palavras-código geradas na imagem da
+função.</p>
+<div class="infobox">
+<p><strong>Definição (Prefix-Freeness):</strong> Uma função de
+codificação <span class="math inline">\(E: \mathcal{O} \to
+\{0,1\}^*\)</span> é dita <em>livre de prefixo</em> se, para qualquer
+par de objetos distintos <span class="math inline">\(o, o&#39; \in
+\mathcal{O}\)</span>, a palavra-código <span
+class="math inline">\(E(o)\)</span> não é um prefixo inicial da
+palavra-código <span class="math inline">\(E(o&#39;)\)</span>.</p>
+</div>
+<p>Quando a codificação base atende a esse critério, a função estendida
+para tuplas <span class="math inline">\(\bar{E}: \mathcal{O}^* \to
+\{0,1\}^*\)</span>, definida por: <span
+class="math display">\[\bar{E}(o_0, o_1, \dots, o_{k-1}) =
+E(o_0)E(o_1)\dots E(o_{k-1})\]</span> permanece injetora, permitindo uma
+decodificação instantânea da esquerda para a direita.</p>
+<p>Uma construção padrão e elegante na literatura para transformar
+qualquer representação de <em>strings</em> em um formato livre de
+prefixo consiste em intercalar bits de controle. Dada uma cadeia
+original <span class="math inline">\(x = b_1b_2\dots b_n\)</span>,
+prefixamos cada um de seus bits com o caractere <code>1</code> e
+encerramos a sequência com o caractere <code>0</code>. A nova
+palavra-código assume o formato: <span class="math display">\[PF(x) =
+1b_11b_2\dots1b_n0\]</span></p>
+<p>Como o bit <code>0</code> aparece unicamente nos índices pares e atua
+de forma exclusiva como um delimitador final, nenhuma cadeia resultante
+dessa transformação pode ser prefixo de outra. Isso estabelece um
+esquema decodificável sem ambiguidades com uma sobrecarga linear
+limitada por <span class="math inline">\(|PF(x)| = 2|x| +
+1\)</span>.</p>
+<h2
+id="níveis-de-abstração-modelagem-matemática-vs.-implementação">Níveis
+de Abstração: Modelagem Matemática vs. Implementação</h2>
+<p>É crucial distinguir as propriedades matemáticas dos esquemas de
+codificação das restrições e convenções físicas encontradas na
+arquitetura real de computadores.</p>
+<p>A nível estritamente matemático, estruturas complexas como matrizes
+de índices, imagens (compostas por tuplas de intensidades de cor) e
+grafos direcionados de <span class="math inline">\(n\)</span> vértices
+são modelados abstratamente por funções e representados por
+<em>strings</em> estáticas de tamanho fixo, como a cadeia <span
+class="math inline">\(A \in \{0,1\}^{n^2}\)</span> para uma matriz de
+adjacência.</p>
+<p>A nível de implementação física de hardware e software, linguagens de
+programação de sistemas como o C adotam <strong>convenções de
+sentinela</strong> para contornar limitações de leitura. O caractere
+nulo (<code>‘</code><br />
+<code>0</code>) posicionado ao final de <em>strings</em> na memória
+funciona como um marcador de término prático, permitindo que o sistema
+identifique o fim do dado. Embora essa mecânica impeça ambiguidades de
+leitura em tempo de execução, ela constitui uma solução pragmática de
+engenharia (um sentinela físico) e não deve ser confundida com a
+propriedade matemática de um código livre de prefixo abstrato. Ademais,
+layouts reais de memória para inteiros ou caracteres dependem
+criticamente de fatores físicos de máquina, tais como ordenação de bytes
+(<em>endianness</em>) e codificações do sistema operacional.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Layouts dependentes de arquitetura e hardware (Sem caracteres especiais aqui)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span>      value   <span class="op">=</span> <span class="dv">2</span><span class="op">;</span>       <span class="co">// 00000010 00000000 00000000 00000000 (Little Endian)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span>      neg     <span class="op">=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>      <span class="co">// 11111111 11111111 11111111 11111111 (Complemento de 2)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span>     str<span class="op">[]</span>   <span class="op">=</span> <span class="st">&quot;Hello&quot;</span><span class="op">;</span> <span class="co">// String terminada por byte nulo (sentinela fisico)</span></span></code></pre></div>
+<p><span class="code-caption"><strong>Ilustracao conceitual de layouts
+de bytes em memoria de maquina</strong></span></p>
+<h1 id="problemas">Problemas</h1>
+<h2 id="generalização">Generalização</h2>
+<p>A função característica <span class="math inline">\(f : 2^U
+\rightarrow \{0,1\}^5\)</span> da Reunião #000 é
+<strong>bijetiva</strong>?</p>
+<p>Observe que <span class="math inline">\(|2^U| = 2^5 = 32\)</span> e
+<span class="math inline">\(|\{0,1\}^5| = 2^5 = 32\)</span>. Os
+conjuntos têm o mesmo tamanho — condição necessária para a existência de
+uma bijeção. Mas isso é suficiente?</p>
+<div class="infobox">
+<p><strong>Dever de casa:</strong> Prove que a função <span
+class="math inline">\(f(S) = b_4 b_3 b_2 b_1 b_0\)</span> definida na
+Reunião #000 é bijetiva. Para isso, mostre que ela é ao mesmo tempo
+injetiva e sobrejetiva.</p>
+</div>
+<h1 id="recursos-e-códigos-de-suporte">Recursos e Códigos de
+Suporte</h1>
+<h2 id="implementações-de-referência-em-c">Implementações de Referência
+em C</h2>
+<div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdbool.h&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span>    nand<span class="op">(</span><span class="dt">bool</span> p<span class="op">,</span> <span class="dt">bool</span> q<span class="op">)</span> <span class="op">{</span> <span class="cf">return</span> <span class="op">!(</span>p <span class="op">&amp;&amp;</span> q<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">/* Fazendo AND, OR e NOT exclusivamente com NAND */</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span>    and_nand<span class="op">(</span><span class="dt">bool</span> p<span class="op">,</span> <span class="dt">bool</span> q<span class="op">)</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nand<span class="op">(</span>nand<span class="op">(</span>p<span class="op">,</span> q<span class="op">),</span> nand<span class="op">(</span>p<span class="op">,</span> q<span class="op">));</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span>    or_nand<span class="op">(</span><span class="dt">bool</span> p<span class="op">,</span> <span class="dt">bool</span> q<span class="op">)</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nand<span class="op">(</span>nand<span class="op">(</span>p<span class="op">,</span> p<span class="op">),</span> nand<span class="op">(</span>q<span class="op">,</span> q<span class="op">));</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span>    not_nand<span class="op">(</span><span class="dt">bool</span> p<span class="op">)</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> nand<span class="op">(</span>p<span class="op">,</span> p<span class="op">);</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><span class="code-caption"><strong>Completude Funcional com Portas
+NAND</strong></span></p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&quot;libft/libft.h&quot;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Mapeamento: Natural -&gt; String Binaria (N to S)</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">char</span>     <span class="op">*</span>NtS<span class="op">(</span><span class="dt">int</span> n<span class="op">)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span>    <span class="op">*</span>ptr<span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span>    s_tmp<span class="op">[</span><span class="dv">2</span><span class="op">];</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span>    <span class="op">*</span>result<span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>n <span class="op">&gt;</span> <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>                ptr <span class="op">=</span> NtS<span class="op">(</span>n <span class="op">/</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>                s_tmp<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="ch">&#39;0&#39;</span> <span class="op">+</span> <span class="op">(</span>n <span class="op">%</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>                s_tmp<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="ch">&#39;</span><span class="sc">\0</span><span class="ch">&#39;</span><span class="op">;</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>                result <span class="op">=</span> ft_strjoin<span class="op">(</span>ptr<span class="op">,</span> s_tmp<span class="op">);</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>                free<span class="op">(</span>ptr<span class="op">);</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> <span class="op">(</span>result<span class="op">);</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>                s_tmp<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">=</span> <span class="ch">&#39;0&#39;</span> <span class="op">+</span> <span class="op">(</span>n <span class="op">%</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>                s_tmp<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> <span class="ch">&#39;</span><span class="sc">\0</span><span class="ch">&#39;</span><span class="op">;</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>                <span class="cf">return</span> <span class="op">(</span>ft_strdup<span class="op">(</span>s_tmp<span class="op">));</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="co">// Mapeamento Reverso: String Binaria -&gt; Natural (S to N)</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span>     StN<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span>  <span class="op">*</span>s<span class="op">)</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span>     result <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span>     i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(</span>s<span class="op">[</span>i<span class="op">]</span> <span class="op">!=</span> <span class="ch">&#39;</span><span class="sc">\0</span><span class="ch">&#39;</span><span class="op">)</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>                result <span class="op">=</span> <span class="op">(</span>result <span class="op">*</span> <span class="dv">2</span><span class="op">)</span> <span class="op">+</span> <span class="op">(</span>s<span class="op">[</span>i<span class="op">++]</span> <span class="op">-</span> <span class="ch">&#39;0&#39;</span><span class="op">);</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">(</span>result<span class="op">);</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><span class="code-caption"><strong>Mapeamento e Enumerabilidade de
+Strings Finitas</strong></span></p>
+<div class="infobox">
+<p><strong>Conexão Teórica:</strong> Perceba que as funções
+<code>NtS</code> e <code>StN</code> acima agem essencialmente como
+candidatas a bijeções matemáticas entre <span
+class="math inline">\(\mathbb{N}\)</span> e <span
+class="math inline">\(\{0,1\}^*\)</span>, fornecendo o alicerce prático
+para dizer que strings finitas são perfeitamente contáveis.</p>
+</div>
+<h2 id="referências-bibliográficas">Referências Bibliográficas</h2>
+<ul>
+<li><p>Barak, B. <em>Introduction to Theoretical Computer Science</em>.
+Seção 1.4.3 (Funções) e Seção 2.6 (Tarefas computacionais como funções
+matemáticas). Disponível em: <a href="https://introtcs.org/public/"
+class="uri">https://introtcs.org/public/</a></p></li>
+<li><p>Lehman, E.; Leighton, F. T.; Meyer, A. R. <em>Mathematics for
+Computer Science</em>. Capítulo 4 (Funções). Disponível gratuitamente
+online.</p></li>
+<li><p><a
+href="https://www.maths.tcd.ie/pub/Maths/Courseware/AlgorithmicEntropy/EntropyChapters/PrefixFreeCodes.pdf"
+class="uri">https://www.maths.tcd.ie/pub/Maths/Courseware/AlgorithmicEntropy/EntropyChapters/PrefixFreeCodes.pdf</a></p></li>
+<li><p><a
+href="https://www.inf.ufsc.br/~roberto.willrich/Ensino/INE5602/restrito/ii-cap2.PDF"
+class="uri">https://www.inf.ufsc.br/~roberto.willrich/Ensino/INE5602/restrito/ii-cap2.PDF</a></p></li>
+<li><p><a
+href="https://home.ipipan.waw.pl/l.debowski/docs/wyklady/IT_and_statistics_IPI_PAN/IT8_02_Source_Coding.pdf"
+class="uri">https://home.ipipan.waw.pl/l.debowski/docs/wyklady/IT_and_statistics_IPI_PAN/IT8_02_Source_Coding.pdf</a></p></li>
+</ul>
+</body>
+</html>

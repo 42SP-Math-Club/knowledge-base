@@ -1,0 +1,67 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- Carrega todas as bibliotecas e estilos ---
+\input{includes.tex}
+
+% --- Carrega arquivo de recursos e logos ---
+\input{resourcers.tex} 
+
+\begin{document}
+
+% =========================================================
+% CAPA (Estilo Subject 42 - Totalmente Limpa)
+% =========================================================
+\thispagestyle{empty} 
+
+\begin{center}
+  \vspace*{2cm}
+  \logoClube 
+  \vspace*{1cm}
+  
+  {\fontsize{28}{34}\selectfont\color{azul42}\textbf{Reunião \#003}}\\[0.4cm]
+  {\fontsize{16}{20}\selectfont\color{cinza}Clube de Matemática @ 42 São Paulo}\\[1cm]
+  {\color{azul42}\rule{0.6\textwidth}{1.5pt}}\\[0.8cm]
+  {\large\color{cinza}Maio de 2026}
+\end{center}
+
+\vspace{2cm}
+
+\begin{infobox}
+  \textbf{Tema:} Funções --- o fio condutor das reuniões anteriores\\
+  \textbf{Conexão:} Bit masking (Reunião \#000) e NAND (Reuniões \#001 e \#002)\\
+  \textbf{Referência:} Barak, B. \textit{Introduction to Theoretical Computer Science}, Seções 1.4.3 e 2.6
+\end{infobox}
+
+\newpage
+
+%\AtivarFundoClube
+
+\input{sections/01_notacoes}
+\newpage
+
+\input{sections/02_estruturas_dados}
+\newpage
+
+\input{sections/03_conexoes_passados}
+\newpage
+
+\input{sections/04_tarefas_computacionais}
+\newpage
+
+\input{sections/05_infinito_computacao}
+\newpage
+
+\input{sections/06_corolario_cantor}
+\newpage
+
+\input{sections/07_caso_finito}
+\newpage
+
+\input{sections/08_objetos}
+\newpage
+
+\input{sections/09_problems}
+\newpage
+
+\input{sections/10_recursos}
+\end{document}

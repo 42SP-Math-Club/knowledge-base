@@ -1,0 +1,28 @@
+\section{Técnicas}
+
+\subsection{Tabelas-Verdade}
+
+Uma tabela-verdade exibe todos os valores possíveis de uma proposição composta, dados os valores de suas componentes.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{cc|ccccc}
+  \toprule
+  $P$ & $Q$ & $P \land Q$ & $P \lor Q$ & $P \implies Q$ & $P \iff Q$ & $\neg P$ \\
+  \midrule
+  V & V & V & V & V & V & F \\
+  V & F & F & V & F & F & F \\
+  F & V & F & V & V & F & V \\
+  F & F & F & F & V & V & V \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Equivalências Lógicas}
+
+Duas proposições são \textbf{logicamente equivalentes} ($P \equiv Q$) quando compartilham os mesmos valores de verdade para todas as combinações possíveis. Algumas equivalências fundamentais:
+
+$$\neg(\neg P) \equiv P \qquad \text{(Dupla Negação)}$$
+$$\neg(P \land Q) \equiv \neg P \lor \neg Q \qquad \text{(De Morgan)}$$
+$$\neg(P \lor Q) \equiv \neg P \land \neg Q \qquad \text{(De Morgan)}$$
+$$P \implies Q \equiv \neg P \lor Q \qquad \text{(Equivalência da Implicação)}$$

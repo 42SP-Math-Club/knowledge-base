@@ -1,0 +1,34 @@
+\section{Notação}
+
+Uma \textbf{proposição} $P$ é uma sentença declarativa com valor de verdade definido: $\mathit{Verdadeiro}$ (V) ou $\mathit{Falso}$ (F).
+
+\begin{itemize}
+  \item $P = \text{``A Terra é um planeta''} \Rightarrow P$ é \textbf{verdadeiro}
+  \item $P = \text{``A Lua é feita de queijo''} \Rightarrow P$ é \textbf{falso}
+\end{itemize}
+
+O símbolo $\neg$ nega o valor de uma proposição:
+$$\neg P = \text{``A Terra não é um planeta''}$$
+
+Novas proposições podem ser construídas com operadores lógicos:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  \textbf{Símbolo} & \textbf{Nome} & \textbf{Leitura} \\
+  \midrule
+  $\land$ & Conjunção & ``$P$ e $Q$'' \\
+  $\lor$  & Disjunção & ``$P$ ou $Q$'' \\
+  $\implies$ & Implicação & ``Se $P$, então $Q$'' \\
+  $\iff$ & Bicondicional & ``$P$ se e somente se $Q$'' \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+
+Para $P \land Q$ ser verdadeiro, ambos $P$ e $Q$ devem ser verdadeiros.
+Para $P \lor Q$ ser verdadeiro, basta que um deles seja.
+Para $P \implies Q$ ser verdadeiro, $P$ deve ser falso ou $Q$ deve ser verdadeiro.
+Para $P \iff Q$ ser verdadeiro, $P$ e $Q$ devem ter o mesmo valor de verdade.

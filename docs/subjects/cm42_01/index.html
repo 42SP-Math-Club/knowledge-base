@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Clube de Matemática — cm42_01</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../style.css" />
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"
+  type="text/javascript"></script>
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Clube de Matemática — cm42_01</h1>
+</header>
+<div class="site-header">
+  <button class="theme-toggle" onclick="toggleTheme()" title="Alternar tema claro/escuro">&#9790;</button>
+  <span>Clube de Matem&aacute;tica @ 42 S&atilde;o Paulo</span>
+</div>
+<style>
+:root.dark-mode .sourceCode span.kw { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.dt { color: #f92672; }
+:root.dark-mode .sourceCode span.st { color: #e6db74; }
+:root.dark-mode .sourceCode span.cf { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.op { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.dv { color: #ae81ff; }
+:root.dark-mode .sourceCode span.co { color: #75715e; font-style: italic; }
+:root.dark-mode .sourceCode span.pp { color: #f92672; font-weight: bold; }
+:root.dark-mode .sourceCode span.im { color: #a6e22e; font-weight: bold; }
+:root.dark-mode .sourceCode span.ch { color: #e6db74; }
+:root.dark-mode .sourceCode span.sc { color: #ae81ff; }
+:root.dark-mode .sourceCode span.fu { color: #a6e22e; }
+:root.dark-mode .sourceCode span.ot { color: #a6e22e; }
+:root.dark-mode .sourceCode span.al { color: #f92672; font-weight: bold; }
+:root.dark-mode .sourceCode span.bn { color: #ae81ff; }
+:root.dark-mode .sourceCode span.cn { color: #f92672; }
+:root.dark-mode .sourceCode span.do { color: #75715e; font-style: italic; }
+:root.dark-mode .sourceCode span.er { color: #f92672; font-weight: bold; }
+:root.dark-mode .sourceCode span.fl { color: #ae81ff; }
+:root.dark-mode .sourceCode span.in { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.ss { color: #e6db74; }
+:root.dark-mode .sourceCode span.va { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.vs { color: #e6db74; }
+:root.dark-mode .sourceCode span.wa { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.at { color: #a6e22e; }
+:root.dark-mode .sourceCode span.an { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.cv { color: #75715e; font-weight: bold; font-style: italic; }
+:root.dark-mode .sourceCode span.ex { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.kc { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.kp { color: #66d9ef; }
+:root.dark-mode .sourceCode span.kr { color: #66d9ef; font-weight: bold; }
+:root.dark-mode .sourceCode span.kt { color: #66d9ef; }
+:root.dark-mode .sourceCode span.mi { color: #ae81ff; }
+:root.dark-mode .sourceCode span.mf { color: #ae81ff; }
+:root.dark-mode .sourceCode span.mh { color: #ae81ff; }
+:root.dark-mode .sourceCode span.mo { color: #ae81ff; }
+:root.dark-mode .sourceCode span.na { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nb { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.nc { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nd { color: #a6e22e; }
+:root.dark-mode .sourceCode span.ne { color: #f92672; }
+:root.dark-mode .sourceCode span.nf { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nl { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.nn { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.no { color: #66d9ef; }
+:root.dark-mode .sourceCode span.nt { color: #a6e22e; }
+:root.dark-mode .sourceCode span.nv { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.nx { color: #a6e22e; }
+:root.dark-mode .sourceCode span.py { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.sa { color: #e6db74; }
+:root.dark-mode .sourceCode span.si { color: #e6db74; }
+:root.dark-mode .sourceCode span.sx { color: #e6db74; }
+:root.dark-mode .sourceCode span.vc { color: #f8f8f2; }
+:root.dark-mode .sourceCode span.vl { color: #f8f8f2; }
+</style>
+<script>
+(function() {
+  if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.classList.add('dark-mode');
+  }
+})();
+function toggleTheme() {
+  var html = document.documentElement;
+  var isDark = html.classList.toggle('dark-mode');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+</script>
+
+<div class="center">
+<div class="center">
+<p><img src="resources/42SPcm_back.svg" style="width:45.0%"
+alt="image" /></p>
+</div>
+<p><span><strong>Reunião #001</strong></span><br />
+<span>Clube de Matemática @ 42 São Paulo</span><br />
+</p>
+<hr />
+<p><br />
+<span>Maio de 2026</span></p>
+</div>
+<div class="infobox">
+<p><strong>Tema:</strong> Operadores lógicos e completude
+funcional<br />
+<strong>Problema central:</strong> Expressividade do operador NAND<br />
+<strong>Preparado por:</strong> Herom Silva</p>
+</div>
+<h1 id="notação">Notação</h1>
+<p>Uma <strong>proposição</strong> <span
+class="math inline">\(P\)</span> é uma sentença declarativa com valor de
+verdade definido: <span
+class="math inline">\(\mathit{Verdadeiro}\)</span> (V) ou <span
+class="math inline">\(\mathit{Falso}\)</span> (F).</p>
+<ul>
+<li><p><span class="math inline">\(P = \text{``A Terra é um
+planeta&#39;&#39;} \Rightarrow P\)</span> é
+<strong>verdadeiro</strong></p></li>
+<li><p><span class="math inline">\(P = \text{``A Lua é feita de
+queijo&#39;&#39;} \Rightarrow P\)</span> é
+<strong>falso</strong></p></li>
+</ul>
+<p>O símbolo <span class="math inline">\(\neg\)</span> nega o valor de
+uma proposição: <span class="math display">\[\neg P = \text{``A Terra
+não é um planeta&#39;&#39;}\]</span></p>
+<p>Novas proposições podem ser construídas com operadores lógicos:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><strong>Símbolo</strong></th>
+<th style="text-align: left;"><strong>Nome</strong></th>
+<th style="text-align: left;"><strong>Leitura</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\land\)</span></td>
+<td style="text-align: left;">Conjunção</td>
+<td style="text-align: left;">“<span class="math inline">\(P\)</span> e
+<span class="math inline">\(Q\)</span>”</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(\lor\)</span></td>
+<td style="text-align: left;">Disjunção</td>
+<td style="text-align: left;">“<span class="math inline">\(P\)</span> ou
+<span class="math inline">\(Q\)</span>”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><span
+class="math inline">\(\implies\)</span></td>
+<td style="text-align: left;">Implicação</td>
+<td style="text-align: left;">“Se <span
+class="math inline">\(P\)</span>, então <span
+class="math inline">\(Q\)</span>”</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><span
+class="math inline">\(\iff\)</span></td>
+<td style="text-align: left;">Bicondicional</td>
+<td style="text-align: left;">“<span class="math inline">\(P\)</span> se
+e somente se <span class="math inline">\(Q\)</span>”</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Para <span class="math inline">\(P \land Q\)</span> ser verdadeiro,
+ambos <span class="math inline">\(P\)</span> e <span
+class="math inline">\(Q\)</span> devem ser verdadeiros. Para <span
+class="math inline">\(P \lor Q\)</span> ser verdadeiro, basta que um
+deles seja. Para <span class="math inline">\(P \implies Q\)</span> ser
+verdadeiro, <span class="math inline">\(P\)</span> deve ser falso ou
+<span class="math inline">\(Q\)</span> deve ser verdadeiro. Para <span
+class="math inline">\(P \iff Q\)</span> ser verdadeiro, <span
+class="math inline">\(P\)</span> e <span
+class="math inline">\(Q\)</span> devem ter o mesmo valor de verdade.</p>
+<h1 id="técnicas">Técnicas</h1>
+<h2 id="tabelas-verdade">Tabelas-Verdade</h2>
+<p>Uma tabela-verdade exibe todos os valores possíveis de uma proposição
+composta, dados os valores de suas componentes.</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span
+class="math inline">\(P\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(Q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \land
+Q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \lor
+Q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \implies
+Q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \iff
+Q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\neg
+P\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="equivalências-lógicas">Equivalências Lógicas</h2>
+<p>Duas proposições são <strong>logicamente equivalentes</strong> (<span
+class="math inline">\(P \equiv Q\)</span>) quando compartilham os mesmos
+valores de verdade para todas as combinações possíveis. Algumas
+equivalências fundamentais:</p>
+<p><span class="math display">\[\neg(\neg P) \equiv P \qquad
+\text{(Dupla Negação)}\]</span> <span class="math display">\[\neg(P
+\land Q) \equiv \neg P \lor \neg Q \qquad \text{(De Morgan)}\]</span>
+<span class="math display">\[\neg(P \lor Q) \equiv \neg P \land \neg Q
+\qquad \text{(De Morgan)}\]</span> <span class="math display">\[P
+\implies Q \equiv \neg P \lor Q \qquad \text{(Equivalência da
+Implicação)}\]</span></p>
+<h1 id="o-problema">O Problema</h1>
+<p>O operador <strong>NAND</strong> — denotado <span
+class="math inline">\(P \uparrow Q\)</span> — é definido como <span
+class="math inline">\(\neg(P \land Q)\)</span>. Sua tabela-verdade
+é:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span
+class="math inline">\(P\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(Q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \uparrow
+Q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="infobox">
+<p><strong>Problema:</strong> É possível expressar os operadores <span
+class="math inline">\(\neg\)</span>, <span
+class="math inline">\(\land\)</span> e <span
+class="math inline">\(\lor\)</span> usando <em>apenas</em> o operador
+<span class="math inline">\(\uparrow\)</span>?</p>
+</div>
+<div class="infobox">
+<p><em>A ser preenchido após a sessão.</em></p>
+</div>
+<h1 id="o-raciocínio">O Raciocínio</h1>
+<p>O grupo partiu da definição do NAND e foi construindo os operadores
+um a um, na seguinte ordem:</p>
+<h2 id="not">NOT</h2>
+<p>O primeiro passo foi o mais direto. Aplicando NAND de <span
+class="math inline">\(P\)</span> com ele mesmo: <span
+class="math display">\[P \uparrow P = \neg(P \land P) = \neg
+P\]</span></p>
+<p>Portanto: <span class="math display">\[\boxed{P \uparrow P \equiv
+\neg P}\]</span></p>
+<h2 id="and">AND</h2>
+<p>Com o NOT em mãos, basta negar o próprio NAND: <span
+class="math display">\[(P \uparrow Q) \uparrow (P \uparrow Q) = \neg(P
+\uparrow Q) = \neg(\neg(P \land Q)) = P \land Q\]</span></p>
+<p>Portanto: <span class="math display">\[\boxed{(P \uparrow Q) \uparrow
+(P \uparrow Q) \equiv P \land Q}\]</span></p>
+<h2 id="or">OR</h2>
+<p>Aplicando NOT a cada proposição via NAND e depois combinando: <span
+class="math display">\[(P \uparrow P) \uparrow (Q \uparrow Q) = \neg P
+\uparrow \neg Q = \neg(\neg P \land \neg Q) = P \lor Q\]</span></p>
+<p>A última igualdade segue diretamente da Lei de De Morgan.</p>
+<p>Portanto: <span class="math display">\[\boxed{(P \uparrow P) \uparrow
+(Q \uparrow Q) \equiv P \lor Q}\]</span></p>
+<div class="infobox">
+<p>O grupo demonstrou que <span class="math inline">\(\uparrow\)</span>
+é funcionalmente completo: qualquer proposição pode ser expressa usando
+apenas o operador NAND.</p>
+</div>
+<h1 id="generalização">Generalização</h1>
+<p>O operador <strong>NOR</strong> — denotado <span
+class="math inline">\(P \downarrow Q\)</span> — é definido como <span
+class="math inline">\(\neg(P \lor Q)\)</span>. Sua tabela-verdade é:</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span
+class="math inline">\(P\)</span></th>
+<th style="text-align: center;"><span
+class="math inline">\(Q\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P \downarrow
+Q\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+<td style="text-align: center;">F</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">F</td>
+<td style="text-align: center;">V</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Um conjunto de operadores é dito <strong>funcionalmente
+completo</strong> se toda proposição pode ser expressa usando apenas
+operadores desse conjunto. Por exemplo, <span
+class="math inline">\(\{\neg, \land\}\)</span> é funcionalmente
+completo, pois podemos expressar <span
+class="math inline">\(\lor\)</span> via De Morgan: <span
+class="math display">\[P \lor Q \equiv \neg(\neg P \land \neg
+Q)\]</span></p>
+<p>Um resultado surpreendente é que um único operador pode ser
+suficiente para expressar toda a lógica proposicional. Tal operador é
+chamado de <strong>operador funcionalmente completo</strong>.</p>
+<div class="infobox">
+<p><strong>Dever de casa:</strong> O NOR compartilha essa propriedade
+com o NAND? É possível expressar <span
+class="math inline">\(\neg\)</span>, <span
+class="math inline">\(\land\)</span> e <span
+class="math inline">\(\lor\)</span> usando apenas <span
+class="math inline">\(\downarrow\)</span>?</p>
+</div>
+<h1 id="recursos">Recursos</h1>
+<h2 class="unnumbered" id="nível-introdutório">Nível Introdutório</h2>
+<ul>
+<li><p>Mortari, C. A. <em>Introdução à Lógica</em>. UNESP,
+2001.</p></li>
+<li><p>Copi, I. M.; Cohen, C.; McMahon, K. <em>Introduction to
+Logic</em>, 14ª ed. Pearson, 2011.</p></li>
+<li><p>Priest, G. <em>Logic: A Very Short Introduction</em>. Oxford
+University Press, 2008.</p></li>
+</ul>
+<h2 class="unnumbered" id="nível-intermediário">Nível Intermediário</h2>
+<ul>
+<li><p>Alencar Filho, E. <em>Iniciação à Lógica Matemática</em>, 21ª ed.
+Nobel, 2002.</p></li>
+<li><p>Enderton, H. B. <em>A Mathematical Introduction to Logic</em>, 2ª
+ed. Academic Press, 2001.</p></li>
+<li><p>Barak, B. <em>Introduction to Theoretical Computer Science</em>.
+<a href="https://introtcs.org/public/"
+class="uri">https://introtcs.org/public/</a></p></li>
+</ul>
+<h2 class="unnumbered" id="nível-avançado">Nível Avançado</h2>
+<ul>
+<li><p>Mendelson, E. <em>Introduction to Mathematical Logic</em>, 6ª ed.
+CRC Press, 2015.</p></li>
+<li><p>Machover, M. <em>Set Theory, Logic and Their Limitations</em>.
+Cambridge University Press, 1996.</p></li>
+</ul>
+</body>
+</html>

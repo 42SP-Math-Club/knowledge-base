@@ -1,0 +1,84 @@
+\section{Notação}
+
+Uma \textbf{proposição} $P$ é uma sentença declarativa com valor de verdade definido: $\mathit{Verdadeiro}$ (V) ou $\mathit{Falso}$ (F).
+
+\begin{itemize}
+  \item $P = \text{``A Terra é um planeta''} \Rightarrow P$ é \textbf{verdadeiro}
+  \item $P = \text{``A Lua é feita de queijo''} \Rightarrow P$ é \textbf{falso}
+\end{itemize}
+
+O símbolo $\neg$ nega o valor de uma proposição:
+$$\neg P = \text{``A Terra não é um planeta''}$$
+
+Novas proposições podem ser construídas com operadores lógicos:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  \textbf{Símbolo} & \textbf{Nome} & \textbf{Leitura} \\
+  \midrule
+  $\land$ & Conjunção & ``$P$ e $Q$'' \\
+  $\lor$  & Disjunção & ``$P$ ou $Q$'' \\
+  $\implies$ & Implicação & ``Se $P$, então $Q$'' \\
+  $\iff$ & Bicondicional & ``$P$ se e somente se $Q$'' \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.5em}
+
+Para $P \land Q$ ser verdadeiro, ambos $P$ e $Q$ devem ser verdadeiros.
+Para $P \lor Q$ ser verdadeiro, basta que um deles seja.
+Para $P \implies Q$ ser verdadeiro, $P$ deve ser falso ou $Q$ deve ser verdadeiro.
+Para $P \iff Q$ ser verdadeiro, $P$ e $Q$ devem ter o mesmo valor de verdade.
+
+\subsection{Mais notação...}
+
+Existem outros tipos de notações, como os quantificadores:
+
+\begin{itemize}
+    \item $\forall$ (Quantificador Universal): Lê-se ``Para todo''.
+    \item $\exists$ (Quantificador Existencial): Lê-se ``Existe''.
+    \item $\exists!$ (Existencial Único): Lê-se ``Existe um único''.
+\end{itemize}
+
+Além disso, em alguns contextos (como na engenharia ou computação), você pode encontrar símbolos alternativos:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}ccc@{}}
+    \toprule
+    \textbf{Operação} & \textbf{Símbolo Clássico} & \textbf{Símbolo Alternativo} \\
+    \midrule
+    Negação & $\neg P$ & $\bar{P}$ ou $\sim{P}$ \\
+    Conjunção & $P \land Q$ & $P \cdot Q$ ou $P \& Q$ \\
+    Disjunção & $P \lor Q$ & $P + Q$ ou $P \parallel Q$ \\
+    \bottomrule
+\end{tabular}
+\end{center}
+
+Existem muitas referências que definem a própria notação... o importante não é memorizar a notação, mas sim entender a lógica por trás. Então não dependa das notações.
+
+\subsection{Representação de Portas Lógicas}
+
+\begin{center}
+\renewcommand{\arraystretch}{2.5}
+\begin{tabular}{@{}ccc@{}}
+    \toprule
+    \textbf{Porta} & \textbf{ANSI (Americano)} & \textbf{IEC (Europeu)} \\
+    \midrule
+    \textbf{AND} &
+    \begin{circuitikz} \draw (0,0) node[american and port, scale=0.7] {}; \end{circuitikz} &
+    \begin{circuitikz} \draw (0,0) node[european and port, scale=0.7] {}; \end{circuitikz} \\
+
+    \textbf{OR} &
+    \begin{circuitikz} \draw (0,0) node[american or port, scale=0.7] {}; \end{circuitikz} &
+    \begin{circuitikz} \draw (0,0) node[european or port, scale=0.7] {}; \end{circuitikz} \\
+
+    \textbf{NOT} &
+    \begin{circuitikz} \draw (0,0) node[american not port, scale=0.7] {}; \end{circuitikz} &
+    \begin{circuitikz} \draw (0,0) node[european not port, scale=0.7] {}; \end{circuitikz} \\
+    \bottomrule
+\end{tabular}
+\end{center}

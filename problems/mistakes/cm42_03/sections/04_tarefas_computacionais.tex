@@ -1,0 +1,59 @@
+\section{Definindo Tarefas Computacionais como Funções}
+
+Abstratamente, qualquer processo computacional é algo que recebe uma string de bits como entrada e produz outra string de bits como saída. Neste momento, nosso foco está na \textbf{especificação} (o problema) e não na \textbf{implementação} (o algoritmo).
+
+Mapeamos tarefas computacionais como funções de strings para strings, ou seja, $F : \{0,1\}^* \rightarrow \{0,1\}^*$. Veja alguns exemplos clássicos de problemas modelados como funções:
+
+\begin{itemize}
+    \item \textbf{Multiplicação:} Dado o par de inteiros $(x, y)$, computar $x \times y$. É uma função de $\{0,1\}^* \rightarrow \{0,1\}^*$.
+    \item \textbf{Fatoração Prima:} Dado um inteiro $z > 1$, computar sua lista de fatores primos.
+    \item \textbf{Caminho Mais Curto vs. Mais Longo:} Dados um grafo $G$ e dois vértices $(s, t)$, computar a distância entre eles. Embora ambos sejam funções de $\{0,1\}^* \rightarrow \{0,1\}^*$, a dificuldade computacional de encontrar o caminho mais longo é drasticamente maior.
+    \item \textbf{Loop Infinito (Problema da Parada):} Dado o código de um programa em C, determinar se ele entra em loop infinito para uma entrada. Como nem toda string de texto é um código em C sintaticamente válido, isso é uma \textbf{função parcial} de $\{0,1\}^* \rightarrow_p \{0,1\}$.
+\end{itemize}
+
+\subsection{Problemas de Decisão e Linguagens}
+
+Um caso especial crucial são as funções cujo codomínio é um único bit: $F : \{0,1\}^* \rightarrow \{0,1\}$. Elas respondem a perguntas do tipo \textbf{SIM/NÃO} e são chamadas de \textbf{Funções Booleanas} ou \textbf{Problemas de Decisão}.
+
+Na literatura de computação teórica, existe uma equivalência exata entre uma função booleana $F$ e um conjunto de strings chamado de \textbf{Linguagem} ($L$):
+$$L = \{ x \in \{0,1\}^* \mid F(x) = 1 \}$$
+
+Decidir se uma string pertence à linguagem $L$ é exatamente a mesma tarefa matemática que computar a função booleana $F(x)$.
+
+\begin{alertbox}
+    \textbf{\color{red!80!black}Cuidado Extremo (Alerta de Prova):} Não confunda Funções com Programas! 
+    A palavra "função" em linguagens como C ou Python refere-se a um pedaço de código (uma implementação). Na matemática, a função é apenas o mapeamento abstrato, estático e invariável de entradas para saídas.
+\end{alertbox}
+
+Para ilustrar isso, considere a função matemática de multiplicação $\text{MULT}(x, y) = x \cdot y$. Podemos implementá-la em C de formas completamente diferentes:
+
+\begin{minipage}[t]{0.48\textwidth}
+\begin{lstlisting}[style=cstyle,numbers=none]
+// Impl 1: Loops iterativos
+int mult1(int x, int y)
+{
+    int res = 0;
+    while (y > 0)
+    {
+        res += x;
+        y--;
+    }
+    return (res);
+}
+\end{lstlisting}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\begin{lstlisting}[style=cstyle,numbers=none]
+// Impl 2: Operador nativo
+int mult2(int x, int y)
+{
+    return (x * y);
+}
+\end{lstlisting}
+\end{minipage}
+
+\vspace{0.5cm}
+Ambos os programas acima possuem estruturas de código diferentes (representam strings de texto diferentes no disco) e operam de maneiras distintas no processador. No entanto, eles \textbf{computam a exata mesma função matemática}. 
+
+Um programa computa uma função; ele nunca será a função em si.

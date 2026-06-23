@@ -1,0 +1,27 @@
+\section{O Problema}
+
+O problema da sessão foi uma representação matemática de \textit{Bit Masking} --- tema diretamente ligado ao cursus da 42.
+
+Seja $U$ um conjunto universal finito com cinco variáveis:
+$$U = \{x_0,\, x_1,\, x_2,\, x_3,\, x_4\}$$
+
+Seja $S$ qualquer subconjunto de $U$ (ou seja, $S \subseteq U$). Definimos uma função característica $f(S)$ que mapeia um conjunto $S$ para uma string binária de 5 bits.
+
+A função avalia os elementos de $S$ usando uma condição lógica para gerar cada bit $b_i$ da string $b_4b_3b_2b_1b_0$:
+$$
+b_i =
+\begin{cases}
+    1 & \text{se } x_i \in S \\
+    0 & \text{se } x_i \notin S
+\end{cases}
+$$
+
+\noindent(Nota: $b_0$ representa o bit menos significativo, à direita, correspondente a $x_0$.)
+
+Dados os subconjuntos:
+$$A = \{x_0,\, x_2,\, x_3\} \qquad B = \{x_1,\, x_2,\, x_4\}$$
+
+\begin{enumerate}
+  \item Qual é $f(A)$?
+  \item Qual é $f(B)$?
+\end{enumerate}

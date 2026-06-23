@@ -4,17 +4,81 @@
   <meta charset="utf-8">
   <title>Knowledge Base — Clube de Matemática</title>
   <link rel="stylesheet" href="style.css">
+<script>function toggleTopic(e){var t=e.closest(".topic");t.classList.toggle("collapsed");e.querySelector(".arrow").textContent=t.classList.contains("collapsed")?"▸":"▾"}</script>
 </head>
 <body>
   <div class="hero"><h1>Clube de Matemática</h1><p>42 São Paulo — Base de Conhecimento</p></div>
   <h2>Sessões Disponíveis</h2>
   <div class="grid">
-    <div class="card">
-      <div class="card-t">cm42_03_01</div>
-      <ul>
-        <li><a href="subjects/cm42_03_01/index.html">Versão Web (HTML)</a></li>
-        <li><a href="subjects/cm42_03_01/cm42_03_01.pdf" target="_blank">Versão Caderno (PDF)</a></li>
-      </ul>
+    <div class="topic collapsed">
+      <h3 class="topic-title" onclick="toggleTopic(this)">logic <span class="arrow">▸</span></h3>
+      <div class="topic-cards">
+        <div class="card">
+          <div class="card-t">cm42_00</div>
+          <ul>
+            <li><a href="subjects/cm42_00/index.html">Versão Web (HTML)</a></li>
+            <li><a href="subjects/cm42_00/cm42_00.pdf" target="_blank">Versão Caderno (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-t">cm42_01</div>
+          <ul>
+            <li><a href="subjects/cm42_01/index.html">Versão Web (HTML)</a></li>
+            <li><a href="subjects/cm42_01/cm42_01.pdf" target="_blank">Versão Caderno (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-t">cm42_02</div>
+          <ul>
+            <li><a href="subjects/cm42_02/index.html">Versão Web (HTML)</a></li>
+            <li><a href="subjects/cm42_02/cm42_02.pdf" target="_blank">Versão Caderno (PDF)</a></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-t">cm42_03_01</div>
+          <ul>
+            <li><a href="subjects/cm42_03_01/index.html">Versão Web (HTML)</a></li>
+            <li><a href="subjects/cm42_03_01/cm42_03_01.pdf" target="_blank">Versão Caderno (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="topic collapsed">
+      <h3 class="topic-title" onclick="toggleTopic(this)">mistakes <span class="arrow">▸</span></h3>
+      <div class="topic-cards">
+        <div class="card">
+          <div class="card-t">cm42_03</div>
+          <ul>
+            <li><a href="subjects/cm42_03/index.html">Versão Web (HTML)</a></li>
+            <li><a href="subjects/cm42_03/cm42_03.pdf" target="_blank">Versão Caderno (PDF)</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="topic collapsed">
+      <h3 class="topic-title" onclick="toggleTopic(this)">guias <span class="arrow">▸</span></h3>
+      <div class="topic-cards">
+        <div class="card">
+          <div class="card-t">how-to-add-styles</div>
+          <ul><li><a href="guidelines/how-to-add-styles.html">Abrir guia (HTML)</a></li></ul>
+        </div>
+        <div class="card">
+          <div class="card-t">how-to-create-a-subject</div>
+          <ul><li><a href="guidelines/how-to-create-a-subject.html">Abrir guia (HTML)</a></li></ul>
+        </div>
+        <div class="card">
+          <div class="card-t">rules-of-the-base</div>
+          <ul><li><a href="guidelines/rules-of-the-base.html">Abrir guia (HTML)</a></li></ul>
+        </div>
+        <div class="card">
+          <div class="card-t">subject-assets</div>
+          <ul><li><a href="guidelines/subject-assets.html">Abrir guia (HTML)</a></li></ul>
+        </div>
+        <div class="card">
+          <div class="card-t">template-solution</div>
+          <ul><li><a href="guidelines/template-solution.html">Abrir guia (HTML)</a></li></ul>
+        </div>
+      </div>
     </div>
   </div>
 </body>

@@ -1,0 +1,29 @@
+\section{Conexão com as reuniões anteriores}
+
+Nas reuniões anteriores, trabalhamos com funções o tempo todo --- apenas sem nomeá-las assim.
+
+\subsection{Reunião \#000 --- Bit masking}
+
+A função característica $f(S)$ definida na primeira reunião mapeia um subconjunto $S \subseteq U$ para uma string binária de $5$ bits:
+$$f : 2^U \rightarrow \{0,1\}^5$$
+onde $2^U$ denota o conjunto de todos os subconjuntos de $U$ (o \textit{conjunto das partes} de $U$).
+
+\subsection{Reuniões \#001 e \#002 --- Operadores lógicos}
+
+Os operadores NAND, AND, OR e NOT são funções booleanas:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  \textbf{Operador} & \textbf{Tipo} & \textbf{Descrição} \\
+  \midrule
+  $\text{NOT}$  & $\{0,1\} \rightarrow \{0,1\}$ & Negação \\
+  $\text{AND}$  & $\{0,1\}^2 \rightarrow \{0,1\}$ & Conjunção \\
+  $\text{OR}$   & $\{0,1\}^2 \rightarrow \{0,1\}$ & Disjunção \\
+  $\text{NAND}$ & $\{0,1\}^2 \rightarrow \{0,1\}$ & Negação da conjunção \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+A completude funcional do NAND afirma que qualquer função booleana $f : \{0,1\}^n \rightarrow \{0,1\}$ pode ser expressa usando apenas o operador NAND.

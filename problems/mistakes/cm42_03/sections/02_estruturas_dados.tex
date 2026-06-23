@@ -1,0 +1,27 @@
+\section{Estruturas de Dados como Funções}
+
+Além de mapear tarefas computacionais, funções matemáticas servem como a fundação conceitual para as estruturas de dados fundamentais que usamos na programação (como strings, tuplas, listas e vetores).
+
+Para unificar essa visão, definimos o conjunto de índices $[n] = \{0, 1, 2, \dots, n-1\}$ para qualquer número inteiro $n \ge 1$.
+
+\subsection{Tuplas e Vetores}
+Uma \textbf{tupla} ou um \textbf{vetor} de tamanho $n$ contendo elementos de um conjunto $A$ nada mais é do que uma função total cujo domínio são os índices $[n]$ e o codomínio é o conjunto de elementos $A$:
+$$v : [n] \rightarrow A$$
+Por exemplo, o vetor tridimensional em física ou álgebra linear $v = (3, 5, -2)$ onde $A = \mathbb{Z}$ pode ser modelado formalmente pela função $v: \{0,1,2\} \rightarrow \mathbb{Z}$ definida por:
+$$v(0) = 3, \quad v(1) = 5, \quad v(2) = -2$$
+
+Se o codomínio for o conjunto de bits $\{0,1\}$, uma tupla $x \in \{0,1\}^n$ pode ser vista como a função $x : [n] \rightarrow \{0,1\}$. Assim, a string binária $1011$ é a função onde $x(0)=1, x(1)=0, x(2)=1, x(3)=1$.
+
+\subsection{Strings / Cadeias de Caracteres}
+Uma \textbf{string} de comprimento $n$ sobre um alfabeto $\Sigma$ é formalmente mapeada como uma função:
+$$s : [n] \rightarrow \Sigma$$
+Onde para cada posição $i$, o valor $s(i)$ é o caractere correspondente. A string \texttt{"42Sp"} sobre o alfabeto $\Sigma = \{\text{'0'}, \dots, \text{'z'}\}$ é a função de tamanho $4$ mapeada por:
+$$s(0) = \text{'4'}, \quad s(1) = \text{'2'}, \quad s(2) = \text{'S'}, \quad s(3) = \text{'p'}$$
+
+\subsection{Listas Dinâmicas e Matrizes}
+\begin{itemize}
+  \item \textbf{Listas:} Uma lista cujo tamanho varia pode ser vista como uma família de funções com domínios $[n]$ variáveis, ou como uma função com domínio nos números naturais $\mathbb{N}$ mapeado para $A \cup \{\bot\}$, onde $\bot$ representa um valor nulo (\textit{Null}) indicando o fim da estrutura ou posições não inicializadas.
+  \item \textbf{Matrizes:} Uma matriz de ordem $m \times n$ ($m$ linhas e $n$ colunas) contendo elementos em $A$ é uma função cujo domínio é o produto cartesiano dos conjuntos de índices:
+  $$M : [m] \times [n] \rightarrow A$$
+  Onde cada entrada $M(i, j)$ extrai o elemento localizado na linha $i$ e coluna $j$.
+\end{itemize}

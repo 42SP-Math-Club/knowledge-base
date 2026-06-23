@@ -1,0 +1,69 @@
+\section{Implementação em C}
+
+As três derivações implementadas em C, usando apenas a função \texttt{nand} como primitiva:
+
+\begin{lstlisting}[style=cstyle]
+#include <stdio.h>
+#include <stdbool.h>
+
+bool	nand(bool p, bool q) {return !(p && q);}
+
+/*
+ * fazendo o and, or e not com o nand
+ */
+
+bool	and_nand(bool p, bool q)
+{
+	return nand(nand(p, q), nand(p, q));
+}
+
+bool	or_nand(bool p, bool q)
+{
+	return nand(nand(p, p), nand(q, q));
+}
+
+bool	not_nand(bool p)
+{
+	return nand(p, p);
+}
+
+int	main(void)
+{
+	// tabela AND
+	printf("Tabela AND\n");
+
+	int	p = 0;
+	int	q = 0;
+	printf("P(%d) AND Q(%d): %d\n", p, q, and_nand(p, q));
+	p = 1;
+	q = 0;
+	printf("P(%d) AND Q(%d): %d\n", p, q, and_nand(p, q));
+	p = 0;
+	q = 1;
+	printf("P(%d) AND Q(%d): %d\n", p, q, and_nand(p, q));
+	p = 1;
+	q = 1;
+	printf("P(%d) AND Q(%d): %d\n", p, q, and_nand(p, q));
+	// tabela OR
+	printf("Tabela OR\n");
+
+	p = 0;
+	q = 0;
+	printf("P(%d) OR Q(%d): %d\n", p, q, or_nand(p, q));
+	p = 1;
+	q = 0;
+	printf("P(%d) OR Q(%d): %d\n", p, q, or_nand(p, q));
+	p = 0;
+	q = 1;
+	printf("P(%d) OR Q(%d): %d\n", p, q, or_nand(p, q));
+	p = 1;
+	q = 1;
+	printf("P(%d) OR Q(%d): %d\n", p, q, or_nand(p, q));
+
+	printf("Tabela NOT\n");
+	p = 0;
+	printf("P(%d): %d \n", p, not_nand(p));
+	p = 1;
+	printf("P(%d): %d \n", p, not_nand(p));
+}
+\end{lstlisting}

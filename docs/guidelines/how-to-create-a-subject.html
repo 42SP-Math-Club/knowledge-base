@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>how-to-create-a-subject</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+  <!--[if lt IE 9]>
+    <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv-printshiv.min.js"></script>
+  <![endif]-->
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">how-to-create-a-subject</h1>
+</header>
+<h1 id="como-criar-um-subject">Como Criar um Subject</h1>
+<p>Guia passo a passo para adicionar um novo subject à Base de
+Conhecimento.</p>
+<hr />
+<h2 id="escolha-a-área">1. Escolha a Área</h2>
+<p>Os subjects são organizados por área em
+<code>problems/&lt;area&gt;/</code>. Áreas existentes:
+<code>logic/</code>, <code>mistakes/</code>.</p>
+<p>Crie uma nova pasta se necessário (ex: <code>algebra/</code>,
+<code>probability/</code>).</p>
+<h2 id="copie-o-template">2. Copie o Template</h2>
+<p>Use um subject existente como base:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> problems/logic/cm42_03_01 problems/<span class="op">&lt;</span>area<span class="op">&gt;</span>/<span class="op">&lt;</span>novo_subject<span class="op">&gt;</span></span></code></pre></div>
+<h2 id="edite-main.tex">3. Edite <code>main.tex</code></h2>
+<p>Campos obrigatórios:</p>
+<ul>
+<li><strong>Título</strong> da reunião (ex:
+<code>Reunião #004</code>)</li>
+<li><strong>Data</strong> do encontro</li>
+<li><strong>Infobox</strong> com descrição do formato e tema</li>
+<li><strong>Lista de seções</strong> no final (remova ou adicione
+<code>\input{sections/...}</code>)</li>
+</ul>
+<h2 id="edite-os-arquivos-em-sections">4. Edite os Arquivos em
+<code>sections/</code></h2>
+<p>Cada arquivo <code>.tex</code> em <code>sections/</code> é uma seção
+do conteúdo. Você pode criar, renomear ou remover arquivos conforme
+necessário.</p>
+<p>Ambientes LaTeX disponíveis:</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ambiente</th>
+<th>Para quê</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>infobox</code></td>
+<td>Caixa azul para destaques</td>
+</tr>
+<tr class="even">
+<td><code>alertbox</code></td>
+<td>Caixa vermelha para avisos</td>
+</tr>
+<tr class="odd">
+<td><code>citacao</code></td>
+<td>Bloco de citação com barra lateral</td>
+</tr>
+<tr class="even">
+<td><code>lstlisting[style=cstyle]</code></td>
+<td>Bloco de código C</td>
+</tr>
+<tr class="odd">
+<td><code>tikzpicture</code> / <code>circuitikz</code></td>
+<td>Diagramas (convertidos para SVG no HTML)</td>
+</tr>
+<tr class="even">
+<td><code>minipage</code></td>
+<td>Layout lado a lado</td>
+</tr>
+<tr class="odd">
+<td><code>tabular</code> + <code>booktabs</code></td>
+<td>Tabelas</td>
+</tr>
+</tbody>
+</table>
+<p>Veja a referência completa em
+<code>guidelines/subject-assets.md</code>.</p>
+<h2 id="adicione-imagens-em-resources">5. Adicione Imagens em
+<code>resources/</code></h2>
+<p>SVGs e logos vão em <code>resources/</code>. Eles são copiados
+automaticamente para o output durante o build.</p>
+<p>Use paths relativos ao <code>main.tex</code>:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\includesvg</span>[width=0.45<span class="fu">\textwidth</span>]{resources/42SPcm_back.svg}</span></code></pre></div>
+<h2 id="faça-o-build-local">6. Faça o Build Local</h2>
+<p>Teste o subject individualmente antes do build global:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> <span class="at">-C</span> problems/<span class="op">&lt;</span>area<span class="op">&gt;</span>/<span class="op">&lt;</span>novo_subject<span class="op">&gt;</span> all</span></code></pre></div>
+<p>Verifique:</p>
+<ul>
+<li><code>docs/subjects/&lt;novo_subject&gt;/&lt;novo_subject&gt;.pdf</code>
+— confira o layout</li>
+<li><code>docs/subjects/&lt;novo_subject&gt;/index.html</code> — confira
+se tabelas e diagramas renderizam</li>
+</ul>
+<h2 id="build-global">7. Build Global</h2>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span></span></code></pre></div>
+<p>O <code>docs/index.html</code> será atualizado automaticamente com o
+novo subject na área correspondente.</p>
+<hr />
+<h2 id="dicas-e-problemas-comuns">Dicas e Problemas Comuns</h2>
+<h3 id="tabelas-não-renderizam-no-html">Tabelas não renderizam no
+HTML</h3>
+<p>Não use <code>\newcolumntype</code>. O Pandoc não entende colunas
+customizadas. Use apenas <code>l</code>, <code>c</code>, <code>r</code>,
+<code>p{...}</code>.</p>
+<h3 id="código-c-não-aparece-destacado">Código C não aparece
+destacado</h3>
+<p>Use <code>\begin{lstlisting}[style=cstyle]</code>. O estilo
+<code>cstyle</code> está definido em <code>includes.tex</code> com
+syntax highlighting para C.</p>
+<h3 id="diagramas-tikz-não-aparecem">Diagramas TikZ não aparecem</h3>
+<p>O <code>preprocess-tex.py</code> converte <code>tikzpicture</code> e
+<code>circuitikz</code> para SVG. Se falhar, um aviso aparecerá no
+terminal. Verifique:</p>
+<ul>
+<li>Pacotes incompatíveis no diagrama</li>
+<li>Opções não padrão (evite <code>[symbols]</code> do circuitikz)</li>
+</ul>
+<h3 id="nome-do-subject">Nome do subject</h3>
+<p>O nome da pasta em <code>problems/&lt;area&gt;/</code> define o nome
+do output em <code>docs/subjects/</code>. Use nomes consistentes (ex:
+<code>cm42_04</code>).</p>
+</body>
+</html>

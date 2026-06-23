@@ -1,0 +1,48 @@
+\section{O Corolário de Cantor: Funções Booleanas são Não-Enumeráveis}
+
+Até agora, vimos que o número de funções booleanas com entrada de tamanho fixo $n$ é $2^{2^n}$. Mas o que acontece se permitirmos que a função receba uma string de \textbf{qualquer} tamanho finito?
+
+Definimos $ALL$ como o conjunto de todas as funções que mapeiam uma string binária de qualquer comprimento para um único bit:
+$$ALL = \{ F : \{0,1\}^* \rightarrow \{0,1\} \}$$
+
+Em computação, o conjunto $ALL$ representa o universo de \textbf{todos os problemas de decisão possíveis} (onde a resposta é apenas "sim" [$1$] ou "não" [$0$]).
+
+\subsection{A Prova por Redução (Barak, Lemma 2.9)}
+
+Para provar que $ALL$ é não-enumerável, o teorema de Barak estabelece uma função injetiva (one-to-one) a partir do conjunto das sequências infinitas de bits, denotado por $\{0,1\}^\infty$. 
+
+Sabemos que $\{0,1\}^\infty$ é não-enumerável (pelo argumento de diagonalização de Cantor). Se conseguirmos mapear cada sequência infinita para uma função única em $ALL$, provamos que $ALL$ é pelo menos tão grande quanto $\{0,1\}^\infty$, logo, também deve ser não-enumerável.
+
+\textbf{O Mapeamento:}
+Seja $f \in \{0,1\}^\infty$ uma sequência infinita de bits, indexada por números naturais: $f = (f(0), f(1), f(2), \dots)$. Construímos uma função correspondente $F \in ALL$ que opera sobre strings $x \in \{0,1\}^*$ seguindo a regra:
+
+\begin{itemize}
+    \item Se a string $x$ representa um número natural $n$ na base binária (sem zeros à esquerda), então definimos:
+    $$F(x) = f(n)$$
+    \item Se a string $x$ for inválida (ex: possuir zeros à esquerda como \texttt{"01"}), definimos um valor padrão:
+    $$F(x) = 0$$
+\end{itemize}
+
+Como cada sequência infinita $f$ gerará uma função $F$ perfeitamente única (se duas sequências diferem no $n$-ésimo bit, suas funções diferem na string correspondente a $n$), o mapeamento é **injetivo**.
+
+\begin{infobox}
+    \textbf{Teorema:} O conjunto de todos os problemas de decisão ($ALL$) é \textbf{não-enumerável}. 
+    
+    Como o conjunto de todos os programas de computador possíveis é \textbf{enumerável} (visto que cada programa é apenas uma string finita em $\{0,1\}^*$), concluímos que a matemática possui mais problemas do que a computação possui soluções.
+\end{infobox}
+
+\subsection{Condições Equivalentes de Enumerabilidade}
+
+As seguintes afirmações sobre um conjunto $S$ são matematicamente \textbf{equivalentes}:
+
+\begin{enumerate}[label=\alph*)]
+    \item O conjunto $S$ é enumerável.
+    \item Existe uma função \textbf{sobrejetiva} (onto) de $\mathbb{N} \rightarrow S$.
+    \item Existe uma função \textbf{sobrejetiva} (onto) de $\{0,1\}^* \rightarrow S$.
+    \item Existe uma função \textbf{injetiva} (one-to-one) de $S \rightarrow \mathbb{N}$.
+    \item Existe uma função \textbf{injetiva} (one-to-one) de $S \rightarrow \{0,1\}^*$.
+\end{enumerate}
+
+\begin{infobox}
+    \textbf{Desafio para a Reunião:} Escolha duas dessas condições (por exemplo, a equivalência entre usar $\mathbb{N}$ ou usar strings $\{0,1\}^*$) e esboce como você provaria que uma implica a outra.
+\end{infobox}

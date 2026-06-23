@@ -6,70 +6,14 @@ DOCS_DIR   := docs
 CSS_FILE   := $(DOCS_DIR)/style.css
 INDEX_HTML := $(DOCS_DIR)/index.html
 
-# ─── Detection of OS ----------------──────────────────────────────────────────
-ifeq ($(OS),Windows_NT)
-    RM_DIR_CMD := rm -rf
-    OS_NAME    := Windows
-else
-    UNAME_S := $(shell uname -s)
-    ifeq ($(UNAME_S),Linux)
-        RM_DIR_CMD := rm -rf
-        OS_NAME    := Linux
-    else ifeq ($(UNAME_S),Darwin)
-        RM_DIR_CMD := rm -rf
-        OS_NAME    := macOS
-    else
-        RM_DIR_CMD := rm -rf
-        OS_NAME    := Unknown
-    endif
-endif
-
-# Map dynamic all subdir os subjetcs
-SUBJECTS_DIR := subjects
 SUBJECTS := $(patsubst %/Makefile,%,$(wildcard problems/*/Makefile problems/*/*/Makefile))
+GUIDELINES_SRC := $(wildcard guidelines/*.md)
+GUIDELINES_HTML := $(patsubst guidelines/%.md,docs/guidelines/%.html,$(GUIDELINES_SRC))
 
-.PHONY: all clean distclean html pdf index style $(SUBJECTS) check-deps install-deps
+.PHONY: all clean distclean html pdf index style guidelines-html $(SUBJECTS)
 
-all: style html index
+all: style html guidelines-html index
 	@echo "  ✓ Base de conhecimento e site centralizados atualizados com sucesso!"
-
-# ─── Verify and Install dependencies ---------------- ─────────────────────────
-
-check-deps:
-	@echo "Verificando ferramentas do sistema..."
-	@command -v pandoc >/dev/null 2>&1 && echo "  [✓] Pandoc instalado" || echo "  [✗] Pandoc NÃO ENCONTRADO"
-	@command -v pdflatex >/dev/null 2>&1 && echo "  [✓] LaTeX (pdflatex) instalado" || echo "  [✗] LaTeX NÃO ENCONTRADO"
-	@command -v python3 >/dev/null 2>&1 && echo "  [✓] Python 3 instalado" || echo "  [✗] Python 3 NÃO ENCONTRADO"
-	@command -v dvisvgm >/dev/null 2>&1 && echo "  [✓] dvisvgm instalado (necessário para SVGs)" || echo "  [✗] dvisvgm NÃO ENCONTRADO"
-
-install-deps:
-	@echo "Iniciando instalação de dependências para: $(OS_NAME)..."
-ifeq ($(OS_NAME),Linux)
-	sudo apt-get update
-	sudo apt-get install -y --no-install-recommends \
-		pandoc \
-		texlive-latex-base \
-		texlive-latex-recommended \
-		texlive-latex-extra \
-		texlive-science \
-		texlive-fonts-recommended \
-		python3 \
-		dvisvgm
-	@echo "  ✓ Todas as dependências foram instaladas via apt-get."
-else ifeq ($(OS_NAME),macOS)
-	@command -v brew >/dev/null 2>&1 || (echo "Erro: Homebrew não encontrado. Instale o Homebrew primeiro." && exit 1)
-	brew install pandoc python dvisvgm
-	@echo "Instalando ecossistema LaTeX (pode demorar)..."
-	brew install --cask mactex-no-gui
-	@echo "  ✓ Dependências do Mac instaladas via Homebrew."
-else ifeq ($(OS_NAME),Windows)
-	@echo "Executando instalador via winget (certifique-se de estar no terminal como Admin)..."
-	winget install JohnMacFarlane.Pandoc
-	@echo "Aviso: Para o LaTeX no Windows, baixe e instale o MiKTeX manualmente em: https://miktex.org/"
-	@echo "Aviso: Instale também Python 3 e dvisvgm manualmente."
-else
-	@echo "Sistema operacional não suportado automaticamente. Instale o Pandoc, TexLive (completo), Python 3 e dvisvgm manualmente."
-endif
 
 # ─── Geneartion of style (Style Dark Mode 42) ---──────────────────────────────
 style:
@@ -125,6 +69,14 @@ style:
 	    '' \
 	    '/* --- Minipage side-by-side --- */' \
 	    '.minipage-wrapper { display: inline-block; vertical-align: top; width: 45%; margin: 0.5rem 2%; }' \
+	    '' \
+	    '/* --- Collapsible topics --- */' \
+	    '.topic { margin-bottom: 1.5rem; }' \
+	    '.topic-title { cursor: pointer; user-select: none; display: inline-block; padding: 0.25rem 0.75rem; background: var(--surface); border: 1px solid var(--code-border); border-radius: 4px; margin: 0 0 0.5rem 0; font-size: 1.1rem; }' \
+	    '.topic-title:hover { background: var(--code-border); }' \
+	    '.topic-cards { display: block; }' \
+	    '.topic.collapsed .topic-cards { display: none; }' \
+	    '.topic-title .arrow { margin-left: 0.5rem; font-size: 0.9rem; }' \
 	    > $(CSS_FILE)
 
 # ─── Recursive call of all subjects ---- ──────────────────────────────────────
@@ -137,24 +89,66 @@ $(SUBJECTS):
 
 # ─── PDF only ---- ────────────────────────────────────────────────────────────
 pdf: $(SUBJECTS)
-index:
+
+# ─── Convert guidelines to HTML ---- ─────────────────────────────────────────
+guidelines-html: $(GUIDELINES_HTML)
+	@echo "  ✓ guidelines convertidos para HTML."
+
+docs/guidelines/%.html: guidelines/%.md
+	@mkdir -p docs/guidelines
+	@pandoc $< -o $@ \
+		--from markdown --to html5 --standalone \
+		--mathjax \
+		--css="../style.css" \
+		--metadata title="$(notdir $*)" \
+		--metadata lang=pt-BR
+
+index: guidelines-html
 	@echo "[Master] Construindo página de índice principal..."
 	@{ \
 	printf '<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n'; \
 	printf '  <meta charset="utf-8">\n  <title>Knowledge Base — Clube de Matemática</title>\n'; \
-	printf '  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n'; \
+	printf '  <link rel="stylesheet" href="style.css">\n'; \
+	printf '<script>function toggleTopic(e){var t=e.closest(".topic");t.classList.toggle("collapsed");e.querySelector(".arrow").textContent=t.classList.contains("collapsed")?"▸":"▾"}</script>\n</head>\n<body>\n'; \
 	printf '  <div class="hero"><h1>Clube de Matemática</h1><p>42 São Paulo — Base de Conhecimento</p></div>\n'; \
 	printf '  <h2>Sessões Disponíveis</h2>\n  <div class="grid">\n'; \
 	} > $(INDEX_HTML)
-	@for dir in $(wildcard $(DOCS_DIR)/subjects/*); do \
-		sub=$$(basename $$dir); \
-		printf '    <div class="card">\n' >> $(INDEX_HTML); \
-		printf '      <div class="card-t">%s</div>\n' "$$sub" >> $(INDEX_HTML); \
-		printf '      <ul>\n' >> $(INDEX_HTML); \
-		if [ -f $$dir/index.html ]; then printf '        <li><a href="subjects/%s/index.html">Versão Web (HTML)</a></li>\n' "$$sub" >> $(INDEX_HTML); fi; \
-		if [ -f $$dir/$$sub.pdf ]; then printf '        <li><a href="subjects/%s/%s.pdf" target="_blank">Versão Caderno (PDF)</a></li>\n' "$$sub" "$$sub" >> $(INDEX_HTML); fi; \
-		printf '      </ul>\n    </div>\n' >> $(INDEX_HTML); \
+	@for area_dir in problems/*/; do \
+		area=$$(basename $$area_dir); \
+		subs=""; \
+		for sub_dir in $$area_dir*/; do \
+			[ -d "$$sub_dir" ] || continue; \
+			sub=$$(basename $$sub_dir); \
+			[ -d $(DOCS_DIR)/subjects/$$sub ] && subs="$$subs $$sub"; \
+		done; \
+		if [ -n "$$subs" ]; then \
+			printf '    <div class="topic collapsed">\n' >> $(INDEX_HTML); \
+			printf '      <h3 class="topic-title" onclick="toggleTopic(this)">%s <span class="arrow">▸</span></h3>\n' "$$area" >> $(INDEX_HTML); \
+			printf '      <div class="topic-cards">\n' >> $(INDEX_HTML); \
+			for sub in $$subs; do \
+				printf '        <div class="card">\n' >> $(INDEX_HTML); \
+				printf '          <div class="card-t">%s</div>\n' "$$sub" >> $(INDEX_HTML); \
+				printf '          <ul>\n' >> $(INDEX_HTML); \
+				if [ -f $(DOCS_DIR)/subjects/$$sub/index.html ]; then printf '            <li><a href="subjects/%s/index.html">Versão Web (HTML)</a></li>\n' "$$sub" >> $(INDEX_HTML); fi; \
+				if [ -f $(DOCS_DIR)/subjects/$$sub/$$sub.pdf ]; then printf '            <li><a href="subjects/%s/%s.pdf" target="_blank">Versão Caderno (PDF)</a></li>\n' "$$sub" "$$sub" >> $(INDEX_HTML); fi; \
+				printf '          </ul>\n        </div>\n' >> $(INDEX_HTML); \
+			done; \
+			printf '      </div>\n    </div>\n' >> $(INDEX_HTML); \
+		fi; \
 	done
+	@guidelines_list=$$(ls docs/guidelines/*.html 2>/dev/null | xargs -r -n1 basename -s .html 2>/dev/null); \
+	if [ -n "$$guidelines_list" ]; then \
+		printf '    <div class="topic collapsed">\n' >> $(INDEX_HTML); \
+		printf '      <h3 class="topic-title" onclick="toggleTopic(this)">guias <span class="arrow">▸</span></h3>\n' >> $(INDEX_HTML); \
+		printf '      <div class="topic-cards">\n' >> $(INDEX_HTML); \
+		for g in $$guidelines_list; do \
+			printf '        <div class="card">\n' >> $(INDEX_HTML); \
+			printf '          <div class="card-t">%s</div>\n' "$$g" >> $(INDEX_HTML); \
+			printf '          <ul><li><a href="guidelines/%s.html">Abrir guia (HTML)</a></li></ul>\n' "$$g" >> $(INDEX_HTML); \
+			printf '        </div>\n' >> $(INDEX_HTML); \
+		done; \
+		printf '      </div>\n    </div>\n' >> $(INDEX_HTML); \
+	fi
 	@{ \
 	printf '  </div>\n</body>\n</html>\n'; \
 	} >> $(INDEX_HTML)
@@ -163,10 +157,10 @@ index:
 # ─── Clean (keeps output in docs/ — only removes intermediates) ──────────────
 clean:
 	@for dir in $(SUBJECTS); do $(MAKE) -C $$dir clean; done
-	rm -rf tools/__pycache__/ problems/*/*/__pycache__/
+	rm -rf tools/__pycache__/ problems/*/*/__pycache__/ docs/guidelines/
 # ─── Distclean (removes all generated output) ─────────────────────────────────
 distclean: clean
-	$(RM_DIR_CMD) $(DOCS_DIR)
+	rm -rf $(DOCS_DIR)
 
 DOCKER_IMAGE := cm42-knowledge-base-builder
 
@@ -177,6 +171,8 @@ docker-build:
 docker-make:
 	@echo "[Docker] Executando a compilação completa dentro do container..."
 	docker run --rm -v "$(CURDIR)":/data $(DOCKER_IMAGE) sh -c "make distclean && make"
+	docker run --rm -v "$(CURDIR)":/data alpine chown -R $(shell id -u):$(shell id -g) /data/docs
+	@echo "  ✓ Permissões corrigidas para o usuário local."
 
 docker-clean:
 	@echo "[Docker] Executando o distclean dentro do container..."

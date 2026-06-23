@@ -1,0 +1,33 @@
+\section{O Raciocínio}
+
+O grupo partiu da definição do NAND e foi construindo os operadores um a um, na seguinte ordem:
+
+\subsection{NOT}
+
+O primeiro passo foi o mais direto. Aplicando NAND de $P$ com ele mesmo:
+$$P \uparrow P = \neg(P \land P) = \neg P$$
+
+Portanto:
+$$\boxed{P \uparrow P \equiv \neg P}$$
+
+\subsection{AND}
+
+Com o NOT em mãos, basta negar o próprio NAND:
+$$(P \uparrow Q) \uparrow (P \uparrow Q) = \neg(P \uparrow Q) = \neg(\neg(P \land Q)) = P \land Q$$
+
+Portanto:
+$$\boxed{(P \uparrow Q) \uparrow (P \uparrow Q) \equiv P \land Q}$$
+
+\subsection{OR}
+
+Aplicando NOT a cada proposição via NAND e depois combinando:
+$$(P \uparrow P) \uparrow (Q \uparrow Q) = \neg P \uparrow \neg Q = \neg(\neg P \land \neg Q) = P \lor Q$$
+
+A última igualdade segue diretamente da Lei de De Morgan.
+
+Portanto:
+$$\boxed{(P \uparrow P) \uparrow (Q \uparrow Q) \equiv P \lor Q}$$
+
+\begin{infobox}
+  O grupo demonstrou que $\uparrow$ é funcionalmente completo: qualquer proposição pode ser expressa usando apenas o operador NAND.
+\end{infobox}

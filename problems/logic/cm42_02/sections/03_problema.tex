@@ -1,0 +1,21 @@
+\section{O Problema}
+
+O operador \textbf{NAND} --- denotado $P \uparrow Q$ --- é definido como $\neg(P \land Q)$. Sua tabela-verdade é:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{cc|c}
+  \toprule
+  $P$ & $Q$ & $P \uparrow Q$ \\
+  \midrule
+  V & V & F \\
+  V & F & V \\
+  F & V & V \\
+  F & F & V \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{infobox}
+  \textbf{Problema:} É possível expressar os operadores $\neg$, $\land$ e $\lor$ usando \textit{apenas} o operador $\uparrow$?
+\end{infobox}

@@ -21,6 +21,7 @@ import shutil
 
 TIKZ_PREAMBLE = (
     r"\documentclass[tikz]{standalone}" + "\n"
+    r"\usepackage{circuitikz}" + "\n"
     r"\usepackage[T1]{fontenc}" + "\n"
     r"\usepackage{lmodern}" + "\n"
     r"\usepackage{amsmath,amssymb}" + "\n"
@@ -72,7 +73,7 @@ def resolve_inputs(content, subject_dir, base_dir, seen=None):
 
 def extract_tikzpictures(content, output_dir):
     pattern = re.compile(
-        r'\\begin\{tikzpicture\}(.*?)\\end\{tikzpicture\}',
+        r'\\begin\{(tikzpicture|circuitikz)\}(.*?)\\end\{\1\}',
         re.DOTALL,
     )
 

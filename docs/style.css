@@ -47,3 +47,11 @@ header#title-block-header { border-bottom: 2px solid var(--accent); margin-botto
 
 /* --- Minipage side-by-side --- */
 .minipage-wrapper { display: inline-block; vertical-align: top; width: 45%; margin: 0.5rem 2%; }
+
+/* --- Collapsible topics --- */
+.topic { margin-bottom: 1.5rem; }
+.topic-title { cursor: pointer; user-select: none; display: inline-block; padding: 0.25rem 0.75rem; background: var(--surface); border: 1px solid var(--code-border); border-radius: 4px; margin: 0 0 0.5rem 0; font-size: 1.1rem; }
+.topic-title:hover { background: var(--code-border); }
+.topic-cards { display: block; }
+.topic.collapsed .topic-cards { display: none; }
+.topic-title .arrow { margin-left: 0.5rem; font-size: 0.9rem; }
