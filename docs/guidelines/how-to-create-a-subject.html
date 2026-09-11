@@ -98,31 +98,91 @@
 <p>Guia passo a passo para adicionar um novo subject à Base de
 Conhecimento.</p>
 <hr />
+<h2 id="visão-geral">Visão Geral</h2>
+<p>Cada subject é uma pasta em
+<code>problems/&lt;area&gt;/&lt;subject&gt;/</code> contendo:</p>
+<table>
+<colgroup>
+<col style="width: 56%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Arquivo</th>
+<th>Papel</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>subject.tex</code></td>
+<td><strong>Único arquivo de configuração</strong> — número, data e
+ficha da capa</td>
+</tr>
+<tr class="even">
+<td><code>main.tex</code></td>
+<td>Ponto de entrada — lista as seções via
+<code>\input{sections/...}</code></td>
+</tr>
+<tr class="odd">
+<td><code>sections/*.tex</code></td>
+<td><strong>Todo o conteúdo</strong> (o que você realmente escreve)</td>
+</tr>
+<tr class="even">
+<td><code>resources/</code></td>
+<td>Imagens e SVGs locais</td>
+</tr>
+</tbody>
+</table>
+<p><code>includes.tex</code>, <code>resourcers.tex</code> e
+<code>Makefile</code> <strong>não existem</strong> dentro do subject:
+são <em>symlinks</em> para <code>problems/.template/</code>. Se o
+compartilhado precisar mudar, edite em <code>problems/.template/</code>
+— o efeito se propaga a todos os subjects automaticamente (e
+<code>make check-subjects</code> valida os links). Por isso,
+<strong>nunca copie um subject inteiro à mão</strong>
+(<code>cp -r</code>); use o comandos do Makefile abaixo, que já cria os
+links corretos.</p>
+<hr />
 <h2 id="escolha-a-área">1. Escolha a Área</h2>
-<p>Os subjects são organizados por área em
-<code>problems/&lt;area&gt;/</code>. Áreas existentes:
-<code>logic/</code>, <code>mistakes/</code>.</p>
-<p>Crie uma nova pasta se necessário (ex: <code>algebra/</code>,
-<code>probability/</code>).</p>
-<h2 id="copie-o-template">2. Copie o Template</h2>
-<p>Use um subject existente como base:</p>
+<p>Áreas existentes: <code>logic/</code>, <code>mistakes/</code>. Crie
+uma nova pasta se necessário (ex: <code>algebra/</code>,
+<code>probability/</code>) — basta passar <code>AREA</code>.</p>
+<h2 id="gere-o-subject-scaffold">2. Gere o Subject (Scaffold)</h2>
+<p>O master Makefile cria o subject a partir do template
+<code>problems/.template</code>:</p>
 <div class="sourceCode" id="cb1"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> problems/logic/cm42_03_01 problems/<span class="op">&lt;</span>area<span class="op">&gt;</span>/<span class="op">&lt;</span>novo_subject<span class="op">&gt;</span></span></code></pre></div>
-<h2 id="edite-main.tex">3. Edite <code>main.tex</code></h2>
-<p>Campos obrigatórios:</p>
-<ul>
-<li><strong>Título</strong> da reunião (ex:
-<code>Reunião #004</code>)</li>
-<li><strong>Data</strong> do encontro</li>
-<li><strong>Infobox</strong> com descrição do formato e tema</li>
-<li><strong>Lista de seções</strong> no final (remova ou adicione
-<code>\input{sections/...}</code>)</li>
-</ul>
-<h2 id="edite-os-arquivos-em-sections">4. Edite os Arquivos em
-<code>sections/</code></h2>
-<p>Cada arquivo <code>.tex</code> em <code>sections/</code> é uma seção
-do conteúdo. Você pode criar, renomear ou remover arquivos conforme
-necessário.</p>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> new-subject AREA=logic NAME=cm42_04</span></code></pre></div>
+<p>Isso cria <code>problems/logic/cm42_04/</code> com
+<code>subject.tex</code>, <code>main.tex</code>,
+<code>sections/01_introducao.tex</code> e os symlinks dos arquivos
+compartilhados. Rodar de novo com o mesmo <code>NAME</code> (ou sem
+<code>AREA</code>/<code>NAME</code>) falha com mensagem de uso/erro.
+Como todo comando <code>make</code>, o scaffold roda dentro do container
+— o host não executa nada.</p>
+<h2 id="edite-subject.tex">3. Edite <code>subject.tex</code></h2>
+<p>Todo o cabeçalho, capa e ficha saem daqui:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\reuniaoPrefixo</span>}{Reunião}   <span class="co">% ou &quot;Revisão&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\reuniaoNumero</span>}{004}</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\reuniaoData</span>}{Junho de 2026}</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\reuniaoFicha</span>}{<span class="co">%</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Tema:} ...<span class="fu">\\</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Problema central:} ...<span class="fu">\\</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Preparado por:} ...</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>Linhas em <code>\reuniaoFicha</code> seguem o padrão
+<code>\textbf{Chave:} valor\\</code>. Adicione/remova linhas conforme o
+subject.</p>
+<h2 id="escreva-as-seções">4. Escreva as Seções</h2>
+<p>Crie arquivos em <code>sections/</code> (ex:
+<code>01_notacao.tex</code>, <code>02_problema.tex</code>) e liste-os no
+<code>main.tex</code>:</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\input</span>{sections/01_introducao}        <span class="fu">\newpage</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\input</span>{sections/02_notacao}</span></code></pre></div>
+<p>O <code>\newpage</code> ao final força início de página — remova se
+preferir quebrar naturalmente.</p>
 <p>Ambientes LaTeX disponíveis:</p>
 <table>
 <colgroup>
@@ -161,8 +221,8 @@ necessário.</p>
 <td>Layout lado a lado</td>
 </tr>
 <tr class="odd">
-<td><code>tabular</code> + <code>booktabs</code></td>
-<td>Tabelas</td>
+<td><code>\tabela{cols}{linhas}</code></td>
+<td>Tabela com visual padrão</td>
 </tr>
 </tbody>
 </table>
@@ -170,47 +230,203 @@ necessário.</p>
 <code>guidelines/subject-assets.md</code>.</p>
 <h2 id="adicione-imagens-em-resources">5. Adicione Imagens em
 <code>resources/</code></h2>
-<p>SVGs e logos vão em <code>resources/</code>. Eles são copiados
-automaticamente para o output durante o build.</p>
-<p>Use paths relativos ao <code>main.tex</code>:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\includesvg</span>[width=0.45<span class="fu">\textwidth</span>]{resources/42SPcm_back.svg}</span></code></pre></div>
+<p>SVGs e logos vão em <code>resources/</code> e são copiados no build.
+Use paths relativos ao <code>main.tex</code>:</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\includesvg</span>[width=0.45<span class="fu">\textwidth</span>]{resources/42SPcm_back.svg}</span></code></pre></div>
 <h2 id="faça-o-build-local">6. Faça o Build Local</h2>
 <p>Teste o subject individualmente antes do build global:</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> <span class="at">-C</span> problems/<span class="op">&lt;</span>area<span class="op">&gt;</span>/<span class="op">&lt;</span>novo_subject<span class="op">&gt;</span> all</span></code></pre></div>
-<p>Verifique:</p>
-<ul>
-<li><code>docs/subjects/&lt;novo_subject&gt;/&lt;novo_subject&gt;.pdf</code>
-— confira o layout</li>
-<li><code>docs/subjects/&lt;novo_subject&gt;/index.html</code> — confira
-se tabelas e diagramas renderizam</li>
-</ul>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> <span class="at">-C</span> problems/<span class="op">&lt;</span>area<span class="op">&gt;</span>/<span class="op">&lt;</span>novo_subject<span class="op">&gt;</span> all     <span class="co"># PDF + HTML</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> <span class="at">-C</span> problems/<span class="op">&lt;</span>area<span class="op">&gt;</span>/<span class="op">&lt;</span>novo_subject<span class="op">&gt;</span> pdf     <span class="co"># só PDF</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> <span class="at">-C</span> problems/<span class="op">&lt;</span>area<span class="op">&gt;</span>/<span class="op">&lt;</span>novo_subject<span class="op">&gt;</span> html    <span class="co"># só HTML</span></span></code></pre></div>
+<p>Resultado em <code>docs/subjects/&lt;novo_subject&gt;/</code> (PDF +
+HTML). Confira a capa, o cabeçalho com o número da reunião e a
+renderização de tabelas/diagramas.</p>
+<p>O build é centralizado no Docker: o host não precisa de TeX/Pandoc —
+o make reexecuta tudo dentro do container
+<code>cm42-knowledge-base-builder</code> (reconstruído automaticamente
+na primeira execução), com os arquivos gerados ficando do seu
+usuário.</p>
 <h2 id="build-global">7. Build Global</h2>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span></span></code></pre></div>
-<p>O <code>docs/index.html</code> será atualizado automaticamente com o
-novo subject na área correspondente.</p>
+<p>Depois que o subject estiver pronto, rode o build de todos os
+subjects:</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span>        <span class="co"># atalho para &quot;make all&quot;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> all    <span class="co"># style + html (todos subjects) + index + guidelines-html</span></span></code></pre></div>
+<p>O <code>docs/index.html</code> é atualizado automaticamente com o
+novo subject.</p>
+<hr />
+<h2 id="executando-a-compilação-referência">Executando a Compilação
+(referência)</h2>
+<p>Toda a compilação roda dentro do container Docker
+<code>cm42-knowledge-base-builder</code> (o host não executa build
+nenhuma). Os alvos abaixo são invocados da raiz do repositório ou dentro
+de um subject.</p>
+<h3 id="alvos-do-subject-make--c-problemsareasubject-alvo">Alvos do
+subject
+(<code>make -C problems/&lt;area&gt;/&lt;subject&gt; &lt;alvo&gt;</code>)</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Comando</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>make -C &lt;subject&gt; all</code></td>
+<td>PDF + HTML do subject (default)</td>
+</tr>
+<tr class="even">
+<td><code>make -C &lt;subject&gt; pdf</code></td>
+<td>Só o PDF</td>
+</tr>
+<tr class="odd">
+<td><code>make -C &lt;subject&gt; html</code></td>
+<td>Só o HTML</td>
+</tr>
+<tr class="even">
+<td><code>make -C &lt;subject&gt; clean</code></td>
+<td>Remove artefatos de build do subject</td>
+</tr>
+</tbody>
+</table>
+<h3 id="alvos-do-master-make-alvo-na-raiz">Alvos do master
+(<code>make &lt;alvo&gt;</code> na raiz)</h3>
+<table>
+<colgroup>
+<col style="width: 45%" />
+<col style="width: 55%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comando</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>make all</code></td>
+<td><code>style</code> + <code>html</code> (todos subjects) +
+<code>index</code> + <code>guidelines-html</code></td>
+</tr>
+<tr class="even">
+<td><code>make html</code></td>
+<td>Compila todos os subjects (PDF + HTML)</td>
+</tr>
+<tr class="odd">
+<td><code>make pdf</code></td>
+<td>Idem <code>html</code> — compila todos os subjects (PDF + HTML)</td>
+</tr>
+<tr class="even">
+<td><code>make style</code></td>
+<td>Gera <code>docs/style.css</code></td>
+</tr>
+<tr class="odd">
+<td><code>make index</code></td>
+<td>Gera <code>docs/index.html</code></td>
+</tr>
+<tr class="even">
+<td><code>make guidelines-html</code></td>
+<td>Converte <code>guidelines/*.md</code> em
+<code>docs/guidelines/*.html</code></td>
+</tr>
+<tr class="odd">
+<td><code>make new-subject AREA=... NAME=...</code></td>
+<td>Cria um subject (seção 2)</td>
+</tr>
+<tr class="even">
+<td><code>make check-subjects</code></td>
+<td>Audita symlinks, <code>subject.tex</code> e colunas do HTML</td>
+</tr>
+<tr class="odd">
+<td><code>make clean</code></td>
+<td>Remove artefatos de build + <code>docs/guidelines/</code></td>
+</tr>
+<tr class="even">
+<td><code>make distclean</code></td>
+<td>Remove <code>docs/</code> inteiro</td>
+</tr>
+<tr class="odd">
+<td><code>make docker-build</code></td>
+<td>Reconstrói a imagem Docker (único alvo executado no host)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>No master, <code>make html</code> e <code>make pdf</code> são
+equivalentes: ambos executam
+<code>make -C problems/&lt;area&gt;/&lt;subject&gt; all</code> para cada
+subject.</p>
+</blockquote>
+<h3 id="como-o-docker-entra">Como o Docker entra</h3>
+<ul>
+<li><strong>Tudo roda no container.</strong> No host, todos os alvos
+apenas reexecutam o make dentro do container
+<code>cm42-knowledge-base-builder</code> (via
+<code>CM42_IN_DOCKER=1</code>).</li>
+<li>A imagem é construída automaticamente na primeira execução;
+<code>make docker-build</code> força a reconstrução.</li>
+<li>O container roda com <code>--user $(id -u):$(id -g)</code> — os
+arquivos gerados ficam do seu usuário (sem <code>chown</code>) — e com
+<code>HOME=/tmp</code> (sem cache do TeX no repo).</li>
+<li>Variáveis do <code>new-subject</code> (<code>AREA</code>,
+<code>NAME</code>) são repassadas ao container.</li>
+<li>O host só precisa do Docker; TeX, Pandoc, Python e dvisvgm existem
+apenas na imagem.</li>
+</ul>
 <hr />
 <h2 id="dicas-e-problemas-comuns">Dicas e Problemas Comuns</h2>
+<h3 id="não-copie-um-subject-à-mão">Não copie um subject à mão</h3>
+<p><code>cp -r problems/logic/cm42_00 problems/logic/cm42_04</code>
+desfaz os symlinks e recria os três arquivos compartilhados como cópias.
+<strong>Use sempre <code>make new-subject</code></strong>, que já mantém
+os links.</p>
+<h3 id="editei-includes.tex-de-um-subject-e-nada-mudou">Editei
+<code>includes.tex</code> de um subject e nada mudou</h3>
+<p><code>includes.tex</code> é um symlink para
+<code>problems/.template/includes.tex</code>. O arquivo real está no
+template — abra-o por lá (via editor, o conteúdo é o mesmo; salvar em
+qualquer subject altera o template). Se por acaso o arquivo virou uma
+cópia (não é mais symlink), <code>make check-subjects</code> acusa: siga
+o aviso para restaurar o link.</p>
+<h3
+id="make-check-subjects-aponta-algo"><code>make check-subjects</code>
+aponta algo</h3>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> check-subjects</span></code></pre></div>
+<p>Verifica: <code>subject.tex</code> presente, symlinks apontando para
+<code>problems/.template/</code>, e colunas/tipos que quebram o HTML
+(<code>\newcolumntype</code>/coluna <code>C</code> em
+<code>sections/</code>).</p>
 <h3 id="tabelas-não-renderizam-no-html">Tabelas não renderizam no
 HTML</h3>
 <p>Não use <code>\newcolumntype</code>. O Pandoc não entende colunas
-customizadas. Use apenas <code>l</code>, <code>c</code>, <code>r</code>,
+customizadas. Prefira o helper <code>\tabela{...}{...}</code>; use
+apenas <code>l</code>, <code>c</code>, <code>r</code>,
 <code>p{...}</code>.</p>
 <h3 id="código-c-não-aparece-destacado">Código C não aparece
 destacado</h3>
 <p>Use <code>\begin{lstlisting}[style=cstyle]</code>. O estilo
-<code>cstyle</code> está definido em <code>includes.tex</code> com
-syntax highlighting para C.</p>
+<code>cstyle</code> está definido em
+<code>problems/.template/includes.tex</code>.</p>
 <h3 id="diagramas-tikz-não-aparecem">Diagramas TikZ não aparecem</h3>
 <p>O <code>preprocess-tex.py</code> converte <code>tikzpicture</code> e
 <code>circuitikz</code> para SVG. Se falhar, um aviso aparecerá no
-terminal. Verifique:</p>
-<ul>
-<li>Pacotes incompatíveis no diagrama</li>
-<li>Opções não padrão (evite <code>[symbols]</code> do circuitikz)</li>
-</ul>
+terminal. Evite <code>[symbols]</code> do circuitikz.</p>
+<h3 id="permissão-dos-arquivos-gerados">Permissão dos arquivos
+gerados</h3>
+<p>Não é preciso <code>chown</code>: o container roda com
+<code>--user $(id -u):$(id -g)</code> desde o início. Se algo ficou root
+por engano (rodando <code>docker run</code> à mão), corrija com:</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">&quot;</span>:/data alpine chown <span class="at">-R</span> <span class="va">$(</span><span class="fu">id</span> <span class="at">-u</span><span class="va">)</span>:<span class="va">$(</span><span class="fu">id</span> <span class="at">-g</span><span class="va">)</span> /data/docs</span></code></pre></div>
+<h3 id="imagem-docker-desatualizada-build-falhando">Imagem Docker
+desatualizada / build falhando</h3>
+<p>Reconstrua a imagem: <code>make docker-build</code>. Na primeira
+execução de qualquer <code>make</code> a imagem é construída
+automaticamente.</p>
 <h3 id="nome-do-subject">Nome do subject</h3>
 <p>O nome da pasta em <code>problems/&lt;area&gt;/</code> define o nome
 do output em <code>docs/subjects/</code>. Use nomes consistentes (ex:

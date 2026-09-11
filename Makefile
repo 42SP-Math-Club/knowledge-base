@@ -10,7 +10,18 @@ SUBJECTS := $(patsubst %/Makefile,%,$(wildcard problems/*/Makefile problems/*/*/
 GUIDELINES_SRC := $(wildcard guidelines/*.md)
 GUIDELINES_HTML := $(patsubst guidelines/%.md,docs/guidelines/%.html,$(GUIDELINES_SRC))
 
-.PHONY: all clean distclean html pdf index style guidelines-html $(SUBJECTS)
+# ── Modo de execução ────────────────────────────────────────────────────────────
+#  TUDO roda dentro do container Docker (provedor de libs e ambiente). No host,
+#  os alvos apenas reexecutam o make no container (ver "MODO HOST" no fim do
+#  arquivo); nenhuma build é executada no host.
+CM42_DOCKER_IMAGE ?= cm42-knowledge-base-builder
+
+.PHONY: all clean distclean html pdf index style guidelines-html new-subject check-subjects $(SUBJECTS)
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  MODO CONTAINER (CM42_IN_DOCKER=1) — execução real de todos os alvos.
+# ═══════════════════════════════════════════════════════════════════════════════
+ifeq ($(CM42_IN_DOCKER),1)
 
 all: style html guidelines-html index
 	@echo "  ✓ Base de conhecimento e site centralizados atualizados com sucesso!"
@@ -174,18 +185,84 @@ clean:
 distclean: clean
 	rm -rf $(DOCS_DIR)
 
-DOCKER_IMAGE := cm42-knowledge-base-builder
+# ─── Scaffold de novo subject (cria a partir de problems/.template) ──────────
+new-subject:
+	@if [ -z "$(AREA)" ] || [ -z "$(NAME)" ]; then \
+		echo "Uso: make new-subject AREA=<area> NAME=<nome>"; \
+		echo "Ex.: make new-subject AREA=logic NAME=cm42_04"; \
+		exit 1; \
+	fi
+	@if [ -e "problems/$(AREA)/$(NAME)" ]; then \
+		echo "ERRO: problems/$(AREA)/$(NAME) já existe."; \
+		exit 1; \
+	fi
+	@mkdir -p problems/$(AREA)
+	cp -a problems/.template problems/$(AREA)/$(NAME)
+	ln -sf ../../.template/includes.tex   problems/$(AREA)/$(NAME)/includes.tex
+	ln -sf ../../.template/resourcers.tex problems/$(AREA)/$(NAME)/resourcers.tex
+	ln -sf ../../.template/Makefile       problems/$(AREA)/$(NAME)/Makefile
+	@echo "  ✓ Subject criado em problems/$(AREA)/$(NAME)"
+	@echo "  Próximos passos:"
+	@echo "    1. Edite subject.tex (número, data e ficha da capa)"
+	@echo "    2. Crie os arquivos em sections/ e ajuste os \\input em main.tex"
+	@echo "    3. Build: make -C problems/$(AREA)/$(NAME) all"
+
+# ─── Auditoria de consistência (symlinks e subject.tex) ───────────────────────
+check-subjects:
+	@for dir in $(SUBJECTS); do \
+		if [ ! -f "$$dir/subject.tex" ]; then \
+			echo "  [ERR] $$dir/subject.tex ausente"; \
+		fi; \
+		for f in includes.tex resourcers.tex Makefile; do \
+			if [ -L "$$dir/$$f" ]; then \
+				if [ "$$dir/$$f" -ef problems/.template/$$f ]; then \
+					:; \
+				else \
+					echo "  [ERR] $$dir/$$f aponta para outro arquivo (esperado: problems/.template/$$f)"; \
+				fi; \
+			else \
+				echo "  [WARN] $$dir/$$f não é symlink (virou cópia? use make new-subject)"; \
+			fi; \
+		done; \
+		if grep -q '\\newcolumntype' "$$dir"/sections/*.tex 2>/dev/null; then \
+			echo "  [WARN] $$dir: \\newcolumntype em sections/ quebra o HTML"; \
+		fi; \
+		if grep -q '\\newcolumntype\|{C}' "$$dir"/sections/*.tex 2>/dev/null; then \
+			echo "  [WARN] $$dir: coluna 'C' em sections/ não renderiza no HTML"; \
+		fi; \
+	done
+	@echo "  ✓ check-subjects concluído."
+
+# ─── Fim do modo container ──────────────────────────────────────────────────────
+
+endif
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  MODO HOST — TUDO é centralizado no Docker. O host não executa nenhuma build:
+#  cada alvo apenas reexecuta o make dentro do container (provedor de libs e
+#  ambiente). Variáveis de comando (AREA, NAME) são repassadas ao container via
+#  -e, e os arquivos gerados ficam do usuário do host (--user id_uid:id_gid).
+# ═══════════════════════════════════════════════════════════════════════════════
+ifeq ($(CM42_IN_DOCKER),)
+
+all html pdf style index guidelines-html new-subject check-subjects clean distclean: _cm42_delegate
+
+.PHONY: _cm42_delegate docker-build
+
+_cm42_delegate:
+	@if ! docker image inspect $(CM42_DOCKER_IMAGE) >/dev/null 2>&1; then \
+		echo "  [Docker] imagem não encontrada — construindo..."; \
+		docker build -t $(CM42_DOCKER_IMAGE) .; \
+	fi
+	@echo "  [Docker] executando o make dentro do container..."
+	@docker run --rm --user "$(shell id -u):$(shell id -g)" \
+		-e CM42_IN_DOCKER=1 -e HOME=/tmp -e AREA -e NAME \
+		-v "$(CURDIR)":/data -w /data \
+		$(CM42_DOCKER_IMAGE) \
+		make --no-print-directory $(or $(MAKECMDGOALS),all)
 
 docker-build:
 	@echo "[Docker] Construindo a imagem com Pandoc, TeXLive e dvisvgm..."
-	docker build -t $(DOCKER_IMAGE) .
+	docker build -t $(CM42_DOCKER_IMAGE) .
 
-docker-make:
-	@echo "[Docker] Executando a compilação completa dentro do container..."
-	docker run --rm -v "$(CURDIR)":/data $(DOCKER_IMAGE) sh -c "make distclean && make"
-	docker run --rm -v "$(CURDIR)":/data alpine chown -R $(shell id -u):$(shell id -g) /data/docs
-	@echo "  ✓ Permissões corrigidas para o usuário local."
-
-docker-clean:
-	@echo "[Docker] Executando o distclean dentro do container..."
-	docker run --rm -v "$(CURDIR)":/data $(DOCKER_IMAGE) make distclean
+endif

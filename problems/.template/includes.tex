@@ -1,3 +1,9 @@
+% =========================================================
+%  PREÂMBULO CANÔNICO — NÃO EDITAR DENTRO DE UM SUBJECT
+%  A edição deve ser feita em problems/.template/includes.tex
+%  (os subjects referenciam este arquivo via symlink)
+% =========================================================
+
 % --- Pacotes Básicos ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -14,7 +20,10 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{listings}
-\usepackage{svg} % Suporte indispensável para renderizar seus SVGs
+\usepackage{svg}
+\usepackage{tikz}
+\usepackage{circuitikz}
+\usetikzlibrary{arrows.meta}
 
 \tcbuselibrary{skins,breakable}
 
@@ -31,32 +40,61 @@
 \hypersetup{colorlinks=true,linkcolor=azul42,urlcolor=azul42}
 
 % --- Cabeçalho e Rodapé Estilo 42 ---
+% O prefixo/número vêm de subject.tex (\reuniaoPrefixo / \reuniaoNumero)
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\color{azul42}\small\textit{Clube de Matemática @ 42 São Paulo}}
-\fancyhead[R]{\color{cinza}\small\textit{Reunião \#003}}
+\fancyhead[R]{\color{cinza}\small\textit{\reuniaoPrefixo\ \#\reuniaoNumero}}
 \fancyfoot[C]{\color{cinza}\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\headrule}{\color{azul42}\hrule width\headwidth height\headrulewidth}
 \renewcommand{\footrulewidth}{0pt}
 
 % =========================================================
-% CONFIGURAÇÃO DA MARCA D'ÁGUA (Estilo 42 corrigido com eso-pic)
+% CONFIGURAÇÃO DA MARCA D'ÁGUA
 % =========================================================
 \usepackage{eso-pic}
-\usepackage{transparent} % Gerencia a opacidade de vetores nativamente
+\usepackage{transparent}
 
-% Criamos um comando customizado para invocar o fundo
 \newcommand{\AtivarFundoClube}{
   \AddToShipoutPictureBG{
     \AtPageCenter{
       \makebox(0,0)[c]{
         \linespread{1}
-        % transparent{0.06} aplica uma opacidade sutil de 6% direto na camada do PDF
         {\transparent{0.06}\includesvg[width=0.75\textwidth]{42SPcm_back.svg}}
       }
     }
   }
+}
+
+% =========================================================
+% CAPA — renderiza a capa completa a partir de subject.tex
+% =========================================================
+\newcommand{\capa}{%
+  \thispagestyle{empty}%
+  \begin{center}%
+    \vspace*{2cm}%
+    \logoClube
+    \vspace*{1cm}%
+    {\fontsize{28}{34}\selectfont\color{azul42}\textbf{\reuniaoPrefixo\ \#\reuniaoNumero}}\\[0.4cm]%
+    {\fontsize{16}{20}\selectfont\color{cinza}Clube de Matemática @ 42 São Paulo}\\[1cm]%
+    {\color{azul42}\rule{0.6\textwidth}{1.5pt}}\\[0.8cm]%
+    {\large\color{cinza}\reuniaoData}%
+  \end{center}%
+  \vspace{2cm}%
+}
+
+% =========================================================
+% TABELA — tabela com visual padrão (center + arraystretch)
+% Uso: \tabela{lll}{ \toprule ... & ... \\ \bottomrule }
+% =========================================================
+\newcommand{\tabela}[2]{%
+  \begin{center}%
+    \renewcommand{\arraystretch}{1.4}%
+    \begin{tabular}{@{}#1@{}}%
+      #2
+    \end{tabular}%
+  \end{center}%
 }
 
 % --- Formatação de Títulos ---
@@ -77,22 +115,21 @@
   left=8pt,right=8pt,top=6pt,bottom=6pt,#1}
 
 \newtcolorbox{citacao}{enhanced,breakable,
-  colback=black!2,          % Um fundo cinza quase imperceptível (apenas para dar corpo)
-  colframe=black!40,        % Uma barra lateral cinza perfeitamente visível (sem parecer transparente)
-  boxrule=0pt,              % Remove as bordas do topo, base e direita
-  leftrule=3pt,             % Mantém apenas a barra estilizada na esquerda com 3pt de espessura
-  arc=0pt,                  % Cantos retos de citação clássica
+  colback=black!2,
+  colframe=black!40,
+  boxrule=0pt,
+  leftrule=3pt,
+  arc=0pt,
   left=10pt,right=8pt,top=6pt,bottom=6pt,
-  fontupper=\normalfont\color{black}} % TEXTO EM PRETO FIRME (Garante 100% de leitura sem o cinza apagado)
+  fontupper=\normalfont\color{black}}
 
-% --- Bloco de Destaque Vermelho (Para Teoremas/Avisos Críticos) ---
 \newtcolorbox{alertbox}[1][]{enhanced,breakable,
-  colback=red!5,          % Fundo vermelho bem suave (5% de opacidade)
-  colframe=red!75!black,  % Borda vermelha marcante
-  boxrule=1.2pt,          % Espessura da borda um pouco maior para destacar
-  arc=4pt,                % Bordas levemente arredondadas
+  colback=red!5,
+  colframe=red!75!black,
+  boxrule=1.2pt,
+  arc=4pt,
   left=10pt,right=10pt,top=8pt,bottom=8pt,#1}
-  
+
 \newcolumntype{C}{>{\centering\arraybackslash}c}
 
 % --- Estilo do Código em C (listings) ---
@@ -104,15 +141,15 @@
     numberstyle=\tiny\color{cinza},
     stringstyle=\color{verdeclaro},
     basicstyle=\ttfamily\small,
-    breakatwhitespace=false,         
-    breaklines=true,                 
-    captionpos=b,                    
-    keepspaces=true,                 
-    numbers=left,                    
-    numbersep=5pt,                  
-    showspaces=false,                
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
     showstringspaces=false,
-    showtabs=false,                  
+    showtabs=false,
     tabsize=4,
     frame=leftline,
     framerule=2pt,

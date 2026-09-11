@@ -97,85 +97,155 @@
 <h1 id="assets-de-um-subject">Assets de um Subject</h1>
 <p>Referência dos ambientes e comandos LaTeX disponíveis para escrever
 um subject na Base de Conhecimento.</p>
+<blockquote>
+<p><strong>Onde vivem os estilos:</strong> todos os ambientes/comandos
+abaixo são definidos nos arquivos canônicos que ficam em
+<code>problems/.template/</code> (<code>includes.tex</code> e
+<code>resourcers.tex</code>). Cada subject referencia esses arquivos via
+symlink — quando este guia diz <em>“definido em
+<code>includes.tex:NN</code>”</em>, o caminho real é
+<code>problems/.template/includes.tex</code>. Para mudar o visual
+global, edite o template (não um subject).</p>
+</blockquote>
+<hr />
+<h2 id="subject.tex-configuração-do-subject"><code>subject.tex</code> —
+configuração do subject</h2>
+<p>Arquivo obrigatório em todo subject. Define o que aparece na capa e
+no cabeçalho de todas as páginas:</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\reuniaoPrefixo</span>}{Reunião}   <span class="co">% ou &quot;Revisão&quot;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\reuniaoNumero</span>}{004}</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\reuniaoData</span>}{Junho de 2026}</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">\newcommand</span>{<span class="ex">\reuniaoFicha</span>}{<span class="co">%</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Tema:} ...<span class="fu">\\</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Problema central:} ...<span class="fu">\\</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Preparado por:} ...</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<ul>
+<li><code>\reuniaoPrefixo</code> + <code>\reuniaoNumero</code> → título
+da capa e cabeçalho (<code>Reunião #004</code>).</li>
+<li><code>\reuniaoData</code> → data exibida na capa.</li>
+<li><code>\reuniaoFicha</code> → linhas da infobox do cover
+(<code>\textbf{Chave:} valor\\</code>).</li>
+</ul>
+<p><strong>Definido em:</strong> <code>subject.tex</code> no próprio
+subject (o único arquivo que varia de um subject para outro, junto com
+<code>sections/</code>).</p>
+<hr />
+<h2 id="capa"><code>\capa</code></h2>
+<p>Renderiza a capa inteira (logo, título, data) a partir de
+<code>subject.tex</code>. Já vem invocado no <code>main.tex</code>:</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\capa</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">infobox</span>}</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\reuniaoFicha</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">infobox</span>}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">\newpage</span></span></code></pre></div>
+<p><strong>Definido em:</strong> <code>includes.tex:73</code> (via
+<code>problems/.template/</code>). <strong>Uso:</strong> não é preciso
+editar — a capa acompanha <code>subject.tex</code>.</p>
+<hr />
+<h2 id="tabelacolslinhas"><code>\tabela{cols}{linhas}</code></h2>
+<p>Tabela com o visual padrão (centralizada, <code>booktabs</code>,
+espaçamento confortável) — encapsula o padrão <code>center</code> +
+<code>\arraystretch</code> + <code>tabular</code>.</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\tabela</span>{lll}{</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\toprule</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Col A} &amp; <span class="fu">\textbf</span>{Col B} &amp; <span class="fu">\textbf</span>{Col C} <span class="fu">\\</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\midrule</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  dado &amp; dado &amp; dado <span class="fu">\\</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\bottomrule</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p><strong>Definido em:</strong> <code>includes.tex:91</code> (via
+<code>problems/.template/</code>). <strong>Importante para
+HTML:</strong> use apenas <code>l</code>, <code>c</code>,
+<code>r</code>, <code>p{...}</code> — colunas <code>C</code>
+(<code>\newcolumntype</code>) funcionam no PDF mas <strong>não</strong>
+no HTML.</p>
 <hr />
 <h2 id="infobox"><code>infobox</code></h2>
 <p>Caixa azul para definições, notas, destaques.</p>
-<div class="sourceCode" id="cb1"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">infobox</span>}</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Título opcional.} Texto aqui...</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">infobox</span>}</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">infobox</span>}</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Título opcional.} Texto aqui...</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">infobox</span>}</span></code></pre></div>
 <p><strong>Visual:</strong> Borda <code>azul42</code>, fundo
 <code>azulclaro</code>, cantos arredondados. <strong>Definido
-em:</strong> <code>includes.tex:77</code> <strong>Usado para:</strong>
+em:</strong> <code>includes.tex:113</code> <strong>Usado para:</strong>
 definições, info do tema no cover, enunciados de questões.</p>
 <hr />
 <h2 id="alertbox"><code>alertbox</code></h2>
 <p>Caixa vermelha para avisos críticos.</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">alertbox</span>}</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Cuidado.} Texto do aviso...</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">alertbox</span>}</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">alertbox</span>}</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\textbf</span>{Cuidado.} Texto do aviso...</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">alertbox</span>}</span></code></pre></div>
 <p><strong>Visual:</strong> Borda <code>red!75!black</code>, fundo
 <code>red!5</code>, cantos arredondados. <strong>Definido em:</strong>
-<code>includes.tex:91</code> <strong>Usado para:</strong> alertas
+<code>includes.tex:126</code> <strong>Usado para:</strong> alertas
 conceituais, diferenças importantes (ex: função matemática vs. função em
 C).</p>
 <hr />
 <h2 id="citacao"><code>citacao</code></h2>
 <p>Bloco de citação com barra lateral cinza.</p>
-<div class="sourceCode" id="cb3"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">citacao</span>}</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  Texto da citação...</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">citacao</span>}</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">citacao</span>}</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  Texto da citação...</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">citacao</span>}</span></code></pre></div>
 <p><strong>Visual:</strong> Barra lateral cinza (<code>black!40</code>)
 à esquerda (3pt), sem bordas nas demais laterais, cantos retos.
-<strong>Definido em:</strong> <code>includes.tex:81</code> <strong>Usado
-para:</strong> citações, epígrafes, trechos de referência.</p>
+<strong>Definido em:</strong> <code>includes.tex:117</code>
+<strong>Usado para:</strong> citações, epígrafes, trechos de
+referência.</p>
 <hr />
 <h2 id="logoclube"><code>\logoClube</code></h2>
 <p>Insere o logo do clube na capa.</p>
-<div class="sourceCode" id="cb4"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\logoClube</span></span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\logoClube</span></span></code></pre></div>
 <p><strong>Visual:</strong> SVG do logo centralizado, 45% da largura do
-texto. <strong>Definido em:</strong> <code>resourcers.tex:5</code>
-<strong>Usado para:</strong> capa do subject (já incluso no
-<code>main.tex</code>).</p>
+texto. <strong>Definido em:</strong> <code>resourcers.tex:10</code> (via
+<code>problems/.template/</code>) <strong>Usado para:</strong> capa do
+subject (já incluso no <code>\capa</code>).</p>
 <hr />
 <h2 id="ativarfundoclube"><code>\AtivarFundoClube</code></h2>
 <p>Ativa a marca d’água do logo em todas as páginas.</p>
-<div class="sourceCode" id="cb5"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\AtivarFundoClube</span></span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">\AtivarFundoClube</span></span></code></pre></div>
 <p><strong>Visual:</strong> Logo centralizado com 6% de opacidade.
-<strong>Definido em:</strong> <code>includes.tex:52</code> <strong>Usado
+<strong>Definido em:</strong> <code>includes.tex:59</code> <strong>Usado
 para:</strong> opcional — estilizar o fundo das páginas.</p>
 <hr />
 <h2
 id="lstlistingstylecstyle"><code>lstlisting[style=cstyle]</code></h2>
 <p>Bloco de código C com syntax highlighting.</p>
-<div class="sourceCode" id="cb6"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">lstlisting</span>}[style=cstyle, caption=Título opcional]</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="vs">int main(void)</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="vs">{</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="vs">    return (0);</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="vs">}</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">lstlisting</span>}</span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">lstlisting</span>}[style=cstyle, caption=Título opcional]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="vs">int main(void)</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="vs">{</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="vs">    return (0);</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="vs">}</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">lstlisting</span>}</span></code></pre></div>
 <p><strong>Visual:</strong> Fundo <code>azulclaro!30</code>, keywords em
 <code>azul42</code> negrito, strings em <code>verdeclaro</code>,
 comentários em <code>cinza</code> itálico, numeração à esquerda.
-<strong>Definido em:</strong> <code>includes.tex:101</code>
+<strong>Definido em:</strong> <code>includes.tex:136</code>
 <strong>Usado para:</strong> exemplos de código, implementações de
 referência.</p>
 <hr />
 <h2 id="minipage"><code>minipage</code></h2>
 <p>Layout lado a lado.</p>
-<div class="sourceCode" id="cb7"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">minipage</span>}[t]{0.48<span class="fu">\textwidth</span>}</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  Conteúdo da esquerda...</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">minipage</span>}</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">\hfill</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">minipage</span>}[t]{0.48<span class="fu">\textwidth</span>}</span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  Conteúdo da direita...</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">minipage</span>}</span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">minipage</span>}[t]{0.48<span class="fu">\textwidth</span>}</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  Conteúdo da esquerda...</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">minipage</span>}</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">\hfill</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">minipage</span>}[t]{0.48<span class="fu">\textwidth</span>}</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  Conteúdo da direita...</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">minipage</span>}</span></code></pre></div>
 <p><strong>Visual:</strong> Dois blocos dispostos horizontalmente.
 <strong>Disponível em:</strong> LaTeX nativo (não requer pacotes
 extras). <strong>Usado para:</strong> comparar implementações, diagramas
@@ -214,64 +284,64 @@ lado a lado, código vs. saída.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Definido em:</strong> <code>includes.tex:27-30</code>
+<p><strong>Definido em:</strong> <code>includes.tex:34-37</code>
 <strong>Usado para:</strong> customizar tabelas, textos, títulos, ou
 qualquer elemento que aceite cor.</p>
 <hr />
 <h2 id="seções-section-subsection">Seções (<code>\section</code>,
 <code>\subsection</code>)</h2>
 <p>Títulos formatados no estilo 42.</p>
-<div class="sourceCode" id="cb8"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\section</span>{Título Principal}</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">\subsection</span>{Título Secundário}</span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\section</span>{Título Principal}</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">\subsection</span>{Título Secundário}</span></code></pre></div>
 <p><strong>Visual:</strong> Fonte <code>azul42</code>, negrito, com
 linha horizontal abaixo. <code>\section</code> usa <code>\Large</code>,
 <code>\subsection</code> usa <code>\large</code>. <strong>Definido
-em:</strong> <code>includes.tex:65-70</code> <strong>Usado
+em:</strong> <code>includes.tex:101-106</code> <strong>Usado
 para:</strong> estruturação do conteúdo.</p>
 <hr />
-<h2 id="tabular-booktabs"><code>tabular</code> +
-<code>booktabs</code></h2>
+<h2 id="tabular-booktabs-alternativa-ao-tabela"><code>tabular</code> +
+<code>booktabs</code> (alternativa ao <code>\tabela</code>)</h2>
 <p>Tabelas com linhas horizontais elegantes.</p>
-<div class="sourceCode" id="cb9"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">tabular</span>}{<span class="ch">@{}</span>lcr<span class="ch">@{}</span>}</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\toprule</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  Cabeçalho <span class="op">&amp;</span> Cabeçalho <span class="op">&amp;</span> Cabeçalho <span class="fu">\\</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\midrule</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  dado <span class="op">&amp;</span> dado <span class="op">&amp;</span> dado <span class="fu">\\</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  dado <span class="op">&amp;</span> dado <span class="op">&amp;</span> dado <span class="fu">\\</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\bottomrule</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">tabular</span>}</span></code></pre></div>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">tabular</span>}{<span class="ch">@{}</span>lcr<span class="ch">@{}</span>}</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\toprule</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  Cabeçalho <span class="op">&amp;</span> Cabeçalho <span class="op">&amp;</span> Cabeçalho <span class="fu">\\</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\midrule</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  dado <span class="op">&amp;</span> dado <span class="op">&amp;</span> dado <span class="fu">\\</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\bottomrule</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">tabular</span>}</span></code></pre></div>
 <p><strong>Disponível em:</strong> <code>booktabs</code> (carregado em
-<code>includes.tex:14</code>). <strong>Usado para:</strong> tabelas de
-notação, operadores, comparações. <strong>Importante para HTML:</strong>
-O Pandoc não entende <code>\newcolumntype</code>. Use apenas
-<code>l</code>, <code>c</code>, <code>r</code>, <code>p{...}</code> como
-tipos de coluna. O tipo customizado <code>C</code> (definido em
-<code>includes.tex</code>) funciona no PDF mas <strong>não</strong> no
-HTML.</p>
+<code>includes.tex:20</code>). <strong>Usado para:</strong> tabelas de
+notação, operadores, comparações — ou prefera o helper
+<code>\tabela</code> que já centraliza a tabela. <strong>Importante para
+HTML:</strong> O Pandoc não entende <code>\newcolumntype</code>. Use
+apenas <code>l</code>, <code>c</code>, <code>r</code>,
+<code>p{...}</code> como tipos de coluna. O tipo customizado
+<code>C</code> (definido em <code>includes.tex:133</code>) funciona no
+PDF mas <strong>não</strong> no HTML.</p>
 <hr />
 <h2 id="tikzpicture"><code>tikzpicture</code></h2>
 <p>Diagramas vetoriais.</p>
-<div class="sourceCode" id="cb10"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">tikzpicture</span>}</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\draw</span>[thick] (0,0) circle (1cm);</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\filldraw</span> (0,0) circle (2pt);</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">tikzpicture</span>}</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">tikzpicture</span>}</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\draw</span>[thick] (0,0) circle (1cm);</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\filldraw</span> (0,0) circle (2pt);</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">tikzpicture</span>}</span></code></pre></div>
 <p><strong>Disponível em:</strong> <code>tikz</code> +
-<code>arrows.meta</code> (carregado em <code>includes.tex:18-19</code>).
+<code>arrows.meta</code> (carregado em <code>includes.tex:24-26</code>).
 <strong>Usado para:</strong> diagramas de conjuntos, funções, grafos.
 <strong>Nota:</strong> No HTML, diagramas TikZ são convertidos
 automaticamente para SVG pelo <code>preprocess-tex.py</code>.</p>
 <hr />
 <h2 id="circuitikz"><code>circuitikz</code></h2>
 <p>Diagramas de circuitos elétricos/eletrônicos e portas lógicas.</p>
-<div class="sourceCode" id="cb11"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">circuitikz</span>}</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\draw</span> (0,0) to[R] (2,0);</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">circuitikz</span>}</span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">\begin</span>{<span class="ex">circuitikz</span>}</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">\draw</span> (0,0) to[R] (2,0);</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">\end</span>{<span class="ex">circuitikz</span>}</span></code></pre></div>
 <p><strong>Disponível em:</strong> <code>circuitikz</code> (carregado em
-<code>includes.tex</code>). <strong>Usado para:</strong> circuitos,
+<code>includes.tex:25</code>). <strong>Usado para:</strong> circuitos,
 portas lógicas, diagramas elétricos. <strong>Nota:</strong> No HTML,
 diagramas circuitikz são convertidos automaticamente para SVG pelo
 <code>preprocess-tex.py</code>. Evite a opção <code>[symbols]</code> —
@@ -280,12 +350,12 @@ não disponível no TeXLive do Debian bookworm.</p>
 <h2 id="math-...-...">Math (<code>$...$</code>,
 <code>$$...$$</code>)</h2>
 <p>Notação matemática inline e display.</p>
-<div class="sourceCode" id="cb12"><pre
-class="sourceCode latex"><code class="sourceCode latex"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ss">$f : S </span><span class="sc">\rightarrow</span><span class="ss"> T$</span>     <span class="co">% inline</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="ss">$$f(x) = x^2$$</span>            <span class="co">% display</span></span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode latex"><code class="sourceCode latex"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ss">$f : S </span><span class="sc">\rightarrow</span><span class="ss"> T$</span>     <span class="co">% inline</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="ss">$$f(x) = x^2$$</span>            <span class="co">% display</span></span></code></pre></div>
 <p><strong>Disponível em:</strong> <code>amsmath</code>,
-<code>amssymb</code> (carregado em <code>includes.tex:12</code>).
+<code>amssymb</code> (carregado em <code>includes.tex:18</code>).
 <strong>Usado para:</strong> toda notação matemática.
 <strong>Nota:</strong> No HTML, renderizado via MathJax.</p>
 </body>
